@@ -8,7 +8,7 @@
 - Public alias `terravyr.vercel.app` is assigned and verified; no deployment exists yet.
 - Vercel Authentication/SSO protection is disabled so a future public portfolio deployment can be viewed without a Vercel account.
 - The local ignored `.vercel/project.json` links this workspace to the project.
-- The Vercel/GitHub integration cannot see the configured remote `marketvault01-prog/Terravyr`. No source deployment or automatic Git deploy is configured.
+- The source is published at [lakhyach/terravyr](https://github.com/lakhyach/terravyr) with a clean root commit. It is not connected to this Vercel project yet; no source deployment or automatic Git deploy is configured.
 
 ## Environment already configured
 
@@ -30,12 +30,12 @@ Supabase could not create a new free project because the organization already ha
 4. **Payments:** the configured Stripe key was rejected; Razorpay’s starter plan returned 404; PayPal plan validation returned 400. Do not enable checkout until one selected provider’s live credentials, plans, and webhook verification pass.
 5. **Email/domain:** SendGrid account access works, but `terravyr.com` has SPF without DMARC and no authenticated sending domain was verified. The domain currently resolves to a parking address; configure DNS access before using it as the app or sender domain.
 6. **Application URL:** `terravyr.com/api/health` returned HTTP 436. Vercel Production now points at `https://terravyr.vercel.app`, but it cannot be health-checked until a deployment exists.
-7. **Git source:** connect a repository that includes the intended current code, or use a reviewed local Vercel CLI deployment after the backend gates pass. The workspace currently contains uncommitted changes and the GitHub integration cannot access its configured remote.
+7. **Git source:** connect `lakhyach/terravyr` to the Vercel project, then create a Preview deployment. The GitHub repository now exists; it is not yet connected to Vercel.
 8. **Final verification:** run the isolated authenticated E2E suite against dedicated Postgres/Redis, verify signup/email/reset, supplier onboarding, uploads, exports, billing/webhooks, background retries, access isolation, and backup restore. Docker/loopback services were unavailable for the previous E2E attempt.
 
 ## Portfolio showcase scope
 
-Public pages now label the product as a prototype, use illustrative screens and scenarios, and do not collect demo/contact/signup information. The local build and public-page browser checks pass. This does **not** mean a Vercel deployment exists: the Git integration still cannot access the repository, the domain is parked, and the production backend is not configured. Do not point real users at authenticated product/API workflows until the release blockers above are resolved. Paid service provisioning remains paused until the owner sets a monthly spend limit.
+Public pages label the product as a prototype and use illustrative screens and scenarios. Demo/contact/signup collection is disabled. The source is now public, but no Vercel deployment exists; the repository still needs to be connected, the custom domain is parked, and the production backend is not configured. Do not point real users at authenticated product/API workflows until the release blockers above are resolved. Paid service provisioning remains paused until the owner sets a monthly spend limit.
 
 ## Build and migration sequence
 
