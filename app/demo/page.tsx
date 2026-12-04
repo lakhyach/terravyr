@@ -1,14 +1,16 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { PublicShell } from "@/components/saas/PublicPages";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  alternates: { canonical: "/demo" },
-  title: "Terravyr Product Walkthrough",
-  description: "Illustrative walkthrough of the Terravyr portfolio-stage supplier evidence workflow prototype.",
-};
+export const metadata = pageMetadata({
+  path: "/demo",
+  title: "Terravyr — Supplier Evidence Workflow Prototype",
+  description:
+    "Explore illustrative supplier evidence screens for a portfolio prototype. The sample records are synthetic; no live compliance service or customer-data pilot is available.",
+  images: ["/showcase/dashboard.svg"],
+});
 
 const walkthrough = [
   ["Supplier workspace", "Organize supplier records and review profile fields in a single product surface."],

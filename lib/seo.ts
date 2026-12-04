@@ -1,19 +1,13 @@
-import { pricingPlans } from "@/lib/brand";
 import { solutions } from "@/lib/solution-content";
 
-export const siteUrl = "https://terravyr.com";
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://terravyr-showcase.vercel.app";
 
 export const seoKeywords = [
   "Terravyr",
-  "climate infrastructure software",
-  "EUDR compliance software",
-  "supplier traceability platform",
-  "Scope 3 supplier data",
-  "regenerative compliance SaaS",
-  "AI evidence extraction",
-  "agri-food supply chain compliance",
-  "deforestation-free sourcing software",
-  "climate intelligence platform",
+  "portfolio prototype",
+  "supplier evidence workflow concept",
+  "agri-food supply chain prototype",
+  "supplier traceability workflow concept",
 ];
 
 export const organizationJsonLd = {
@@ -24,27 +18,9 @@ export const organizationJsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/icon.svg`,
   description:
-    "Terravyr builds AI-powered evidence infrastructure for regenerative and compliant agri-food supply chains.",
-  foundingDate: "2026",
-  industry: "Climate technology",
-  areaServed: ["Global", "India", "European Union", "United States"],
+    "Terravyr is a portfolio prototype exploring supplier evidence workflows for agri-food teams.",
+  industry: "Software prototype",
   knowsAbout: seoKeywords,
-  contactPoint: [
-    {
-      "@type": "ContactPoint",
-      contactType: "sales",
-      url: `${siteUrl}/demo`,
-      areaServed: "Global",
-      availableLanguage: ["English"],
-    },
-    {
-      "@type": "ContactPoint",
-      contactType: "customer support",
-      url: `${siteUrl}/support`,
-      areaServed: "Global",
-      availableLanguage: ["English"],
-    },
-  ],
 };
 
 export const websiteJsonLd = {
@@ -56,11 +32,6 @@ export const websiteJsonLd = {
   publisher: {
     "@id": `${siteUrl}/#organization`,
   },
-  potentialAction: {
-    "@type": "SearchAction",
-    target: `${siteUrl}/search?q={search_term_string}`,
-    "query-input": "required name=search_term_string",
-  },
 };
 
 export const softwareApplicationJsonLd = {
@@ -68,32 +39,13 @@ export const softwareApplicationJsonLd = {
   "@type": "SoftwareApplication",
   "@id": `${siteUrl}/#software`,
   name: "Terravyr",
-  applicationCategory: "BusinessApplication",
-  applicationSubCategory: "Climate infrastructure SaaS",
+  applicationCategory: "PrototypeApplication",
+  applicationSubCategory: "Supplier evidence workflow prototype",
   operatingSystem: "Web",
   url: siteUrl,
-  installUrl: `${siteUrl}/signup`,
   screenshot: `${siteUrl}/images/webp/terravyr-hero-custom-1.webp`,
   description:
-    "AI-powered evidence infrastructure for supplier traceability, EUDR workflows, Scope 3 supplier data, regenerative evidence, and compliance automation.",
-  featureList: [
-    "Supplier traceability",
-    "Plot and farm evidence management",
-    "AI document extraction",
-    "Semantic evidence search",
-    "Audit-pack exports",
-    "Role-based workspaces",
-    "Billing and usage metering",
-    "Signed webhooks and API tokens",
-  ],
-  offers: pricingPlans.map((plan) => ({
-    "@type": "Offer",
-    name: `${plan.name} plan`,
-    price: plan.price,
-    priceCurrency: "USD",
-    url: `${siteUrl}/pricing`,
-    availability: "https://schema.org/InStock",
-  })),
+    "A portfolio-stage prototype with illustrative supplier and evidence workflow screens. It is not a live compliance service.",
   provider: {
     "@id": `${siteUrl}/#organization`,
   },

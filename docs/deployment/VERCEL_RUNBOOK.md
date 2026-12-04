@@ -1,48 +1,33 @@
 # Terravyr Vercel deployment runbook
 
-**Last checked:** 4 December 2026. This is an operational snapshot, not a claim that production is live.
+**Last checked:** 4 December 2026. This records the public showcase state and the remaining gates for an operational service.
 
-## Vercel project
+## Portfolio showcase
 
-- Project: `terravyr`; framework: Next.js; Node.js: 24.x; serverless function region: Mumbai (`bom1`).
-- Public alias `terravyr.vercel.app` is assigned and verified; no deployment exists yet.
-- Vercel Authentication/SSO protection is disabled so a future public portfolio deployment can be viewed without a Vercel account.
-- The local ignored `.vercel/project.json` links this workspace to the project.
-- The source is published at [lakhyach/terravyr](https://github.com/lakhyach/terravyr) with a clean root commit. It is not connected to this Vercel project yet; no source deployment or automatic Git deploy is configured.
+- GitHub source: [lakhyach/terravyr](https://github.com/lakhyach/terravyr), connected to Vercel production branch `main`.
+- Vercel project: `terravyr-showcase` (`prj_Tf7i45opTkvqjgFzyVmCsoeb9kWJ`), public alias: [terravyr-showcase.vercel.app](https://terravyr-showcase.vercel.app).
+- The project builds with Prisma client generation enabled. The last verified deployment for commit `51bea5d` completed with status `READY`; `/` and `/demo` returned HTTP 200.
+- The portfolio scope is a read-only prototype walkthrough. Screens and records are illustrative; no signup, live customer data, regulatory filing, or operational workflow is offered.
+- `NEXT_PUBLIC_SITE_URL` sets canonical and social metadata. It defaults to `https://terravyr-showcase.vercel.app`; local development can set it to `http://localhost:3000`.
 
-## Environment already configured
+## Real-user service readiness
 
-Encrypted Vercel Production variables are present for the app URL, fresh independent `AUTH_SECRET`, `SECRET_VAULT_KEY`, and `CRON_SECRET`, Groq/model selection, S3-compatible evidence storage, Sentry, and PostHog. The three generated secrets are also in the ignored local `.env.production`; do not copy them into source control or paste them into chat.
+The public showcase does not have production backend services configured. Do not enable authenticated workflows until the following are completed:
 
-The integration probe accepted the configured Groq models, S3 bucket, Sentry event, and PostHog event. These probes do not prove the complete app is healthy.
+1. **Database and migration history:** Provision a dedicated Postgres database, backup it, resolve the migration baseline, apply migrations, and verify the final schema. Do not run migrations against the existing database with unresolved migration history.
+2. **Redis and worker:** Provision a dedicated Redis-compatible service, pass read/write checks, and run the persistent BullMQ worker outside Vercel functions.
+3. **Cron:** Configure a scheduled caller for protected `/api/cron/*` routes and verify job retries and authorization.
+4. **Payments:** Choose one provider and configure verified live credentials, plans, and signed webhook handling. Existing provider probes failed; checkout must stay disabled.
+5. **Email and domain:** Verify the sending domain, SPF, DKIM and DMARC. The `terravyr.com` domain is parked and must not be used as the production app or sender domain.
+6. **Security and user flows:** Run the isolated end-to-end suite against dedicated services and verify signup, email verification/reset, tenant isolation, uploads, exports, webhooks, queues, backups, and restore.
+7. **Release checks:** Add only verified secrets to the hosting secret store, then repeat environment validation, integration probes, smoke checks, and deployment review.
 
-## Do not deploy against the current database yet
+The current Vercel showcase intentionally has no database, Redis, payment, or email secrets. The organization’s free Supabase project limit was reached; other apps’ existing resources must not be reused. Paid service provisioning remains paused until a monthly spend limit is set.
 
-The local production database connection is reachable and has the seven core tables, but Prisma reports **all 15 repository migrations as unapplied**. The initial migration creates types and tables without `IF NOT EXISTS`; running `prisma migrate deploy` against this database could fail part-way or leave schema history inconsistent. It is not configured on Vercel. Provision a dedicated database or carefully reconcile and baseline this one after a schema/data backup and review.
+## Build behavior
 
-Supabase could not create a new free project because the organization already has its two-project limit. The existing Supabase projects belong to other apps and must not be reused. Render’s visible free database and Redis also belong to another app and are temporary; do not attach Terravyr to them.
+`npm run build` runs `prisma generate` before the production Next.js build. `package.json` pins install-script approvals to the reviewed Prisma engine and CLI versions; optional dependency install scripts remain blocked. Keep approvals version-pinned and review them when Prisma is upgraded.
 
-## Remaining release blockers
+## Commercial readiness
 
-1. **Database and migration history:** choose a dedicated Postgres service, verify region/connection pooling, create a backup plan, then migrate and confirm schema before adding `DATABASE_URL` to Vercel.
-2. **Redis and worker:** the current Redis endpoint fails its read/write probe. Provision a dedicated Redis-compatible service and run `npm run worker:ai` on a persistent host. A Vercel function deployment does not host the BullMQ worker.
-3. **Cron:** configure a scheduled caller for protected `/api/cron/*` routes and the operational jobs in `render.yaml`.
-4. **Payments:** the configured Stripe key was rejected; Razorpay’s starter plan returned 404; PayPal plan validation returned 400. Do not enable checkout until one selected provider’s live credentials, plans, and webhook verification pass.
-5. **Email/domain:** SendGrid account access works, but `terravyr.com` has SPF without DMARC and no authenticated sending domain was verified. The domain currently resolves to a parking address; configure DNS access before using it as the app or sender domain.
-6. **Application URL:** `terravyr.com/api/health` returned HTTP 436. Vercel Production now points at `https://terravyr.vercel.app`, but it cannot be health-checked until a deployment exists.
-7. **Git source:** connect `lakhyach/terravyr` to the Vercel project, then create a Preview deployment. The GitHub repository now exists; it is not yet connected to Vercel.
-8. **Final verification:** run the isolated authenticated E2E suite against dedicated Postgres/Redis, verify signup/email/reset, supplier onboarding, uploads, exports, billing/webhooks, background retries, access isolation, and backup restore. Docker/loopback services were unavailable for the previous E2E attempt.
-
-## Portfolio showcase scope
-
-Public pages label the product as a prototype and use illustrative screens and scenarios. Demo/contact/signup collection is disabled. The source is now public, but no Vercel deployment exists; the repository still needs to be connected, the custom domain is parked, and the production backend is not configured. Do not point real users at authenticated product/API workflows until the release blockers above are resolved. Paid service provisioning remains paused until the owner sets a monthly spend limit.
-
-## Build and migration sequence
-
-1. Provision isolated Postgres, Redis, object storage, email, payment, monitoring, worker, and cron services; add only verified credentials to the hosting secret store.
-2. Validate production configuration with `npm run env:validate:production` and test connections with `npm run infra:check:production`.
-3. On the new, empty application database, run `npm run prisma:deploy` once before the web release. Never run it against the existing database described above without a reviewed baseline plan and backup.
-4. Connect the repository to Vercel and deploy a Preview build. Run E2E checks against isolated services.
-5. Deploy to Production only after those checks pass; verify `/api/health`, authentication, uploads, provider webhooks, queues, cron jobs, and restore procedure.
-
-For a commercial service, Vercel lists Hobby as personal/non-commercial and Pro at $20/month before usage/tax. [Vercel pricing](https://vercel.com/pricing). Supabase Pro starts at $25/month, while this organization is at its free-project cap; a new project may add compute charges. [Supabase pricing](https://supabase.com/pricing). Set a spend cap before provisioning paid services.
+Vercel Hobby is being used for this personal portfolio preview. Review current provider plan terms and costs before commercial launch or any paid infrastructure provisioning.

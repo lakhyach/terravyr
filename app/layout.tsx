@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
 import { GreenCardChromeLayer } from "@/components/visuals/GreenCardChromeLayer";
 import { CookieConsent } from "@/components/saas/CookieConsent";
-import { jsonLdMarkup, organizationJsonLd, seoKeywords, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { jsonLdMarkup, organizationJsonLd, seoKeywords, siteUrl, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 export const metadata: Metadata = {
   applicationName: "Terravyr",
   title: {
-    default: "Terravyr | Evidence infrastructure for regenerative trade",
+    default: "Terravyr | Supplier Evidence Workflow Prototype",
     template: "%s | Terravyr",
   },
   description:
-    "AI-powered evidence infrastructure for deforestation-free sourcing, Scope 3 reporting, and regenerative agri-food supply chains.",
-  metadataBase: new URL("https://terravyr.com"),
+    "A portfolio prototype exploring supplier evidence workflows for agri-food teams. Demo records are illustrative; this is not a live compliance service.",
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
@@ -23,10 +23,10 @@ export const metadata: Metadata = {
   category: "Climate technology",
   referrer: "origin-when-cross-origin",
   openGraph: {
-    title: "Terravyr | Evidence infrastructure for regenerative trade",
+    title: "Terravyr | Supplier Evidence Workflow Prototype",
     description:
-      "AI-powered evidence infrastructure for deforestation-free sourcing, Scope 3 reporting, and regenerative agri-food supply chains.",
-    url: "https://terravyr.com",
+      "A portfolio prototype exploring supplier evidence workflows. Demo records are illustrative; this is not a live compliance service.",
+    url: siteUrl,
     siteName: "Terravyr",
     images: [
       {
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terravyr | Evidence infrastructure for regenerative trade",
+    title: "Terravyr | Supplier Evidence Workflow Prototype",
     description:
-      "AI-powered evidence infrastructure for deforestation-free sourcing, Scope 3 reporting, and regenerative agri-food supply chains.",
+      "A portfolio prototype exploring supplier evidence workflows. Demo records are illustrative; this is not a live compliance service.",
     images: ["/images/webp/terravyr-hero-custom-1.webp"],
   },
   robots: {

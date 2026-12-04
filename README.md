@@ -4,9 +4,9 @@
 
 **A portfolio-stage prototype exploring supplier traceability and evidence review workflows for agri-food supply chains.**
 
-[GitHub repository](https://github.com/lakhyach/terravyr) · [Validation plan](docs/venture/PILOT_PLAYBOOK.md) · [Deployment status](docs/deployment/VERCEL_RUNBOOK.md)
+[Live portfolio preview](https://terravyr-showcase.vercel.app/demo) · [GitHub repository](https://github.com/lakhyach/terravyr) · [Validation plan](docs/venture/PILOT_PLAYBOOK.md) · [Deployment status](docs/deployment/VERCEL_RUNBOOK.md)
 
-> **Prototype only.** Screens and seeded records are illustrative. Terravyr has no production customer deployments or regulatory certifications. It is not a live compliance service and must not be used for compliance filings or sensitive data. No public interactive deployment is available yet.
+> **Prototype only.** The public preview is a read-only walkthrough with illustrative screens and synthetic examples. Terravyr has no production customer deployments or regulatory certifications. It is not a live compliance service and must not be used for compliance filings or sensitive data. Signup and authenticated workflows are not available to real users.
 
 ## What it explores
 
@@ -16,7 +16,7 @@ The purpose of the project is to show how these workflows could fit together and
 
 ### Showcase screens
 
-The [`public/showcase`](public/showcase) folder contains static demo screens that can be reviewed without signing in. Other images and workflow notes are in [`docs/images`](docs/images).
+The [public walkthrough](https://terravyr-showcase.vercel.app/demo) and [`public/showcase`](public/showcase) folder contain static demo screens that can be reviewed without signing in. Other images and workflow notes are in [`docs/images`](docs/images).
 
 ## Stack
 
@@ -62,7 +62,7 @@ npm run security:secrets
 
 ## Deployment status
 
-A Vercel project exists, but no deployment is live. The production database migration history is unresolved; Redis, background workers, email, billing, and end-to-end production checks also need to be completed before real users can use authenticated workflows. See the [deployment runbook](docs/deployment/VERCEL_RUNBOOK.md) for verified status and release gates.
+A public Vercel portfolio preview is live. The production database migration history is unresolved; Redis, background workers, email, billing, and end-to-end production checks also need to be completed before real users can use authenticated workflows. See the [deployment runbook](docs/deployment/VERCEL_RUNBOOK.md) for verified status and release gates.
 
 ## License
 
