@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -22,7 +23,7 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    host: "https://terravyr.com",
-    sitemap: "https://terravyr.com/sitemap.xml",
+    host: siteUrl,
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

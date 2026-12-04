@@ -73,14 +73,18 @@ describe("sitemap and robots consistency", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("gives the homepage top priority", () => {
-    const home = entries.find((entry) => entry.url === siteUrl);
-    expect(home?.priority).toBe(1);
+  it("lists the walkthrough, not redirecting home aliases", () => {
+    const paths = entries.map((entry) => entry.url.replace(siteUrl, ""));
+    expect(paths).toContain("/demo");
+    expect(paths).not.toContain("");
+    expect(paths).not.toContain("/");
+    expect(paths).not.toContain("/journal");
+    expect(paths).not.toContain("/support");
   });
 
-  it("lists every declared public route", () => {
+  it("lists every canonical public route", () => {
     const paths = entries.map((entry) => entry.url.replace(siteUrl, "") || "/");
-    for (const route of publicRoutes) {
+    for (const route of publicRoutes.filter((item) => !["/", "/journal", "/support"].includes(item))) {
       expect(paths, `${route} should be in the sitemap`).toContain(route);
     }
   });

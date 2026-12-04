@@ -1,9 +1,9 @@
 import { solutions } from "@/lib/solution-content";
+import { siteUrl } from "@/lib/seo";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://terravyr.vercel.app";
   const lines = [
     "Terravyr AI Search Brief",
     "",

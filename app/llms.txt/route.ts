@@ -1,10 +1,10 @@
 import { articles, caseStudies, integrations, resourceLibrary } from "@/lib/public-content";
+import { siteUrl } from "@/lib/seo";
 import { solutions } from "@/lib/solution-content";
 
 export const dynamic = "force-static";
 
 export function GET() {
-  const siteUrl = process.env.NEXT_PUBLIC_APP_URL || "https://terravyr.vercel.app";
   const lines = [
     "# Terravyr",
     "",
