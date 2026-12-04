@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#0b3b25"/>
+      <stop offset="1" stop-color="#051d13"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d9f99d"/>
+      <stop offset="1" stop-color="#86efac"/>
+    </linearGradient>
+  </defs>
+  <rect width="500" height="500" rx="92" fill="url(#bg)"/>
+  <circle cx="250" cy="206" r="126" fill="none" stroke="#ffffff" stroke-opacity=".12" stroke-width="2"/>
+  <path d="M250 303c-3-72 25-127 90-160-1 69-28 126-90 160Z" fill="url(#leaf)"/>
+  <path d="M250 303c3-58-19-99-73-125 2 55 23 100 73 125Z" fill="#bbf7d0"/>
+  <path d="M250 307V174M250 246l55-75M249 269l-48-70" fill="none" stroke="#0b3b25" stroke-linecap="round" stroke-width="7"/>
+  <path d="M180 333h140" stroke="#86efac" stroke-opacity=".45" stroke-width="2"/>
+  <text x="250" y="386" text-anchor="middle" fill="#f0fdf4" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" letter-spacing="5">TERRAVYR</text>
+</svg>
