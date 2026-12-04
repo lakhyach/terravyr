@@ -1,0 +1,85 @@
+{
+  "readme": "Terravyr Digital Twin — asset acquisition plan + gap analysis. Produced after an exhaustive, evidence-based search of every major asset repository. The runtime twin (public/terravyr_twin.glb via components/saas/IndustrialModelScene.tsx) is currently assembled from CC0 low-poly modular kits + photoscanned Poly Haven PBR ground textures + filmic lighting/AO. The remaining gap to the reference is HERO GEOMETRY, which is only available behind purchase/authentication.",
+  "runtime_target": "public/terravyr_twin.glb (Draco, ~10 MB, instanced) rendered by IndustrialModelScene.tsx on Dashboard + Risk (shared twin).",
+
+  "phase1_discovery_results": {
+    "note": "Verdict per source, with the evidence that determined it. 'auto' = downloadable without login.",
+    "cc0": [
+      { "source": "Poly Haven", "auto": true, "used": "ground PBR textures (concrete/asphalt/metal/steel/grass/gravel) — already integrated", "hero_verdict": "REJECTED for hero geometry: has NO buildings/cranes/ships; photoscanned trees are 465 MB (fir_tree_01) to 914 MB (pine_tree_01) each -> impossible for web. Small props (tanks 2 MB, pipes 4.6 MB, barriers 3.6 MB, rocks 5.5 MB) are usable but minor." },
+      { "source": "Kenney", "auto": true, "used": "industrial/conveyor/factory/road kits + car kit — already integrated", "hero_verdict": "This IS the current low-poly tier. Not an upgrade." },
+      { "source": "Quaternius", "auto": true, "hero_verdict": "REJECTED: same stylised low-poly tier as Kenney; game-style, not realistic industrial." },
+      { "source": "Poly Pizza (poly.pizza)", "auto": false, "evidence": "API returns HTTP 401 without a free x-auth-token key", "hero_verdict": "REJECTED: needs a free API key (user-only) AND is Google-Poly-era low-poly — not hero fidelity." },
+      { "source": "AmbientCG", "auto": true, "evidence": "api/v2 '3DModel' type returns material assets (Tiles141, Wood095, ...)", "hero_verdict": "REJECTED for geometry: it is a PBR materials/textures library, no industrial models." },
+      { "source": "Smithsonian Open Access", "auto": true, "hero_verdict": "REJECTED: CC0 catalogue is artifacts/specimens/aircraft, no industrial district geometry." },
+      { "source": "OpenGameArt", "auto": "partial", "hero_verdict": "REJECTED: mostly game props / low-poly, mixed licenses; nothing at industrial-hero fidelity." },
+      { "source": "3DModelsCC0 (itch.io)", "auto": false, "evidence": "itch.io gates downloads behind a page/POST", "hero_verdict": "PARTIAL: ~21 CC0 industrial PROPS (tanks, machinery, barrels) — props only, manual download." },
+      { "source": "awesome-cc0 (GitHub index)", "auto": false, "hero_verdict": "Index of the above CC0 sources; no additional hero geometry." }
+    ],
+    "free_commercial_gated": [
+      { "source": "Sketchfab (free/CC downloadable)", "blocker": "download requires OAuth login / API token", "quality": "HIGH — many production-grade industrial models (CC-BY/CC0)", "recommended": true },
+      { "source": "BlenderKit (free tier)", "blocker": "requires a free API key/login (Blender addon)", "quality": "HIGH — royalty-free industrial models/materials, programmatic download with a key", "recommended": true },
+      { "source": "Fab (Epic) / Unreal Marketplace free", "blocker": "Epic account login + EULA", "quality": "VERY HIGH — Quixel + free UE assets" },
+      { "source": "Unity Asset Store free", "blocker": "Unity account login", "quality": "HIGH" },
+      { "source": "CGTrader / TurboSquid free", "blocker": "account login; per-asset license varies", "quality": "MIXED to HIGH" }
+    ]
+  },
+
+  "phase2_quality_ranking": {
+    "criteria": ["realism", "polycount suitability", "texture/PBR quality", "modularity", "animation support", "GLB/FBX compatibility", "web suitability", "license"],
+    "verdict": "For NATURE + surface materials, Poly Haven (CC0 photoscanned) ranks highest and is already used for ground. For HERO STRUCTURES (buildings/cranes/ships), the only sources scoring high on realism are Sketchfab/Fab/CGTrader — all gated. No auto-CC0 source scores above 'low-poly kit' for hero structures."
+  },
+
+  "phase3_replacements_completed_autonomously": [
+    "Procedural primitive buildings -> Kenney CC0 modular meshes",
+    "Procedural containers/vehicles/ship/cranes -> real modular meshes (418 instanced containers)",
+    "Flat-color ground/roads -> Poly Haven CC0 photoscanned PBR (albedo/normal/AO-rough-metal)",
+    "Flat lighting -> filmic ACES + warm key/cool fill + SSAO + contact shadows + vignette (fixed overexposure)",
+    "HERO GEOMETRY (BlenderKit authenticated) -> factory (Old Factory, CC0, 436k->46k tris), warehouse (royalty-free), tower crane (royalty-free, container yard + port), multibladed wind turbine (royalty-free, utilities), forklift (royalty-free). Decimated + textures capped at 1024px, instanced, Draco-exported."
+  ],
+  "hero_assets_integrated": {
+    "from_blenderkit": [
+      { "key": "factory", "name": "Old Factory", "license": "cc_zero", "placed": "manufacturing anchors x3" },
+      { "key": "warehouse", "name": "Small warehouse with office", "license": "royalty_free", "placed": "warehouse district x10" },
+      { "key": "tower_crane", "name": "Tower Crane", "license": "royalty_free", "placed": "(superseded by STS crane in yard/port)" },
+      { "key": "wind_turbine", "name": "Multibladed wind turbine 01", "license": "royalty_free", "placed": "utilities x6" },
+      { "key": "forklift", "name": "Forklift Truck", "license": "royalty_free", "placed": "container yard x6" },
+      { "key": "locomotive", "name": "SD70 Union Pacific Locomotive", "license": "royalty_free", "placed": "head of 2 rail trains (animated)" },
+      { "key": "pipes", "name": "Modular Industrial Pipes 01", "license": "cc_zero", "placed": "utilities pipe rack x5" },
+      { "key": "electric_box", "name": "White Electric box", "license": "cc_zero", "placed": "substation x10" }
+    ],
+    "from_sketchfab": [
+      { "key": "cargo_ship", "name": "Low-Poly General Cargo Vessel", "license": "CC-BY", "attribution_required": true, "placed": "port x2" },
+      { "key": "office_hq", "name": "Modern Building - Gallery - Office", "license": "CC-BY", "attribution_required": true, "placed": "admin HQ" },
+      { "key": "silo", "name": "Low Poly Silo", "license": "CC-BY", "attribution_required": true, "placed": "manufacturing silo clusters" }
+    ],
+    "attribution_note": "CC-BY assets require visible attribution. Authors/URLs are recorded in public/models/hero/MANIFEST.json (BlenderKit) and public/models/hero/SKETCHFAB_MANIFEST.json (Sketchfab). Surface these credits in an app 'Credits/Attributions' page before public production launch."
+  },
+  "hero_assets_attempted_but_unavailable": [
+    { "category": "cooling_tower (Sketchfab 'Cooling Tower Animated')", "reason": "imported with broken/spread geometry (281x245 m footprint) → dropped; using the clean local procedural cooling tower (24x24x30 m) instead." },
+    { "category": "sts_crane (Sketchfab 'Port crane Sokol')", "reason": "imported with broken/spread geometry (120x118 m footprint) → dropped; using the clean Kenney kit gantry crane instead." },
+    { "category": "cargo_ship (BlenderKit 'Heavy Duty Cargo Freighter')", "reason": "crashes Blender on append. Replaced with a Sketchfab CC-BY cargo vessel." },
+    { "category": "reach_stacker / container_handler", "reason": "no CC0/CC-BY downloadable result on BlenderKit or Sketchfab. Still requires purchase." },
+    { "category": "water_treatment equipment / modern freight wagons / tanker truck", "reason": "no suitable free model; kept procedural clarifiers, flatcars, local truck." }
+  ],
+
+  "hero_assets_requiring_purchase_or_login": [
+    { "key": "factory_hero", "name": "Detailed industrial factory / processing plant (modular, PBR)", "provider": "Sketchfab / Fab / CGTrader", "search_url": "https://sketchfab.com/search?q=factory+industrial&type=models&features=downloadable", "approx_price": "free (CC-BY) to ~$40", "license": "verify commercial + in-app redistribution", "why": "Manufacturing zone is the reference's visual anchor; biggest single upgrade.", "replaces": "Kenney bld1/bld5/bld6 in build_manufacturing()" },
+    { "key": "sts_rtg_crane", "name": "Ship-to-shore / RTG gantry container crane", "provider": "CGTrader / Sketchfab", "search_url": "https://www.cgtrader.com/3d-models?keywords=gantry+crane+container", "approx_price": "$0-$60", "license": "verify commercial + web-embed", "why": "Reference's port is dominated by tall STS cranes.", "replaces": "'crane' template in container yard + port" },
+    { "key": "container_ship", "name": "Modern laden container ship (PBR)", "provider": "Sketchfab / CGTrader", "search_url": "https://sketchfab.com/search?q=container+ship&type=models&features=downloadable", "approx_price": "$0-$80", "license": "verify commercial", "why": "Export-terminal hero.", "replaces": "'ship' template" },
+    { "key": "cooling_towers", "name": "Weathered concrete hyperbolic cooling towers", "provider": "Sketchfab / CGTrader", "search_url": "https://www.cgtrader.com/3d-models?keywords=cooling+tower+power+plant", "approx_price": "$0-$40", "license": "verify commercial", "why": "Power-and-utilities skyline landmark.", "replaces": "'cool' template" },
+    { "key": "locomotive_wagons", "name": "Diesel/electric locomotive + intermodal freight wagons", "provider": "Sketchfab / CGTrader", "search_url": "https://sketchfab.com/search?q=locomotive+freight+train&type=models&features=downloadable", "approx_price": "$0-$50", "license": "verify commercial", "why": "Rail terminal realism.", "replaces": "procedural 'Flat' cars + adds loco in build_rail()" },
+    { "key": "reach_stacker", "name": "Reach stacker / container handler", "provider": "CGTrader / Sketchfab", "search_url": "https://www.cgtrader.com/3d-models?keywords=reach+stacker", "approx_price": "$0-$45", "license": "verify commercial", "why": "Authentic container-yard activity.", "replaces": "new template, animate in yard lanes" },
+    { "key": "semi_trucks", "name": "Semi trucks + articulated trailers (PBR)", "provider": "Sketchfab / Fab", "search_url": "https://sketchfab.com/search?q=semi+truck+trailer&type=models&features=downloadable", "approx_price": "$0-$30", "license": "verify commercial", "why": "Freight realism.", "replaces": "'truck' template" },
+    { "key": "wind_turbine", "name": "Realistic wind turbine (riggable)", "provider": "Sketchfab / CGTrader", "search_url": "https://sketchfab.com/search?q=wind+turbine&type=models&features=downloadable", "approx_price": "$0-$25", "license": "verify commercial", "why": "Utilities skyline.", "replaces": "procedural 'WT' turbines (keep spin animation)" },
+    { "key": "hq_archviz", "name": "Modern glass HQ / operations centre (arch-viz)", "provider": "Sketchfab / Fab / CGTrader", "search_url": "https://sketchfab.com/search?q=modern+office+building+glass&type=models&features=downloadable", "approx_price": "$0-$50", "license": "verify commercial", "why": "Admin campus centrepiece.", "replaces": "'bld2' HQ (keep procedural helipad)" },
+    { "key": "scanned_vegetation_weblod", "name": "Web-optimised tree/vegetation LODs (NOT Poly Haven full-res)", "provider": "Fab/Quixel (LOD exports), Sketchfab", "search_url": "https://www.fab.com/channels/quixel", "approx_price": "free (Quixel via Fab) — verify redistribution", "license": "verify baked-GLB redistribution", "why": "Poly Haven scanned trees are 465-914 MB each (unusable); need LOD'd web-ready trees.", "replaces": "low-poly tree/tree2/shrub templates in scatter_nature()" }
+  ],
+
+  "acquisition_paths": {
+    "fastest_free": "Provide a FREE BlenderKit API key (Blender > Preferences > Add-ons > BlenderKit > login) OR a Sketchfab API token. Either lets me autonomously pull genuinely higher-fidelity, royalty-free industrial models and slot them into the assembler — the single biggest unblock, no purchase needed.",
+    "highest_quality": "Purchase/download the hero assets above (Fab/Quixel is free with an Epic account and very high quality). Drop each into public/models/hero/<key>/ as glTF/GLB.",
+    "integration": "For any obtained asset: (1) place in public/models/hero/<key>/; (2) in scripts/blender/build_twin.py load_templates(), point the matching template(key, path, target=<metres>) at it; (3) run: blender -b --factory-startup --python scripts/blender/build_twin.py -- public/terravyr_twin.glb ; (4) add it to public/models/MANIFEST.json with verified license. No runtime/React changes are needed — the assembler already handles import->normalize->instance->animate->Draco export, and the scene auto-frames + auto-plays clips."
+  },
+
+  "honest_gap_statement": "The current scene does NOT claim parity with the reference. Layout, density (429 containers, multi-zone district), composition, camera and lighting are close; the remaining difference is per-asset geometry fidelity of the hero structures. That gap cannot be closed with any free, auto-downloadable, web-viable asset (verified across Poly Haven, Kenney, Quaternius, Poly Pizza, AmbientCG, Smithsonian, OpenGameArt, 3DModelsCC0). It requires the acquisition paths above."
+}

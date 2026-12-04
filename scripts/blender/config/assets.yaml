@@ -1,0 +1,98 @@
+version: 2026.07.03
+assets:
+  proof_cube:
+    path: generated
+    required: true
+    fallback: null
+    category: props
+    license: generated
+  asset_factory_hall:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: buildings
+    license: generated
+  asset_warehouse_bay:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: buildings
+    license: generated
+  asset_crane_rtg:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: equipment
+    license: generated
+  asset_office_tower:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: buildings
+    license: generated
+  asset_substation:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: utilities
+    license: generated
+  asset_rail_track:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: transportation
+    license: generated
+  asset_truck:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: vehicles
+    license: generated
+  asset_ship:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: marine
+    license: generated
+  asset_tank:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: utilities
+    license: generated
+  asset_solar_panel:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: utilities
+    license: generated
+  asset_wind_turbine:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: utilities
+    license: generated
+  asset_tree_deciduous:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: vegetation
+    license: generated
+  asset_tree_conifer:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: vegetation
+    license: generated
+  asset_beacon:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: lighting
+    license: generated
+  asset_traffic_signal:
+    path: generated
+    required: true
+    fallback: proof_cube
+    category: transportation
+    license: generated

@@ -1,0 +1,167 @@
+<svg width="1000" height="680" viewBox="0 0 1000 680" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="headerGrad" x1="0" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#166534"/>
+    </linearGradient>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#4ade80" opacity="0.6"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="680" fill="#f9fafb" rx="12"/>
+
+  <!-- Title bar -->
+  <rect width="1000" height="52" rx="12" fill="url(#headerGrad)"/>
+  <rect y="40" width="1000" height="12" fill="url(#headerGrad)"/>
+  <text x="24" y="33" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="16" fill="white">Terravyr — Platform Architecture</text>
+  <text x="976" y="33" text-anchor="end" font-family="system-ui, sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">terravyr.com</text>
+
+  <!-- Layer 1: Public Surface -->
+  <rect x="20" y="72" width="460" height="88" rx="8" fill="white" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="20" y="72" width="460" height="28" rx="8" fill="#f0fdf4"/>
+  <rect x="20" y="88" width="460" height="12" fill="#f0fdf4"/>
+  <text x="32" y="90" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#14532d" letter-spacing="0.5">PUBLIC SURFACE</text>
+  <text x="32" y="120" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Landing · Pricing · Docs · Blog · Trust · Security · Demo · Contact</text>
+  <text x="32" y="140" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">SEO sitemap · robots.txt · OpenGraph · IndexNow · llms.txt</text>
+
+  <!-- Layer 1: Auth -->
+  <rect x="500" y="72" width="480" height="88" rx="8" fill="white" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="500" y="72" width="480" height="28" rx="8" fill="#fff7ed"/>
+  <rect x="500" y="88" width="480" height="12" fill="#fff7ed"/>
+  <text x="512" y="90" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#c2410c" letter-spacing="0.5">AUTH &amp; ONBOARDING</text>
+  <text x="512" y="120" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Signup · Signin · Password reset · Email verification · Onboarding wizard</text>
+  <text x="512" y="140" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">JWT sessions · bcrypt · Rate limiting · RBAC enforcement</text>
+
+  <!-- Layer 2: Workspace App -->
+  <rect x="20" y="182" width="960" height="100" rx="8" fill="white" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="20" y="182" width="960" height="28" rx="8" fill="#eff6ff"/>
+  <rect x="20" y="198" width="960" height="12" fill="#eff6ff"/>
+  <text x="32" y="200" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#1d4ed8" letter-spacing="0.5">WORKSPACE APPLICATION (AUTHENTICATED)</text>
+
+  <!-- App modules -->
+  <g font-family="system-ui, sans-serif" font-size="11">
+    <rect x="32" y="218" width="96" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="80" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">Dashboard</text>
+    <text x="80" y="248" text-anchor="middle" fill="#1e40af" font-size="10">Command</text>
+
+    <rect x="138" y="218" width="96" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="186" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">Suppliers</text>
+    <text x="186" y="248" text-anchor="middle" fill="#1e40af" font-size="10">Graph</text>
+
+    <rect x="244" y="218" width="96" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="292" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">Plots</text>
+    <text x="292" y="248" text-anchor="middle" fill="#1e40af" font-size="10">Geolocation</text>
+
+    <rect x="350" y="218" width="96" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="398" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">Evidence</text>
+    <text x="398" y="248" text-anchor="middle" fill="#1e40af" font-size="10">Vault</text>
+
+    <rect x="456" y="218" width="96" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="504" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">AI Ops</text>
+    <text x="504" y="248" text-anchor="middle" fill="#1e40af" font-size="10">Intelligence</text>
+
+    <rect x="562" y="218" width="96" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="610" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">Reports</text>
+    <text x="610" y="248" text-anchor="middle" fill="#1e40af" font-size="10">Audit Packs</text>
+
+    <rect x="668" y="218" width="96" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="716" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">Billing</text>
+    <text x="716" y="248" text-anchor="middle" fill="#1e40af" font-size="10">Subscriptions</text>
+
+    <rect x="774" y="218" width="96" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="822" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">Developers</text>
+    <text x="822" y="248" text-anchor="middle" fill="#1e40af" font-size="10">API + Webhooks</text>
+
+    <rect x="880" y="218" width="88" height="36" rx="4" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
+    <text x="924" y="233" text-anchor="middle" font-weight="600" fill="#1e40af">Admin</text>
+    <text x="924" y="248" text-anchor="middle" fill="#1e40af" font-size="10">Console</text>
+  </g>
+
+  <!-- Arrow down -->
+  <line x1="500" y1="282" x2="500" y2="308" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- Layer 3: Next.js framework -->
+  <rect x="20" y="310" width="960" height="52" rx="8" fill="#1e293b"/>
+  <text x="500" y="331" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="13" fill="white">Next.js 16 App Router  ·  Server Actions  ·  Server Components  ·  TypeScript 6</text>
+  <text x="500" y="351" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#94a3b8">Zod validation  ·  Rate limiting  ·  Entitlement enforcement  ·  Audit logging</text>
+
+  <!-- Arrow down -->
+  <line x1="300" y1="362" x2="300" y2="388" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+  <line x1="700" y1="362" x2="700" y2="388" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- Layer 4a: Database -->
+  <rect x="20" y="390" width="450" height="96" rx="8" fill="white" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="20" y="390" width="450" height="28" rx="8" fill="#fdf2f8"/>
+  <rect x="20" y="406" width="450" height="12" fill="#fdf2f8"/>
+  <text x="32" y="408" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#9d174d" letter-spacing="0.5">DATABASE LAYER</text>
+  <text x="32" y="434" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">PostgreSQL 16 · Prisma 7 · Connection pooling</text>
+  <text x="32" y="452" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Workspace isolation · Transactional operations · Audit log</text>
+  <text x="32" y="470" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Usage events · Entitlements · Migration history</text>
+
+  <!-- Layer 4b: Async -->
+  <rect x="530" y="390" width="450" height="96" rx="8" fill="white" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="530" y="390" width="450" height="28" rx="8" fill="#fefce8"/>
+  <rect x="530" y="406" width="450" height="12" fill="#fefce8"/>
+  <text x="542" y="408" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#854d0e" letter-spacing="0.5">ASYNC LAYER</text>
+  <text x="542" y="434" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Redis 7 · BullMQ · Evidence extraction queue</text>
+  <text x="542" y="452" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Webhook retry queue · Dunning sweep · Backup tasks</text>
+  <text x="542" y="470" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Scheduled cron tasks · Job monitoring</text>
+
+  <!-- Arrow down -->
+  <line x1="500" y1="486" x2="500" y2="512" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="4,3"/>
+
+  <!-- Layer 5: Provider layer -->
+  <rect x="20" y="514" width="960" height="120" rx="8" fill="white" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="20" y="514" width="960" height="28" rx="8" fill="#f0fdf4"/>
+  <rect x="20" y="530" width="960" height="12" fill="#f0fdf4"/>
+  <text x="32" y="532" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#14532d" letter-spacing="0.5">PROVIDER LAYER</text>
+
+  <g font-family="system-ui, sans-serif">
+    <!-- AI -->
+    <rect x="32" y="550" width="140" height="68" rx="6" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="102" y="568" text-anchor="middle" font-weight="700" font-size="11" fill="#14532d">AI Extraction</text>
+    <text x="102" y="584" text-anchor="middle" font-size="10" fill="#6b7280">OpenAI GPT-4o</text>
+    <text x="102" y="598" text-anchor="middle" font-size="10" fill="#6b7280">Groq Llama (failover)</text>
+    <text x="102" y="612" text-anchor="middle" font-size="10" fill="#6b7280">Embeddings</text>
+
+    <!-- Storage -->
+    <rect x="182" y="550" width="140" height="68" rx="6" fill="#fff7ed" stroke="#fed7aa" stroke-width="1"/>
+    <text x="252" y="568" text-anchor="middle" font-weight="700" font-size="11" fill="#c2410c">Storage</text>
+    <text x="252" y="584" text-anchor="middle" font-size="10" fill="#6b7280">AWS S3</text>
+    <text x="252" y="598" text-anchor="middle" font-size="10" fill="#6b7280">Cloudflare R2</text>
+    <text x="252" y="612" text-anchor="middle" font-size="10" fill="#6b7280">Presigned uploads</text>
+
+    <!-- Email -->
+    <rect x="332" y="550" width="140" height="68" rx="6" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="402" y="568" text-anchor="middle" font-weight="700" font-size="11" fill="#1e40af">Email</text>
+    <text x="402" y="584" text-anchor="middle" font-size="10" fill="#6b7280">SendGrid</text>
+    <text x="402" y="598" text-anchor="middle" font-size="10" fill="#6b7280">Transactional</text>
+    <text x="402" y="612" text-anchor="middle" font-size="10" fill="#6b7280">Lifecycle email</text>
+
+    <!-- Billing -->
+    <rect x="482" y="550" width="140" height="68" rx="6" fill="#fdf4ff" stroke="#e9d5ff" stroke-width="1"/>
+    <text x="552" y="568" text-anchor="middle" font-weight="700" font-size="11" fill="#7e22ce">Billing</text>
+    <text x="552" y="584" text-anchor="middle" font-size="10" fill="#6b7280">Stripe</text>
+    <text x="552" y="598" text-anchor="middle" font-size="10" fill="#6b7280">Razorpay · PayPal</text>
+    <text x="552" y="612" text-anchor="middle" font-size="10" fill="#6b7280">Webhooks · Dunning</text>
+
+    <!-- Observability -->
+    <rect x="632" y="550" width="140" height="68" rx="6" fill="#fff1f2" stroke="#fecdd3" stroke-width="1"/>
+    <text x="702" y="568" text-anchor="middle" font-weight="700" font-size="11" fill="#9f1239">Observability</text>
+    <text x="702" y="584" text-anchor="middle" font-size="10" fill="#6b7280">Sentry (errors)</text>
+    <text x="702" y="598" text-anchor="middle" font-size="10" fill="#6b7280">PostHog (analytics)</text>
+    <text x="702" y="612" text-anchor="middle" font-size="10" fill="#6b7280">Structured logs</text>
+
+    <!-- Deployment -->
+    <rect x="782" y="550" width="178" height="68" rx="6" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="871" y="568" text-anchor="middle" font-weight="700" font-size="11" fill="#334155">Deployment</text>
+    <text x="871" y="584" text-anchor="middle" font-size="10" fill="#6b7280">Vercel · Render</text>
+    <text x="871" y="598" text-anchor="middle" font-size="10" fill="#6b7280">Docker · Netlify</text>
+    <text x="871" y="612" text-anchor="middle" font-size="10" fill="#6b7280">Standalone Next.js</text>
+  </g>
+
+  <!-- Bottom credit -->
+  <text x="500" y="660" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Terravyr Platform Architecture · terravyr.com · github.com/marketvault01-prog/Terravyr</text>
+</svg>

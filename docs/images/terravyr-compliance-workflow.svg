@@ -1,0 +1,129 @@
+<svg width="1000" height="440" viewBox="0 0 1000 440" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#14532d"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1000" height="440" fill="#f9fafb" rx="12"/>
+
+  <!-- Header -->
+  <rect width="1000" height="48" rx="12" fill="#14532d"/>
+  <rect y="36" width="1000" height="12" fill="#14532d"/>
+  <text x="24" y="30" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="15" fill="white">Terravyr — Compliance Evidence Workflow</text>
+  <text x="976" y="30" text-anchor="end" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">EUDR · Scope 3 · Audit Ready</text>
+
+  <!-- Phase labels -->
+  <text x="100" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" fill="#14532d" letter-spacing="0.8">PHASE 1</text>
+  <text x="100" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#6b7280">Onboarding</text>
+
+  <text x="300" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" fill="#14532d" letter-spacing="0.8">PHASE 2</text>
+  <text x="300" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#6b7280">Collection</text>
+
+  <text x="500" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" fill="#14532d" letter-spacing="0.8">PHASE 3</text>
+  <text x="500" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#6b7280">AI Processing</text>
+
+  <text x="700" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" fill="#14532d" letter-spacing="0.8">PHASE 4</text>
+  <text x="700" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#6b7280">Review</text>
+
+  <text x="900" y="84" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" fill="#14532d" letter-spacing="0.8">PHASE 5</text>
+  <text x="900" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#6b7280">Output</text>
+
+  <!-- Phase dividers -->
+  <line x1="200" y1="70" x2="200" y2="400" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="400" y1="70" x2="400" y2="400" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="600" y1="70" x2="600" y2="400" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="800" y1="70" x2="800" y2="400" stroke="#e5e7eb" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Step nodes -->
+  <!-- Phase 1 -->
+  <rect x="32" y="112" width="136" height="48" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+  <text x="100" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#14532d">Add Supplier</text>
+  <text x="100" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#166534">Name · country · commodity</text>
+
+  <rect x="32" y="176" width="136" height="48" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+  <text x="100" y="195" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#14532d">Map Plots</text>
+  <text x="100" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#166534">GPS · hectares · crop</text>
+
+  <rect x="32" y="240" width="136" height="48" rx="8" fill="#dcfce7" stroke="#86efac" stroke-width="1.5"/>
+  <text x="100" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#14532d">Send Portal</text>
+  <text x="100" y="277" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#166534">Secure invite link</text>
+
+  <!-- Phase 2 -->
+  <rect x="232" y="112" width="136" height="48" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="300" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#1e40af">Upload Evidence</text>
+  <text x="300" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#1e40af">PDF · images · docs</text>
+
+  <rect x="232" y="176" width="136" height="48" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="300" y="195" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#1e40af">Paste Text</text>
+  <text x="300" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#1e40af">Certificates · records</text>
+
+  <rect x="232" y="240" width="136" height="48" rx="8" fill="#dbeafe" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="300" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#1e40af">Portal Submit</text>
+  <text x="300" y="277" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#1e40af">Supplier self-service</text>
+
+  <!-- Phase 3 -->
+  <rect x="432" y="112" width="136" height="48" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="500" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#92400e">AI Extraction</text>
+  <text x="500" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#92400e">GPT-4o / Groq</text>
+
+  <rect x="432" y="176" width="136" height="48" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="500" y="195" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#92400e">Confidence Score</text>
+  <text x="500" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#92400e">Fields + risk alerts</text>
+
+  <rect x="432" y="240" width="136" height="48" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="500" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#92400e">Missing Evidence</text>
+  <text x="500" y="277" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#92400e">Gap identification</text>
+
+  <!-- Phase 4 -->
+  <rect x="632" y="112" width="136" height="48" rx="8" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="1.5"/>
+  <text x="700" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#7e22ce">Reviewer Queue</text>
+  <text x="700" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#7e22ce">Needs review items</text>
+
+  <rect x="632" y="176" width="136" height="48" rx="8" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="1.5"/>
+  <text x="700" y="195" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#7e22ce">Sign-off</text>
+  <text x="700" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#7e22ce">Approve · reject · note</text>
+
+  <rect x="632" y="240" width="136" height="48" rx="8" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="1.5"/>
+  <text x="700" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#7e22ce">Risk Flags</text>
+  <text x="700" y="277" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#7e22ce">Deforestation alerts</text>
+
+  <!-- Phase 5 -->
+  <rect x="832" y="112" width="136" height="48" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="900" y="131" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#991b1b">Audit Pack PDF</text>
+  <text x="900" y="149" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#991b1b">Branded · verified</text>
+
+  <rect x="832" y="176" width="136" height="48" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="900" y="195" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#991b1b">EUDR Statement</text>
+  <text x="900" y="213" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#991b1b">Due diligence doc</text>
+
+  <rect x="832" y="240" width="136" height="48" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="900" y="259" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="12" fill="#991b1b">Buyer Delivery</text>
+  <text x="900" y="277" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#991b1b">Ready to send</text>
+
+  <!-- Flow arrows between phases -->
+  <line x1="168" y1="136" x2="230" y2="136" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="168" y1="200" x2="230" y2="200" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="168" y1="264" x2="230" y2="264" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <line x1="368" y1="136" x2="430" y2="136" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="368" y1="200" x2="430" y2="200" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="368" y1="264" x2="430" y2="264" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <line x1="568" y1="136" x2="630" y2="136" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="568" y1="200" x2="630" y2="200" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="568" y1="264" x2="630" y2="264" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <line x1="768" y1="136" x2="830" y2="136" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="768" y1="200" x2="830" y2="200" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+  <line x1="768" y1="264" x2="830" y2="264" stroke="#14532d" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- Bottom audit trail bar -->
+  <rect x="20" y="316" width="960" height="52" rx="8" fill="white" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="500" y="337" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="11" fill="#374151" letter-spacing="0.5">AUDIT TRAIL — EVERY ACTION RECORDED</text>
+  <text x="500" y="357" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Upload timestamps · AI job logs · Reviewer sign-offs · Export records · User activity · Billing events · API calls</text>
+
+  <!-- Footer -->
+  <text x="500" y="420" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Terravyr EUDR Compliance Workflow · terravyr.com</text>
+</svg>

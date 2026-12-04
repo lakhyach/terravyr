@@ -1,0 +1,45 @@
+<svg width="1800" height="1200" viewBox="0 0 1800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1800" height="1200" fill="#061B0E"/>
+  <path d="M0 0H1800V1200H0V0Z" fill="url(#bg)"/>
+  <g opacity="0.34">
+    <path d="M220 893C420 772 564 805 730 684C896 564 925 373 1127 309C1329 245 1499 331 1705 202" stroke="#D8F59C" stroke-width="2"/>
+    <path d="M128 758C362 648 510 673 673 563C837 454 893 299 1069 246C1245 193 1417 252 1664 118" stroke="#7FCF7B" stroke-width="2"/>
+    <path d="M0 1025C312 876 528 913 736 797C944 680 1014 521 1194 464C1374 407 1535 456 1800 333" stroke="#C1A861" stroke-width="2"/>
+  </g>
+  <g opacity="0.28">
+    <path d="M1055 110C1210 234 1322 360 1390 514C1457 668 1483 833 1474 1062" stroke="#F7F8F4"/>
+    <path d="M860 90C1034 238 1147 389 1200 565C1253 741 1249 920 1193 1135" stroke="#F7F8F4"/>
+    <path d="M662 160C831 306 923 452 948 612C973 771 939 925 844 1095" stroke="#F7F8F4"/>
+  </g>
+  <g opacity="0.9">
+    <path d="M316 965H1484" stroke="#F7F8F4" stroke-opacity="0.16"/>
+    <path d="M374 861H1542" stroke="#F7F8F4" stroke-opacity="0.13"/>
+    <path d="M432 757H1600" stroke="#F7F8F4" stroke-opacity="0.1"/>
+    <path d="M490 653H1658" stroke="#F7F8F4" stroke-opacity="0.08"/>
+  </g>
+  <g opacity="0.9">
+    <path d="M482 350L607 293L730 364L875 287L1014 349L1163 270L1327 342" stroke="#F7F8F4" stroke-opacity="0.28"/>
+    <path d="M482 350L526 497L684 538L748 690L913 726L1025 874L1196 904" stroke="#F7F8F4" stroke-opacity="0.18"/>
+    <path d="M1327 342L1275 514L1127 594L1058 755L913 726" stroke="#F7F8F4" stroke-opacity="0.16"/>
+  </g>
+  <g fill="#F7F8F4">
+    <rect x="472" y="340" width="20" height="20" rx="2" opacity="0.9"/>
+    <rect x="720" y="354" width="20" height="20" rx="2" opacity="0.86"/>
+    <rect x="1004" y="339" width="20" height="20" rx="2" opacity="0.82"/>
+    <rect x="1317" y="332" width="20" height="20" rx="2" opacity="0.72"/>
+    <rect x="903" y="716" width="20" height="20" rx="2" opacity="0.8"/>
+  </g>
+  <path d="M0 0H1800V1200H0V0Z" fill="url(#vignette)"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1800" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#031107"/>
+      <stop offset="0.5" stop-color="#0A2B15"/>
+      <stop offset="1" stop-color="#061B0E"/>
+    </linearGradient>
+    <radialGradient id="vignette" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(980 568) rotate(90) scale(746 1120)">
+      <stop stop-color="#D8F59C" stop-opacity="0.08"/>
+      <stop offset="0.54" stop-color="#052E16" stop-opacity="0"/>
+      <stop offset="1" stop-color="#010904" stop-opacity="0.68"/>
+    </radialGradient>
+  </defs>
+</svg>

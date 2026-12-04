@@ -1,0 +1,42 @@
+version: 2026.07.02
+cameras:
+  hero:
+    x: 18
+    y: -22
+    z: 16
+    targetX: 0
+    targetY: 0
+    targetZ: 0
+    fov: 42
+  manufacturing:
+    x: 12
+    y: -14
+    z: 12
+    targetX: 0
+    targetY: 0
+    targetZ: 0
+    fov: 45
+  port:
+    x: 18
+    y: -8
+    z: 14
+    targetX: 4
+    targetY: 0
+    targetZ: 0
+    fov: 45
+  rail:
+    x: -18
+    y: -10
+    z: 14
+    targetX: -4
+    targetY: 0
+    targetZ: 0
+    fov: 45
+  operations:
+    x: 0
+    y: -24
+    z: 20
+    targetX: 0
+    targetY: 0
+    targetZ: 0
+    fov: 40

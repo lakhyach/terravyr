@@ -1,0 +1,202 @@
+name: PR Checks
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  pull-requests: write
+  contents: read
+
+jobs:
+  pr-size:
+    name: PR Size Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Check PR size
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+              per_page: 100,
+            });
+            const additions = files.reduce((sum, f) => sum + f.additions, 0);
+            const deletions = files.reduce((sum, f) => sum + f.deletions, 0);
+            const total = additions + deletions;
+            const changed = files.length;
+
+            let label = 'size/S';
+            if (total > 1000 || changed > 30) label = 'size/XL';
+            else if (total > 500 || changed > 20) label = 'size/L';
+            else if (total > 200 || changed > 10) label = 'size/M';
+
+            console.log(`PR size: +${additions} -${deletions} across ${changed} files → ${label}`);
+
+            // Label is informational only — large PRs are not blocked
+            if (total > 1000) {
+              core.warning(`Large PR: ${total} line changes. Consider splitting into smaller PRs for easier review.`);
+            }
+
+  conventional-commits:
+    name: Conventional Commits
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Validate PR title
+        run: |
+          TITLE="${{ github.event.pull_request.title }}"
+          # Conventional commit pattern: type(scope): description
+          PATTERN="^(feat|fix|docs|style|refactor|perf|test|build|ci|chore|revert)(\(.+\))?: .{1,100}$"
+          if echo "$TITLE" | grep -qE "$PATTERN"; then
+            echo "✓ PR title follows conventional commits: $TITLE"
+          else
+            echo "⚠ PR title does not follow conventional commits format."
+            echo "  Expected: type(scope): description"
+            echo "  Example:  feat(evidence): add AI confidence threshold control"
+            echo "  Got:      $TITLE"
+            # Warning only — not a hard block
+            exit 0
+          fi
+
+  draft-check:
+    name: Draft Check
+    runs-on: ubuntu-latest
+    if: github.event.pull_request.draft == false
+    steps:
+      - name: PR is ready for review
+        run: echo "PR is not a draft — proceeding with checks."
+
+  branch-name:
+    name: Branch Name
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check branch naming convention
+        run: |
+          BRANCH="${{ github.head_ref }}"
+          PATTERN="^(feat|fix|docs|refactor|chore|test|perf|ci|hotfix|release)\/.+"
+          if echo "$BRANCH" | grep -qE "$PATTERN"; then
+            echo "✓ Branch name follows convention: $BRANCH"
+          else
+            echo "⚠ Branch name does not follow convention: $BRANCH"
+            echo "  Expected format: type/description — e.g. feat/audit-pack-pdf"
+            # Advisory only
+          fi
+
+  type-check:
+    name: TypeScript
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx tsc --noEmit --incremental false
+
+  lint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run lint
+
+  unit-tests:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run test:unit
+
+  build-check:
+    name: Build
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      # Minimal env for build validation
+      AUTH_SECRET: pr_check_secret_32_chars_minimum_ok!
+      SECRET_VAULT_KEY: pr_check_vault_32_chars_minimum_ok!
+      DATABASE_URL: postgresql://terravyr:terravyr@localhost:5432/terravyr
+      REDIS_URL: redis://localhost:6379
+      OPENAI_API_KEY: ${{ format('sk-proj-{0}', 'ci000000000000000000000000000000') }}
+      STRIPE_SECRET_KEY: ${{ format('sk_{0}_{1}', 'test', 'ci000000000000000000000000000000') }}
+      STRIPE_WEBHOOK_SECRET: ${{ format('whsec_{0}', 'ci000000000000000000000000000000') }}
+      STRIPE_PRICE_STARTER_MONTHLY: price_ciStarter000000000000000000
+      STRIPE_PRICE_GROWTH_MONTHLY: price_ciGrowth000000000000000000
+      STRIPE_PRICE_SCALE_MONTHLY: price_ciScale000000000000000000
+      S3_BUCKET: terravyr-pr-check
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY_ID: pr_access_key
+      S3_SECRET_ACCESS_KEY: pr_secret_key_32_chars_minimum_ok
+      SENDGRID_API_KEY: ${{ format('SG.{0}.{1}', 'pr0000000000000000000000', 'pr0000000000000000000000000000000000000000000') }}
+      SMTP_FROM: Terravyr PR <pr@terravyr.test>
+      SENTRY_DSN: https://public@example.ingest.sentry.io/1
+      POSTHOG_API_KEY: phc_pr0000000000000000000000000000
+      POSTHOG_HOST: https://app.posthog.com
+      ALERT_EMAIL: pr@terravyr.test
+      BACKUP_PREFIX: backups/postgres
+      BACKUP_RETENTION_DAYS: "30"
+      BACKUP_S3_KEY: backups/postgres/2026/06/11/terravyr-postgres-20260611T000000000Z.dump
+      RESTORE_DATABASE_URL: postgresql://terravyr:terravyr@localhost:5432/terravyr_restore
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run build
+
+  summary:
+    name: PR Summary
+    runs-on: ubuntu-latest
+    needs: [type-check, lint, unit-tests, build-check]
+    if: always()
+    steps:
+      - name: Summarise results
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const jobs = {
+              'TypeScript': '${{ needs.type-check.result }}',
+              'ESLint':     '${{ needs.lint.result }}',
+              'Unit Tests': '${{ needs.unit-tests.result }}',
+              'Build':      '${{ needs.build-check.result }}',
+            };
+            const icon = r => r === 'success' ? '✅' : r === 'skipped' ? '⏭️' : '❌';
+            const rows = Object.entries(jobs).map(([k, v]) => `| ${icon(v)} ${k} | ${v} |`).join('\n');
+            const body = `## PR Checks\n\n| Check | Result |\n|---|---|\n${rows}`;
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

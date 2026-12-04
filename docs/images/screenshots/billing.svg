@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1a12"/>
+      <stop offset="100%" style="stop-color:#0d2118"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#132b1c"/>
+      <stop offset="100%" style="stop-color:#0f2217"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="240" height="800" fill="#0b1f14"/>
+  <rect x="20" y="18" width="32" height="32" rx="6" fill="#16a34a"/>
+  <text x="60" y="40" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f0fdf4">Terravyr</text>
+  <rect x="28" y="82" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="94" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Dashboard</text>
+  <line x1="20" y1="110" x2="220" y2="110" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="28" y="130" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">WORKSPACE</text>
+  <rect x="28" y="142" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="154" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Settings</text>
+  <rect x="28" y="172" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="184" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Members</text>
+  <rect x="12" y="202" width="216" height="34" rx="6" fill="#16a34a" opacity="0.2"/>
+  <rect x="28" y="212" width="16" height="14" rx="3" fill="#4ade80"/>
+  <text x="52" y="224" font-family="system-ui, sans-serif" font-size="13" fill="#4ade80">Billing</text>
+  <rect x="28" y="252" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="264" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">API &amp; Webhooks</text>
+  <rect x="28" y="292" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="304" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Notifications</text>
+  <rect x="28" y="332" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="344" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Audit Log</text>
+
+  <!-- Header -->
+  <text x="260" y="44" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#f0fdf4">Billing &amp; Subscription</text>
+  <text x="260" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#6b7280">Demo Workspace · Growth Plan · Active</text>
+
+  <!-- Current plan card -->
+  <rect x="260" y="82" width="700" height="160" rx="10" fill="url(#card)" stroke="#16a34a" stroke-width="2"/>
+  <rect x="280" y="98" width="68" height="22" rx="11" fill="#14532d"/>
+  <text x="314" y="113" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80" text-anchor="middle">● Active</text>
+  <rect x="356" y="98" width="52" height="22" rx="11" fill="#0f2217" stroke="#16a34a" stroke-width="1"/>
+  <text x="382" y="113" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80" text-anchor="middle">Growth</text>
+  <text x="280" y="148" font-family="system-ui, sans-serif" font-size="36" font-weight="700" fill="#f0fdf4">$179</text>
+  <text x="360" y="148" font-family="system-ui, sans-serif" font-size="14" fill="#9ca3af">/month</text>
+  <text x="280" y="170" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">Next billing: July 20, 2026 · Visa ending 4242</text>
+  <line x1="280" y1="186" x2="940" y2="186" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="280" y="210" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">5 seats · 200 suppliers · 3,000 plots · 1,500 AI credits/mo · 20 exports/mo</text>
+  <rect x="800" y="100" width="120" height="32" rx="6" fill="#16a34a"/>
+  <text x="860" y="120" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Upgrade Plan</text>
+  <rect x="800" y="142" width="120" height="28" rx="6" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="860" y="160" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Billing Portal</text>
+
+  <!-- Usage meters -->
+  <rect x="972" y="82" width="288" height="160" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="992" y="108" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f0fdf4">Usage This Period</text>
+  <text x="992" y="132" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Seats</text>
+  <rect x="1040" y="122" width="200" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="1040" y="122" width="100" height="8" rx="4" fill="#16a34a"/>
+  <text x="1240" y="132" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="end">3 / 5</text>
+  <text x="992" y="156" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Suppliers</text>
+  <rect x="1040" y="146" width="200" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="1040" y="146" width="47" height="8" rx="4" fill="#16a34a"/>
+  <text x="1240" y="156" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="end">47 / 200</text>
+  <text x="992" y="180" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">AI Credits</text>
+  <rect x="1040" y="170" width="200" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="1040" y="170" width="131" height="8" rx="4" fill="#d97706"/>
+  <text x="1240" y="180" font-family="system-ui, sans-serif" font-size="11" fill="#f59e0b" text-anchor="end">987 / 1,500</text>
+  <text x="992" y="204" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Exports</text>
+  <rect x="1040" y="194" width="200" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="1040" y="194" width="140" height="8" rx="4" fill="#16a34a"/>
+  <text x="1240" y="204" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="end">14 / 20</text>
+  <text x="992" y="228" font-family="system-ui, sans-serif" font-size="11" fill="#f59e0b">⚠ AI credits at 66% — consider upgrading to Scale</text>
+
+  <!-- Plan comparison table -->
+  <rect x="260" y="258" width="1000" height="300" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="280" y="286" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f0fdf4">Plan Comparison</text>
+  <!-- Table headers -->
+  <rect x="270" y="298" width="980" height="32" rx="4" fill="#0f2217"/>
+  <text x="290" y="319" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">Feature</text>
+  <text x="550" y="319" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280" text-anchor="middle">Starter · $49/mo</text>
+  <text x="730" y="319" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">Growth · $179/mo ✓</text>
+  <text x="950" y="319" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">Scale · $599/mo</text>
+  <!-- Row data -->
+  <text x="290" y="352" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Seats</text>
+  <text x="550" y="352" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">2</text>
+  <text x="730" y="352" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">5</text>
+  <text x="950" y="352" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">Unlimited</text>
+  <line x1="270" y1="362" x2="1250" y2="362" stroke="#1e3a2a" stroke-width="0.5"/>
+  <text x="290" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Suppliers</text>
+  <text x="550" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">50</text>
+  <text x="730" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">200</text>
+  <text x="950" y="382" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">Unlimited</text>
+  <line x1="270" y1="392" x2="1250" y2="392" stroke="#1e3a2a" stroke-width="0.5"/>
+  <text x="290" y="412" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">AI Credits / mo</text>
+  <text x="550" y="412" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">300</text>
+  <text x="730" y="412" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">1,500</text>
+  <text x="950" y="412" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">5,000</text>
+  <line x1="270" y1="422" x2="1250" y2="422" stroke="#1e3a2a" stroke-width="0.5"/>
+  <text x="290" y="442" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Exports / mo</text>
+  <text x="550" y="442" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">3</text>
+  <text x="730" y="442" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">20</text>
+  <text x="950" y="442" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">Unlimited</text>
+  <line x1="270" y1="452" x2="1250" y2="452" stroke="#1e3a2a" stroke-width="0.5"/>
+  <text x="290" y="472" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">API Tokens</text>
+  <text x="550" y="472" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">1</text>
+  <text x="730" y="472" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">3</text>
+  <text x="950" y="472" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">10</text>
+  <line x1="270" y1="482" x2="1250" y2="482" stroke="#1e3a2a" stroke-width="0.5"/>
+  <text x="290" y="502" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Webhooks</text>
+  <text x="550" y="502" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">1</text>
+  <text x="730" y="502" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">5</text>
+  <text x="950" y="502" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">20</text>
+  <line x1="270" y1="512" x2="1250" y2="512" stroke="#1e3a2a" stroke-width="0.5"/>
+  <text x="290" y="532" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Semantic Search</text>
+  <text x="550" y="532" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">—</text>
+  <text x="730" y="532" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80" text-anchor="middle">✓</text>
+  <text x="950" y="532" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">✓</text>
+  <!-- CTA row -->
+  <rect x="490" y="546" width="130" height="28" rx="6" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="555" y="564" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Current plan</text>
+  <rect x="670" y="546" width="130" height="28" rx="6" fill="#132b1c" stroke="#16a34a" stroke-width="1"/>
+  <text x="735" y="564" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80" text-anchor="middle">Current plan ✓</text>
+  <rect x="890" y="546" width="130" height="28" rx="6" fill="#16a34a"/>
+  <text x="955" y="564" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#fff" text-anchor="middle">Upgrade to Scale</text>
+
+  <!-- Invoice section -->
+  <rect x="260" y="572" width="480" height="180" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="280" y="600" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f0fdf4">Recent Invoices</text>
+  <rect x="280" y="616" width="440" height="40" rx="6" fill="#0f2217"/>
+  <text x="296" y="640" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">INV-2026-06 · June 2026</text>
+  <text x="596" y="640" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80">$179.00 · Paid</text>
+  <rect x="654" y="626" width="60" height="22" rx="5" fill="#14532d"/>
+  <text x="684" y="641" font-family="system-ui, sans-serif" font-size="10" fill="#4ade80" text-anchor="middle">PDF ↓</text>
+  <rect x="280" y="664" width="440" height="40" rx="6" fill="#0d1f12"/>
+  <text x="296" y="688" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">INV-2026-05 · May 2026</text>
+  <text x="596" y="688" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80">$179.00 · Paid</text>
+  <rect x="654" y="674" width="60" height="22" rx="5" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="684" y="689" font-family="system-ui, sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">PDF ↓</text>
+  <rect x="280" y="712" width="440" height="32" rx="6" fill="#0d1f12"/>
+  <text x="296" y="732" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">INV-2026-04 · April 2026</text>
+  <text x="596" y="732" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80">$179.00 · Paid</text>
+
+  <!-- Payment methods -->
+  <rect x="754" y="572" width="506" height="180" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="774" y="600" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f0fdf4">Payment Method</text>
+  <rect x="774" y="616" width="466" height="56" rx="8" fill="#0f2217" stroke="#16a34a" stroke-width="1"/>
+  <rect x="792" y="628" width="48" height="32" rx="4" fill="#1a56db"/>
+  <text x="816" y="648" font-family="system-ui, sans-serif" font-size="10" fill="#fff" text-anchor="middle">VISA</text>
+  <text x="854" y="636" font-family="system-ui, sans-serif" font-size="13" fill="#f0fdf4">•••• •••• •••• 4242</text>
+  <text x="854" y="654" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Expires 12/2027</text>
+  <rect x="1170" y="628" width="60" height="24" rx="5" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="1200" y="644" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Edit</text>
+  <rect x="774" y="680" width="224" height="28" rx="6" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="886" y="698" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">+ Add Payment Method</text>
+  <text x="774" y="726" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">Billing providers: Stripe (active) · Razorpay · PayPal</text>
+  <text x="774" y="744" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Change provider in workspace settings</text>
+
+  <rect x="0" y="794" width="1280" height="6" fill="#16a34a" opacity="0.3"/>
+</svg>

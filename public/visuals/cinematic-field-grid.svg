@@ -1,0 +1,33 @@
+<svg width="2400" height="1400" viewBox="0 0 2400 1400" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="2400" height="1400" fill="#061B0E"/>
+  <path d="M-120 1130C255 1004 536 1048 835 927C1135 806 1221 616 1510 536C1798 456 2052 542 2520 341" stroke="#7FCF7B" stroke-width="3" stroke-opacity="0.2"/>
+  <path d="M-160 1198C236 1057 558 1127 877 991C1196 855 1278 666 1568 588C1859 510 2142 604 2578 405" stroke="#D8F59C" stroke-width="2" stroke-opacity="0.16"/>
+  <path d="M-100 1004C247 909 544 929 770 806C996 683 1118 521 1393 462C1668 404 1908 474 2526 214" stroke="#2E8A5E" stroke-width="3" stroke-opacity="0.25"/>
+  <path d="M-120 774C192 696 493 691 743 578C992 465 1125 335 1392 291C1659 247 1916 301 2488 94" stroke="#C9B46C" stroke-width="2" stroke-opacity="0.13"/>
+  <g opacity="0.32">
+    <path d="M120 1360L1760 60" stroke="#F4F0D7" stroke-opacity="0.11"/>
+    <path d="M260 1420L1900 120" stroke="#F4F0D7" stroke-opacity="0.1"/>
+    <path d="M400 1480L2040 180" stroke="#F4F0D7" stroke-opacity="0.08"/>
+    <path d="M540 1540L2180 240" stroke="#F4F0D7" stroke-opacity="0.07"/>
+    <path d="M-60 1260L1580 -40" stroke="#F4F0D7" stroke-opacity="0.1"/>
+  </g>
+  <g opacity="0.28">
+    <path d="M1030 0V1400" stroke="#F4F0D7" stroke-opacity="0.08"/>
+    <path d="M1290 0V1400" stroke="#F4F0D7" stroke-opacity="0.07"/>
+    <path d="M1550 0V1400" stroke="#F4F0D7" stroke-opacity="0.06"/>
+    <path d="M1810 0V1400" stroke="#F4F0D7" stroke-opacity="0.05"/>
+    <path d="M770 0V1400" stroke="#F4F0D7" stroke-opacity="0.06"/>
+  </g>
+  <path d="M0 1400H2400V965C2111 1062 1894 1064 1655 1037C1374 1005 1213 1042 1008 1134C804 1225 583 1305 0 1274V1400Z" fill="url(#soil)"/>
+  <path d="M0 0H2400V356C2079 504 1859 510 1622 479C1377 446 1237 471 1019 555C801 638 581 701 0 682V0Z" fill="url(#canopy)"/>
+  <defs>
+    <linearGradient id="soil" x1="1200" y1="965" x2="1200" y2="1400" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0E3C1C" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#031107" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="canopy" x1="1200" y1="0" x2="1200" y2="682" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B2F16" stop-opacity="0.86"/>
+      <stop offset="1" stop-color="#0B2F16" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>

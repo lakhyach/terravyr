@@ -1,0 +1,49 @@
+{
+  "apiVersion": "2026.07.04",
+  "artifacts": [
+    "public/terravyr_twin_next.glb",
+    "public/terravyr_twin_next.manifest.json",
+    "public/terravyr_twin_next.metadata.json",
+    "public/terravyr_twin_next.analytics.json",
+    "public/terravyr_twin_next.routes.json",
+    "public/terravyr_twin_next.incidents.json",
+    "public/terravyr_twin_next.ai.json",
+    "public/terravyr_twin_next.simulation.json",
+    "public/terravyr_twin_next.camera_tours.json",
+    "public/terravyr_twin_next.runtime_performance.json"
+  ],
+  "cameraPreset": "dashboard",
+  "generatorVersion": "2.0.0",
+  "lightingProfile": "midday",
+  "profile": "development",
+  "runtimeSummary": {
+    "apiVersion": "2026.07.04",
+    "availableDomains": [
+      "metadata",
+      "districtIntelligence",
+      "routes",
+      "analytics",
+      "incidents",
+      "simulation",
+      "ai",
+      "cameraTours",
+      "runtimePerformance"
+    ],
+    "dataPresent": {
+      "ai": false,
+      "analytics": false,
+      "cameraTours": false,
+      "districtIntelligence": false,
+      "incidents": false,
+      "metadata": false,
+      "routes": false,
+      "runtimePerformance": false,
+      "simulation": false
+    },
+    "seed": 123456,
+    "version": "2026.07.04"
+  },
+  "scene": "phase5",
+  "seed": 123456,
+  "version": "2026.07.04"
+}

@@ -1,0 +1,17 @@
+{
+  "animationCount": 0,
+  "materialCount": 0,
+  "meshCount": 0,
+  "metrics": {
+    "avgPolygonsPerMesh": 0.0,
+    "avgVerticesPerMesh": 0.0,
+    "estimatedDrawCalls": 1,
+    "materialsPerMesh": 0.0
+  },
+  "objectCount": 0,
+  "seed": 123456,
+  "textureCount": 0,
+  "totalPolygons": 0,
+  "totalVertices": 0,
+  "version": "2026.07.04"
+}

@@ -1,0 +1,28 @@
+import type { MetadataRoute } from "next";
+
+export default function robots(): MetadataRoute.Robots {
+  return {
+    rules: [
+      {
+        userAgent: "*",
+        allow: "/",
+        disallow: [
+          "/account",
+          "/activity",
+          "/admin",
+          "/billing",
+          "/debug",
+          "/developers",
+          "/members",
+          "/notifications",
+          "/profile",
+          "/settings",
+          "/workspace",
+          "/api",
+        ],
+      },
+    ],
+    host: "https://terravyr.com",
+    sitemap: "https://terravyr.com/sitemap.xml",
+  };
+}

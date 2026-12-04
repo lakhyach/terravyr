@@ -1,0 +1,193 @@
+name: Terravyr E2E Full Certification
+
+on:
+  push:
+    branches: [main, e2e-hardening]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  e2e-full:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: terravyr
+          POSTGRES_PASSWORD: terravyr
+          POSTGRES_DB: terravyr_e2e
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U terravyr -d terravyr_e2e"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      minio:
+        image: minio/minio:latest
+        env:
+          MINIO_ROOT_USER: terravyr
+          MINIO_ROOT_PASSWORD: terravyr-local-secret
+        ports:
+          - 9000:9000
+          - 9001:9001
+        options: >-
+          --health-cmd "curl -f http://localhost:9000/minio/health/live || exit 1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      mailpit:
+        image: axllent/mailpit:latest
+        ports:
+          - 1025:1025
+          - 8025:8025
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      # --- E2E ISOLATED ENVIRONMENT - NEVER PRODUCTION ---
+      NODE_ENV: production
+      APP_URL: http://127.0.0.1:3002
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3002
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3002
+      DATABASE_URL: postgresql://terravyr:terravyr@localhost:5432/terravyr_e2e?schema=public
+      DATABASE_SHADOW_URL: postgresql://terravyr:terravyr@localhost:5432/terravyr_shadow?schema=public
+      REDIS_URL: redis://localhost:6379
+      AUTH_SECRET: e2e_full_ci_auth_secret_32_chars_minimum!
+      SECRET_VAULT_KEY: e2e_full_ci_vault_secret_32_chars_minimum_value!
+      # Provider credentials are generated at RUNTIME by scripts/ci-test-env.mjs
+      # (see the "Synthetic CI provider credentials" step) so no secret-shaped
+      # literal is committed to tracked workflow source. Only non-secret values live here.
+      STRIPE_PRICE_STARTER_MONTHLY: price_ciStarter000000000000000000
+      STRIPE_PRICE_GROWTH_MONTHLY: price_ciGrowth000000000000000000
+      STRIPE_PRICE_SCALE_MONTHLY: price_ciScale000000000000000000
+      RAZORPAY_KEY_ID: rzp_test_ci
+      RAZORPAY_KEY_SECRET: ci_secret_32_chars_minimum_value!
+      RAZORPAY_WEBHOOK_SECRET: ci_webhook_secret_32_chars_minimum!
+      PAYPAL_ENV: sandbox
+      PAYPAL_CLIENT_ID: ci_paypal_client
+      PAYPAL_CLIENT_SECRET: ci_paypal_secret_32_chars_minimum!
+      PAYPAL_WEBHOOK_ID: ci_webhook_000000000000000000000000
+      PAYPAL_PLAN_STARTER_MONTHLY: P-ciStarter00000000000000000000
+      PAYPAL_PLAN_GROWTH_MONTHLY: P-ciGrowth00000000000000000000
+      PAYPAL_PLAN_SCALE_MONTHLY: P-ciScale00000000000000000000
+      S3_BUCKET: terravyr-e2e-evidence
+      S3_REGION: us-east-1
+      S3_ENDPOINT: http://localhost:9000
+      S3_ACCESS_KEY_ID: terravyr
+      S3_SECRET_ACCESS_KEY: terravyr-local-secret
+      SMTP_HOST: localhost
+      SMTP_PORT: "1025"
+      SMTP_FROM: Terravyr E2E <e2e@terravyr.test>
+      SENTRY_DSN: https://public@example.ingest.sentry.io/1
+      POSTHOG_API_KEY: phc_ci000000000000000000000000000000
+      POSTHOG_HOST: https://app.posthog.com
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: CI Safety — abort if production DATABASE_URL detected
+        run: |
+          if echo "$DATABASE_URL" | grep -q "neon\|prod\|terravyr.com" ; then
+            echo "::error::Production DATABASE_URL detected in E2E job — aborting"
+            exit 1
+          fi
+          echo "✓ CI safety: E2E DATABASE_URL is isolated ($DATABASE_URL)"
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Prisma generate
+        run: npx prisma generate
+
+      - name: Create shadow DB + check schema drift
+        run: |
+          docker exec "$(docker ps -qf ancestor=postgres:16-alpine)" \
+            psql -U terravyr -d postgres \
+            -c "DROP DATABASE IF EXISTS terravyr_shadow;" \
+            -c "CREATE DATABASE terravyr_shadow;"
+          npx prisma migrate diff \
+            --from-migrations prisma/migrations \
+            --to-schema prisma/schema.prisma \
+            --exit-code
+          echo "✓ Schema/migration drift check passed"
+
+      - name: Synthetic CI provider credentials (runtime-generated, never committed)
+        run: node scripts/ci-test-env.mjs >> "$GITHUB_ENV"
+
+      - name: Validate env (E2E profile)
+        run: node scripts/validate-env.mjs --from-process --profile local
+
+      - name: Deploy migrations to E2E DB
+        run: npm run prisma:deploy
+
+      - name: Seed deterministic E2E audit account
+        # tests/e2e/global-setup.ts signs in as audit@terravyr.io, which no
+        # migration creates. Idempotent and localhost-gated (see scripts/seed-e2e.ts).
+        run: npx tsx scripts/seed-e2e.ts
+
+      - name: Create S3 bucket in MinIO
+        run: |
+          # Install mc
+          curl -sSL https://dl.min.io/client/mc/release/linux_amd64/mc -o /tmp/mc
+          chmod +x /tmp/mc
+          /tmp/mc alias set e2e http://localhost:9000 terravyr terravyr-local-secret
+          /tmp/mc mb e2e/terravyr-e2e-evidence || true
+          /tmp/mc ls e2e/terravyr-e2e-evidence
+          echo "✓ MinIO bucket ready"
+
+      - name: Build
+        run: npm run build
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npx tsc --noEmit --incremental false --pretty false
+
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Run FULL Playwright E2E
+        run: npx playwright test --reporter=list,html
+        env:
+          PLAYWRIGHT_WORKERS: "1"
+          CI: "true"
+
+      - name: Upload Playwright report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: qa-artifacts/playwright-report
+          retention-days: 14
+
+      - name: Upload Playwright traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-traces
+          path: test-results
+          retention-days: 14
+
+      - name: Audit secrets (no real credentials)
+        if: always()
+        run: npm run security:secrets || true

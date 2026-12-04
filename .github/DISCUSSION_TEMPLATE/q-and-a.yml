@@ -1,0 +1,55 @@
+title: "[Q&A] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Have a question about Terravyr?
+        We're happy to help. Before posting, please search existing discussions to see if your question has already been answered.
+
+  - type: input
+    id: summary
+    attributes:
+      label: Question summary
+      description: A concise summary of your question.
+      placeholder: "How do I configure SCIM provisioning with Okta?"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which area of the platform does your question relate to?
+      options:
+        - Getting started / setup
+        - Authentication & SSO
+        - SCIM provisioning
+        - Supplier management
+        - Evidence & AI extraction
+        - Compliance & reporting
+        - Exports & integrations
+        - API & webhooks
+        - Billing & plans
+        - Self-hosting / Docker
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Provide as much context as possible.
+      placeholder: |
+        What are you trying to do?
+        What have you already tried?
+        Any relevant error messages?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Terravyr version (if self-hosted)
+      placeholder: "v1.0.0"

@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1a12"/>
+      <stop offset="100%" style="stop-color:#0d2118"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#132b1c"/>
+      <stop offset="100%" style="stop-color:#0f2217"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="240" height="800" fill="#0b1f14"/>
+  <rect x="20" y="18" width="32" height="32" rx="6" fill="#16a34a"/>
+  <text x="60" y="40" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f0fdf4">Terravyr</text>
+  <rect x="28" y="82" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="94" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Dashboard</text>
+  <rect x="12" y="112" width="216" height="34" rx="6" fill="#16a34a" opacity="0.2"/>
+  <rect x="28" y="122" width="16" height="14" rx="3" fill="#4ade80"/>
+  <text x="52" y="134" font-family="system-ui, sans-serif" font-size="13" fill="#4ade80">Suppliers</text>
+  <rect x="28" y="162" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="174" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Plots</text>
+  <rect x="28" y="202" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="214" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Evidence</text>
+  <rect x="28" y="242" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="254" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Intelligence</text>
+  <rect x="28" y="282" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="294" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Reports</text>
+
+  <!-- Header -->
+  <text x="260" y="44" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#f0fdf4">Supplier Management</text>
+  <text x="260" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#6b7280">47 suppliers · Coffee, Brazil · Filtered: Active</text>
+  <rect x="1060" y="26" width="108" height="34" rx="6" fill="#16a34a"/>
+  <text x="1114" y="48" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">+ Add Supplier</text>
+  <rect x="900" y="26" width="150" height="34" rx="6" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="975" y="48" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af" text-anchor="middle">Invite via Portal Link</text>
+
+  <!-- Filters bar -->
+  <rect x="260" y="82" width="1000" height="40" rx="8" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="280" y="107" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">🔍 Search suppliers...</text>
+  <rect x="680" y="92" width="80" height="22" rx="11" fill="#0f2217" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="720" y="107" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">All Status</text>
+  <rect x="770" y="92" width="80" height="22" rx="11" fill="#0f2217" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="810" y="107" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Commodity</text>
+  <rect x="860" y="92" width="80" height="22" rx="11" fill="#0f2217" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="900" y="107" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Region</text>
+
+  <!-- Table header -->
+  <rect x="260" y="134" width="1000" height="36" rx="6" fill="#0f2217"/>
+  <text x="278" y="157" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6b7280">SUPPLIER NAME</text>
+  <text x="498" y="157" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6b7280">STATUS</text>
+  <text x="598" y="157" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6b7280">READINESS</text>
+  <text x="720" y="157" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6b7280">PLOTS</text>
+  <text x="790" y="157" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6b7280">EVIDENCE</text>
+  <text x="890" y="157" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6b7280">LAST ACTIVITY</text>
+  <text x="1020" y="157" font-family="system-ui, sans-serif" font-size="11" font-weight="600" fill="#6b7280">ACTIONS</text>
+
+  <!-- Supplier rows -->
+  <!-- Row 1 - Selected -->
+  <rect x="260" y="172" width="1000" height="52" rx="6" fill="#132b1c" stroke="#16a34a" stroke-width="1"/>
+  <rect x="278" y="184" width="34" height="34" rx="8" fill="#166534"/>
+  <text x="295" y="205" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">FJ</text>
+  <text x="322" y="197" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#f0fdf4">Fazenda São Jorge</text>
+  <text x="322" y="213" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Coffee · Minas Gerais · CNPJ 12.345.678/0001-99</text>
+  <rect x="492" y="186" width="58" height="18" rx="9" fill="#14532d"/>
+  <text x="521" y="199" font-family="system-ui, sans-serif" font-size="10" fill="#4ade80" text-anchor="middle">● Active</text>
+  <rect x="592" y="184" width="100" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="592" y="184" width="94" height="8" rx="4" fill="#16a34a"/>
+  <text x="700" y="193" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80">94%</text>
+  <text x="724" y="199" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">12 plots</text>
+  <text x="794" y="199" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">47 docs</text>
+  <text x="894" y="199" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">2h ago</text>
+  <rect x="1018" y="186" width="56" height="24" rx="5" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="1046" y="202" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80" text-anchor="middle">View</text>
+  <rect x="1082" y="186" width="56" height="24" rx="5" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="1110" y="202" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">Portal</text>
+
+  <!-- Row 2 -->
+  <rect x="260" y="230" width="1000" height="52" rx="6" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <rect x="278" y="242" width="34" height="34" rx="8" fill="#1e3a8a"/>
+  <text x="295" y="263" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">CA</text>
+  <text x="322" y="255" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#f0fdf4">Cooperativa Alto Verde</text>
+  <text x="322" y="271" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Coffee · São Paulo · CNPJ 98.765.432/0001-10</text>
+  <rect x="492" y="244" width="74" height="18" rx="9" fill="#1c1917"/>
+  <text x="529" y="257" font-family="system-ui, sans-serif" font-size="10" fill="#f59e0b" text-anchor="middle">⏳ In Review</text>
+  <rect x="592" y="242" width="100" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="592" y="242" width="67" height="8" rx="4" fill="#d97706"/>
+  <text x="700" y="251" font-family="system-ui, sans-serif" font-size="11" fill="#f59e0b">67%</text>
+  <text x="724" y="257" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">8 plots</text>
+  <text x="794" y="257" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">21 docs</text>
+  <text x="894" y="257" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">1d ago</text>
+  <rect x="1018" y="244" width="56" height="24" rx="5" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="1046" y="260" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80" text-anchor="middle">View</text>
+
+  <!-- Row 3 -->
+  <rect x="260" y="288" width="1000" height="52" rx="6" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <rect x="278" y="300" width="34" height="34" rx="8" fill="#7c3aed"/>
+  <text x="295" y="321" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">PN</text>
+  <text x="322" y="313" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#f0fdf4">Plantation Nova Terra</text>
+  <text x="322" y="329" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Coffee · Bahia · CNPJ 45.678.901/0001-23</text>
+  <rect x="492" y="302" width="58" height="18" rx="9" fill="#14532d"/>
+  <text x="521" y="315" font-family="system-ui, sans-serif" font-size="10" fill="#4ade80" text-anchor="middle">● Active</text>
+  <rect x="592" y="300" width="100" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="592" y="300" width="88" height="8" rx="4" fill="#16a34a"/>
+  <text x="700" y="309" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80">88%</text>
+  <text x="724" y="315" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">24 plots</text>
+  <text x="794" y="315" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">89 docs</text>
+  <text x="894" y="315" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">4h ago</text>
+
+  <!-- Row 4 - Risk highlight -->
+  <rect x="260" y="346" width="1000" height="52" rx="6" fill="#1a0a0a" stroke="#7f1d1d" stroke-width="1"/>
+  <rect x="278" y="358" width="34" height="34" rx="8" fill="#7f1d1d"/>
+  <text x="295" y="379" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">SD</text>
+  <text x="322" y="371" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#fca5a5">Serra Dourada Farms</text>
+  <text x="322" y="387" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Coffee · Pará · CNPJ 11.222.333/0001-44</text>
+  <rect x="492" y="360" width="64" height="18" rx="9" fill="#450a0a"/>
+  <text x="524" y="373" font-family="system-ui, sans-serif" font-size="10" fill="#fca5a5" text-anchor="middle">⚠ At Risk</text>
+  <rect x="592" y="358" width="100" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="592" y="358" width="31" height="8" rx="4" fill="#dc2626"/>
+  <text x="700" y="367" font-family="system-ui, sans-serif" font-size="11" fill="#f87171">31%</text>
+  <text x="724" y="373" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">6 plots</text>
+  <text x="794" y="373" font-family="system-ui, sans-serif" font-size="12" fill="#f59e0b">3 docs ⚠</text>
+  <text x="894" y="373" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">3d ago</text>
+  <rect x="1018" y="360" width="120" height="24" rx="5" fill="#7f1d1d"/>
+  <text x="1078" y="376" font-family="system-ui, sans-serif" font-size="11" fill="#fca5a5" text-anchor="middle">Send Reminder</text>
+
+  <!-- Row 5 -->
+  <rect x="260" y="404" width="1000" height="52" rx="6" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <rect x="278" y="416" width="34" height="34" rx="8" fill="#065f46"/>
+  <text x="295" y="437" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">AS</text>
+  <text x="322" y="429" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#f0fdf4">Agroforte Sul</text>
+  <text x="322" y="445" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Coffee · Rio Grande do Sul · CNPJ 77.888.999/0001-55</text>
+  <rect x="492" y="418" width="74" height="18" rx="9" fill="#1c1917"/>
+  <text x="529" y="431" font-family="system-ui, sans-serif" font-size="10" fill="#f59e0b" text-anchor="middle">⏳ In Review</text>
+  <rect x="592" y="416" width="100" height="8" rx="4" fill="#1e3a2a"/>
+  <rect x="592" y="416" width="52" height="8" rx="4" fill="#d97706"/>
+  <text x="700" y="425" font-family="system-ui, sans-serif" font-size="11" fill="#f59e0b">52%</text>
+  <text x="724" y="431" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">11 plots</text>
+
+  <!-- Supplier Detail Panel (right side peek) -->
+  <rect x="1180" y="84" width="80" height="692" rx="10" fill="#0b1f14" stroke="#1e3a2a" stroke-width="1" opacity="0.5"/>
+
+  <!-- Supplier Portal invite section -->
+  <rect x="260" y="468" width="480" height="130" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="280" y="496" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f0fdf4">Supplier Portal — Direct Evidence Intake</text>
+  <text x="280" y="518" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">Generate a secure, time-limited link for suppliers to submit</text>
+  <text x="280" y="534" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">evidence directly — no Terravyr account required.</text>
+  <rect x="280" y="548" width="200" height="30" rx="6" fill="#16a34a"/>
+  <text x="380" y="568" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Generate Portal Link</text>
+  <rect x="490" y="548" width="130" height="30" rx="6" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="555" y="568" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">View Active Links</text>
+
+  <!-- Readiness overview -->
+  <rect x="754" y="468" width="506" height="130" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="774" y="496" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f0fdf4">Portfolio Readiness Overview</text>
+  <!-- Donut chart placeholder -->
+  <circle cx="844" cy="548" r="44" fill="transparent" stroke="#1e3a2a" stroke-width="12"/>
+  <circle cx="844" cy="548" r="44" fill="transparent" stroke="#16a34a" stroke-width="12" stroke-dasharray="175 102" stroke-dashoffset="25"/>
+  <circle cx="844" cy="548" r="44" fill="transparent" stroke="#d97706" stroke-width="12" stroke-dasharray="77 200" stroke-dashoffset="-150"/>
+  <circle cx="844" cy="548" r="44" fill="transparent" stroke="#dc2626" stroke-width="12" stroke-dasharray="25 252" stroke-dashoffset="-227"/>
+  <text x="844" y="543" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f0fdf4" text-anchor="middle">47</text>
+  <text x="844" y="559" font-family="system-ui, sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">suppliers</text>
+  <text x="914" y="516" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80">● Ready (25)</text>
+  <text x="914" y="536" font-family="system-ui, sans-serif" font-size="12" fill="#f59e0b">● In Review (16)</text>
+  <text x="914" y="556" font-family="system-ui, sans-serif" font-size="12" fill="#f87171">● At Risk (6)</text>
+  <text x="914" y="576" font-family="system-ui, sans-serif" font-size="12" fill="#6b7280">● Invited (0)</text>
+
+  <!-- Bottom stats row -->
+  <rect x="260" y="612" width="230" height="80" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="280" y="636" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">Total Plots</text>
+  <text x="280" y="672" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#f0fdf4">312</text>
+  <rect x="502" y="612" width="230" height="80" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="522" y="636" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">Evidence Docs</text>
+  <text x="522" y="672" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#f0fdf4">1,284</text>
+  <rect x="744" y="612" width="230" height="80" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="764" y="636" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">Avg Readiness</text>
+  <text x="764" y="672" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#4ade80">72%</text>
+  <rect x="986" y="612" width="274" height="80" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="1006" y="636" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">Pending Actions</text>
+  <text x="1006" y="672" font-family="system-ui, sans-serif" font-size="32" font-weight="700" fill="#f59e0b">8</text>
+
+  <rect x="0" y="794" width="1280" height="6" fill="#16a34a" opacity="0.3"/>
+</svg>

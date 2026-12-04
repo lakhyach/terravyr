@@ -1,0 +1,1016 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id                      String                   @id @default(cuid())
+  name                    String?
+  email                   String                   @unique
+  emailVerified           DateTime?
+  image                   String?
+  passwordHash            String?
+  sessionVersion          Int                      @default(0)
+  createdAt               DateTime                 @default(now())
+  updatedAt               DateTime                 @updatedAt
+  bio                     String?
+  timezone                String                   @default("UTC")
+  language                String                   @default("en")
+  profilePreferences      Json?
+  notificationPreferences Json?
+  accounts                Account[]
+  auditLogs               AuditLog[]
+  emailVerificationTokens EmailVerificationToken[]
+  invitesSent             Invite[]                 @relation("InviteSender")
+  memberships             Membership[]
+  mfaCredential           MfaCredential?
+  reviewPacketsCreated    ReviewPacket[]           @relation("ReviewPacketCreator")
+  sessions                Session[]
+  deviceSessions          DeviceSession[]
+}
+
+model MfaCredential {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  totpSecret  String
+  enabled     Boolean  @default(false)
+  backupCodes String[] @default([])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Server-side session registry for device management & selective revocation.
+/// Each authenticated login creates a row; the JWT carries this row's id (sid).
+model DeviceSession {
+  id            String    @id @default(cuid())
+  userId        String
+  workspaceId   String
+  userAgent     String?
+  browser       String?
+  os            String?
+  deviceType    String?
+  ip            String?
+  country       String?
+  createdAt     DateTime  @default(now())
+  lastSeenAt    DateTime  @default(now())
+  revokedAt     DateTime?
+  revokedReason String?
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([userId, revokedAt])
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+model Workspace {
+  id                String                   @id @default(cuid())
+  name              String
+  region            String
+  primaryCrop       String
+  readiness         Int                      @default(0)
+  stripeCustomerId  String?
+  createdAt         DateTime                 @default(now())
+  updatedAt         DateTime                 @updatedAt
+  dataRegion        String?
+  brandName         String?
+  brandDomain       String?
+  retentionPolicy   String                   @default("Evidence retained until workspace owner exports or deletes records.")
+  ssoConfigId       String?
+  aiJobs            AiJob[]
+  apiKeys           ApiKey[]
+  auditLogs         AuditLog[]
+  complianceExports ComplianceExport[]
+  lifecycleEvents   CustomerLifecycleEvent[]
+  emailLogs         EmailLog[]
+  documents         EvidenceDocument[]
+  invites           Invite[]
+  memberships       Membership[]
+  notifications     Notification[]
+  plots             Plot[]
+  reports           Report[]
+  reviewPackets     ReviewPacket[]
+  scimGroups        ScimGroup[]
+  scimGroupMembers  ScimGroupMember[]
+  scimTokens        ScimToken[]
+  scimUsers         ScimUser[]
+  subscription      Subscription?
+  suppliers         Supplier[]
+  portalRequests    SupplierPortalRequest[]
+  usageEvents       UsageEvent[]
+  webhookDeliveries WebhookDelivery[]
+  webhooks          WebhookEndpoint[]
+  ssoConfig         SsoConfig?               @relation(fields: [ssoConfigId], references: [id])
+  // V4 relations
+  copilotConversations CopilotConversation[]
+  workspaceAlerts   WorkspaceAlert[]
+  supplyChainNodes  SupplyChainNode[]
+  workflowTemplates WorkflowTemplate[]
+  workflowInstances WorkflowInstance[]
+  ddsRecords        DdsRecord[]
+  tracesSubmissions TracesNtSubmission[]
+  portalInvitations PortalInvitation[]
+}
+
+// ─── EUDR DDS + TRACES NT + Portal ─────────────────────────────────────────
+
+model DdsRecord {
+  id               String             @id @default(cuid())
+  workspaceId      String
+  workspace        Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  supplierId       String?
+  supplier         Supplier?          @relation(fields: [supplierId], references: [id])
+  referenceNumber  String?            @unique
+  commodity        String
+  countryOfOrigin  String
+  periodFrom       DateTime
+  periodTo         DateTime
+  status           String             @default("draft")
+  riskLevel        String?
+  aiGenerated      Boolean            @default(false)
+  aiSummary        String?            @db.Text
+  supplierIds      Json?
+  plotIds          Json?
+  evidenceIds      Json?
+  submittedAt      DateTime?
+  submittedBy      String?
+  tracesNtRef      String?
+  createdBy        String?
+  createdAt        DateTime           @default(now())
+  updatedAt        DateTime           @updatedAt
+  tracesSubmission TracesNtSubmission?
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, commodity])
+}
+
+model TracesNtSubmission {
+  id              String    @id @default(cuid())
+  workspaceId     String
+  workspace       Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  ddsRecordId     String    @unique
+  ddsRecord       DdsRecord @relation(fields: [ddsRecordId], references: [id])
+  tracesRef       String?
+  status          String    @default("pending")
+  submittedAt     DateTime?
+  acceptedAt      DateTime?
+  rejectedAt      DateTime?
+  rejectionReason String?
+  responsePayload Json?
+  retryCount      Int       @default(0)
+  nextRetryAt     DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([workspaceId, status])
+}
+
+model PortalInvitation {
+  id             String    @id @default(cuid())
+  workspaceId    String
+  workspace      Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  supplierId     String
+  supplier       Supplier  @relation(fields: [supplierId], references: [id])
+  invitedBy      String
+  invitedAt      DateTime  @default(now())
+  expiresAt      DateTime
+  acceptedAt     DateTime?
+  revokedAt      DateTime?
+  status         String    @default("pending")
+  token          String    @unique
+  emailSentAt    DateTime?
+  remindersSent  Int       @default(0)
+  lastReminderAt DateTime?
+
+  @@index([workspaceId, status])
+  @@index([supplierId])
+  @@index([token])
+}
+
+model Membership {
+  id          String    @id @default(cuid())
+  userId      String
+  workspaceId String
+  role        Role      @default(ANALYST)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, workspaceId])
+}
+
+model Supplier {
+  id          String             @id @default(cuid())
+  workspaceId String
+  name        String
+  country     String
+  commodity   String
+  status      SupplierStatus     @default(INVITED)
+  risk        String
+  region      String?
+  notes       String?
+  evidencePct Int                @default(0)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  documents   EvidenceDocument[]
+  plots       Plot[]
+  workspace   Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  // V4 relations
+  supplyChainNodes SupplyChainNode[]
+  ddsRecords       DdsRecord[]
+  portalInvitations PortalInvitation[]
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, commodity])
+  @@index([workspaceId, updatedAt])
+}
+
+model Plot {
+  id                 String    @id @default(cuid())
+  workspaceId        String
+  supplierId         String
+  externalId         String?
+  crop               String
+  latitude           Float
+  longitude          Float
+  hectares           Float
+  deforestationRisk  String
+  evidenceStatus     String
+
+  // V4: Polygon boundary (GeoJSON)
+  geojson            Json?     // GeoJSON Feature or FeatureCollection
+  polygonSource      String?   // "manual" | "shapefile" | "kml" | "gfw_api"
+  boundaryVerified   Boolean   @default(false)
+
+  // V4: Deforestation intelligence from Global Forest Watch
+  gfwRiskScore       Float?    // 0-100 from GFW API
+  gfwLastChecked     DateTime?
+  gfwAlertActive     Boolean   @default(false)
+  gfwAlertDate       DateTime?
+  gfwAlertType       String?   // "deforestation" | "degradation" | "fire"
+
+  // V4: Derived area data
+  calculatedHectares Float?    // From polygon area calculation
+  areaDiscrepancy    Float?    // |hectares - calculatedHectares|
+
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  supplier           Supplier  @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+  workspace          Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, deforestationRisk])
+  @@index([supplierId])
+  @@index([gfwAlertActive])
+  @@index([workspaceId, updatedAt])
+}
+
+model EvidenceDocument {
+  id          String            @id @default(cuid())
+  workspaceId String
+  supplierId  String?
+  title       String
+  type        String
+  storageUrl  String?
+  rawText     String?
+  status      EvidenceStatus    @default(UPLOADED)
+  confidence  Int               @default(0)
+  extraction  Json?
+  // V4: Evidence lifecycle
+  expiresAt   DateTime?         // Document expiry date (e.g. forest certification valid until)
+  lifecycleState String?        // "active" | "expiring" | "expired" | "retained"
+  retainUntil DateTime?         // Legal hold end date (EUDR 5-year retention)
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  supplier    Supplier?         @relation(fields: [supplierId], references: [id])
+  workspace   Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  versions    EvidenceVersion[]
+
+  @@index([workspaceId, status])
+  @@index([supplierId])
+  @@index([workspaceId, lifecycleState])
+  @@index([expiresAt])
+  @@index([workspaceId, updatedAt])
+}
+
+model EvidenceVersion {
+  id         String           @id @default(cuid())
+  documentId String
+  version    Int
+  checksum   String
+  storageUrl String?
+  reviewer   String?
+  notes      String?
+  createdAt  DateTime         @default(now())
+  document   EvidenceDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+
+  @@unique([documentId, version])
+}
+
+model Report {
+  id            String         @id @default(cuid())
+  workspaceId   String
+  title         String
+  type          String
+  status        String
+  payload       Json
+  createdAt     DateTime       @default(now())
+  exports       ExportRecord[]
+  workspace     Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  reviewPackets ReviewPacket[]
+
+  @@index([workspaceId, type])
+  @@index([workspaceId, createdAt])
+}
+
+model ReviewPacket {
+  id             String                @id @default(cuid())
+  workspaceId    String
+  reportId       String
+  audienceRole   String
+  recipientEmail String
+  title          String
+  tokenHash      String                @unique
+  status         String                @default("active")
+  reviewStatus   String                @default("pending")
+  decision       String?
+  notes          String?
+  expiresAt      DateTime
+  viewedAt       DateTime?
+  lastAccessedAt DateTime?
+  submittedAt    DateTime?
+  createdById    String?
+  createdAt      DateTime              @default(now())
+  updatedAt      DateTime              @updatedAt
+  createdBy      User?                 @relation("ReviewPacketCreator", fields: [createdById], references: [id])
+  report         Report                @relation(fields: [reportId], references: [id], onDelete: Cascade)
+  workspace      Workspace             @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  comments       ReviewPacketComment[]
+  history        ReviewPacketEvent[]
+
+  @@index([workspaceId, status])
+  @@index([reportId])
+  @@index([recipientEmail])
+}
+
+model ExportRecord {
+  id        String   @id @default(cuid())
+  reportId  String
+  format    String
+  url       String?
+  checksum  String?
+  createdAt DateTime @default(now())
+  report    Report   @relation(fields: [reportId], references: [id], onDelete: Cascade)
+}
+
+model Subscription {
+  id                     String    @id @default(cuid())
+  workspaceId            String    @unique
+  plan                   String
+  status                 String
+  stripeSubscriptionId   String?
+  currentPeriodEnd       DateTime?
+  cancelAtPeriodEnd      Boolean   @default(false)
+  updatedAt              DateTime  @updatedAt
+  provider               String    @default("stripe")
+  razorpaySubscriptionId String?
+  paypalSubscriptionId   String?
+  cadence                String    @default("monthly")
+  pendingChange          Json?
+  dunningStage           String?
+  dunningLastSentAt      DateTime?
+  scheduledDowngradeAt   DateTime?
+  workspace              Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Notification {
+  id          String    @id @default(cuid())
+  workspaceId String
+  title       String
+  body        String
+  read        Boolean   @default(false)
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model ApiKey {
+  id          String    @id @default(cuid())
+  workspaceId String
+  name        String
+  prefix      String
+  hashedKey   String
+  scopes      String[]
+  lastUsedAt  DateTime?
+  expiresAt   DateTime?
+  revokedAt     DateTime?
+  revokedReason String?
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId])
+}
+
+model WebhookEndpoint {
+  id              String            @id @default(cuid())
+  workspaceId     String
+  url             String
+  events          String[]
+  secretHash      String
+  status          String
+  lastDeliveryAt  DateTime?
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  secretEncrypted String
+  deliveries      WebhookDelivery[]
+  workspace       Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+}
+
+model WebhookDelivery {
+  id             String          @id @default(cuid())
+  workspaceId    String
+  endpointId     String
+  eventType      String
+  payload        Json
+  status         String          @default("queued")
+  attempts       Int             @default(0)
+  lastStatusCode Int?
+  lastError      String?
+  nextAttemptAt  DateTime        @default(now())
+  deliveredAt    DateTime?
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  lockedAt       DateTime?
+  lockToken      String?
+  endpoint       WebhookEndpoint @relation(fields: [endpointId], references: [id], onDelete: Cascade)
+  workspace      Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+  @@index([status, nextAttemptAt])
+  @@index([status, lockedAt])
+}
+
+model AiJob {
+  id            String    @id @default(cuid())
+  workspaceId   String
+  type          String
+  status        String
+  modelRoute    String
+  promptVersion String
+  inputHash     String
+  confidence    Int?
+  costCents     Int       @default(0)
+  retryCount    Int       @default(0)
+  result        Json?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  workspace     Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, type, inputHash, promptVersion])
+  @@index([workspaceId, status])
+}
+
+model UsageEvent {
+  id          String    @id @default(cuid())
+  workspaceId String
+  category    String
+  units       Int
+  metadata    Json?
+  createdAt   DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, category, createdAt])
+}
+
+model AuditLog {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String?
+  action      String
+  entity      String
+  metadata    Json?
+  createdAt   DateTime  @default(now())
+  user        User?     @relation(fields: [userId], references: [id])
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
+
+model Invite {
+  id          String    @id @default(cuid())
+  workspaceId String
+  email       String
+  role        Role      @default(ANALYST)
+  tokenHash   String    @unique
+  status      String    @default("pending")
+  invitedById String?
+  expiresAt   DateTime
+  acceptedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  invitedBy   User?     @relation("InviteSender", fields: [invitedById], references: [id])
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+  @@index([email])
+}
+
+model PasswordResetToken {
+  id        String    @id @default(cuid())
+  email     String
+  tokenHash String    @unique
+  usedAt    DateTime?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([email])
+}
+
+model EmailVerificationToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  usedAt    DateTime?
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model EmailLog {
+  id          String     @id @default(cuid())
+  workspaceId String?
+  to          String
+  subject     String
+  provider    String
+  status      String
+  error       String?
+  createdAt   DateTime   @default(now())
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id])
+
+  @@index([workspaceId, status])
+  @@index([to])
+}
+
+model CustomerLifecycleEvent {
+  id          String     @id @default(cuid())
+  workspaceId String?
+  actorEmail  String?
+  event       String
+  metadata    Json?
+  createdAt   DateTime   @default(now())
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id])
+
+  @@index([workspaceId, event])
+  @@index([actorEmail])
+}
+
+model StripeEvent {
+  id        String   @id
+  type      String
+  payload   Json
+  processed Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([type, processed])
+}
+
+model PaymentEvent {
+  id        String   @id
+  provider  String
+  type      String
+  payload   Json
+  processed Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([provider, type, processed])
+}
+
+model MarketingLead {
+  id              String           @id @default(cuid())
+  name            String
+  email           String           @unique
+  company         String
+  role            String?
+  teamSize        String?
+  commodity       String?
+  region          String?
+  intent          String
+  source          String
+  status          String           @default("NEW")
+  notes           String?
+  metadata        Json?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  demoRequests    DemoRequest[]
+  supportRequests SupportRequest[]
+
+  @@index([status, createdAt])
+  @@index([company])
+}
+
+model DemoRequest {
+  id            String         @id @default(cuid())
+  leadId        String?
+  name          String
+  email         String
+  company       String
+  role          String?
+  preferredDate DateTime?
+  timezone      String?
+  objective     String
+  source        String
+  status        String         @default("REQUESTED")
+  metadata      Json?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  lead          MarketingLead? @relation(fields: [leadId], references: [id])
+
+  @@index([email, createdAt])
+  @@index([status, createdAt])
+  @@index([leadId])
+}
+
+model SsoConfig {
+  id          String      @id @default(cuid())
+  workspaceId String      @unique
+  provider    String      @default("saml")
+  metadataUrl String?
+  entityId    String?
+  ssoUrl      String?
+  certificate String?
+  enabled     Boolean     @default(false)
+  domains     String[]
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+  workspaces  Workspace[]
+}
+
+model AccountDeletion {
+  id           String    @id @default(cuid())
+  userId       String    @unique
+  workspaceId  String
+  status       String    @default("scheduled")
+  scheduledFor DateTime
+  requestedAt  DateTime  @default(now())
+  completedAt  DateTime?
+}
+
+model SupplierPortalRequest {
+  id              String                     @id @default(cuid())
+  workspaceId     String
+  supplierId      String?
+  token           String                     @unique
+  tokenHash       String                     @unique
+  supplierName    String
+  supplierEmail   String
+  recipientName   String?
+  status          String                     @default("pending")
+  payload         Json?
+  questionnaire   Json?
+  responsePayload Json?
+  progress        Int                        @default(0)
+  respondedAt     DateTime?
+  expiresAt       DateTime
+  createdAt       DateTime                   @default(now())
+  updatedAt       DateTime                   @updatedAt
+  attachments     SupplierPortalAttachment[]
+  history         SupplierPortalHistory[]
+  workspace       Workspace                  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, status])
+  @@index([supplierId])
+}
+
+model SupplierPortalAttachment {
+  id          String                @id @default(cuid())
+  portalId    String
+  fileName    String
+  storageKey  String
+  contentType String
+  size        Int
+  uploadedAt  DateTime              @default(now())
+  portal      SupplierPortalRequest @relation(fields: [portalId], references: [id], onDelete: Cascade)
+
+  @@index([portalId])
+}
+
+model SupplierPortalHistory {
+  id        String                @id @default(cuid())
+  portalId  String
+  action    String
+  actor     String
+  detail    String?
+  createdAt DateTime              @default(now())
+  portal    SupplierPortalRequest @relation(fields: [portalId], references: [id], onDelete: Cascade)
+
+  @@index([portalId, createdAt])
+}
+
+model ReviewPacketComment {
+  id          String       @id @default(cuid())
+  packetId    String
+  authorEmail String
+  authorName  String?
+  body        String
+  decision    String?
+  createdAt   DateTime     @default(now())
+  packet      ReviewPacket @relation(fields: [packetId], references: [id], onDelete: Cascade)
+
+  @@index([packetId, createdAt])
+}
+
+model ReviewPacketEvent {
+  id        String       @id @default(cuid())
+  packetId  String
+  action    String
+  actor     String
+  metadata  Json?
+  createdAt DateTime     @default(now())
+  packet    ReviewPacket @relation(fields: [packetId], references: [id], onDelete: Cascade)
+
+  @@index([packetId, createdAt])
+}
+
+model ScimUser {
+  id          String    @id @default(cuid())
+  workspaceId String
+  externalId  String
+  userName    String
+  email       String
+  givenName   String?
+  familyName  String?
+  active      Boolean   @default(true)
+  rawPayload  Json
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@unique([workspaceId, externalId])
+  @@index([workspaceId, email])
+}
+
+model ScimGroup {
+  id              String            @id @default(cuid())
+  workspaceId     String
+  externalId      String
+  displayName     String
+  rawPayload      Json
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+  workspace       Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  ScimGroupMember ScimGroupMember[]
+
+  @@unique([workspaceId, externalId])
+  @@index([workspaceId])
+}
+
+model ScimGroupMember {
+  id          String     @id @default(cuid())
+  groupId     String
+  userId      String
+  workspaceId String?
+  createdAt   DateTime   @default(now())
+  ScimGroup   ScimGroup  @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  workspace   Workspace? @relation(fields: [workspaceId], references: [id])
+
+  @@unique([groupId, userId])
+}
+
+/// Enterprise IdP-facing SCIM Bearer Token.
+/// Each workspace may have at most one active SCIM token at a time.
+/// Tokens are hashed before storage (SHA-256); the raw token is only shown once on creation.
+model ScimToken {
+  id          String    @id @default(cuid())
+  workspaceId String
+  name        String
+  hashedToken String    @unique
+  prefix      String
+  active      Boolean   @default(true)
+  expiresAt   DateTime?
+  lastUsedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, active])
+}
+
+model ComplianceExport {
+  id          String    @id @default(cuid())
+  workspaceId String
+  format      String
+  reportId    String
+  payload     Json
+  generatedAt DateTime  @default(now())
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, format, generatedAt])
+}
+
+model SupportRequest {
+  id        String         @id @default(cuid())
+  leadId    String?
+  name      String
+  email     String
+  company   String?
+  category  String
+  severity  String
+  subject   String
+  message   String
+  source    String
+  status    String         @default("OPEN")
+  metadata  Json?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  lead      MarketingLead? @relation(fields: [leadId], references: [id])
+
+  @@index([email, createdAt])
+  @@index([status, severity, createdAt])
+  @@index([leadId])
+}
+
+enum Role {
+  OWNER
+  ADMIN
+  ANALYST
+  VIEWER
+}
+
+enum SupplierStatus {
+  INVITED
+  EVIDENCE_READY
+  REVIEW_NEEDED
+  BLOCKED
+}
+
+enum EvidenceStatus {
+  UPLOADED
+  EXTRACTED
+  VALIDATED
+  NEEDS_REVIEW
+  REJECTED
+}
+
+// ─────────────────────────────────────────────────────────────
+// V4 MODELS
+// ─────────────────────────────────────────────────────────────
+
+/// AI Compliance Copilot — persistent conversation threads per workspace user
+model CopilotConversation {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String
+  messages    Json      // Array of {role, content, citations, timestamp}
+  summary     String?   // AI-generated session summary
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, userId])
+  @@index([workspaceId, updatedAt])
+}
+
+/// AI-generated workspace alerts (risk changes, expiry warnings, deforestation alerts)
+model WorkspaceAlert {
+  id          String    @id @default(cuid())
+  workspaceId String
+  type        String    // "deforestation_risk" | "evidence_expiry" | "compliance_gap" | "risk_change"
+  severity    String    // "critical" | "high" | "medium" | "low"
+  title       String
+  body        String
+  entityType  String?   // "supplier" | "plot" | "evidence"
+  entityId    String?   // Reference to the entity
+  resolved    Boolean   @default(false)
+  resolvedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  @@index([workspaceId, resolved])
+  @@index([workspaceId, severity])
+  @@index([workspaceId, type])
+}
+
+/// Multi-tier supply chain node — maps supplier relationships and tier structure
+model SupplyChainNode {
+  id           String            @id @default(cuid())
+  workspaceId  String
+  supplierId   String
+  nodeType     String            // "producer" | "processor" | "exporter" | "importer" | "trader"
+  tier         Int               // 1 = direct supplier, 2 = tier 2, etc.
+  parentNodeId String?
+  commodity    String
+  country      String
+  verifiedAt   DateTime?
+  metadata     Json?
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  workspace    Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  supplier     Supplier          @relation(fields: [supplierId], references: [id])
+  parentNode   SupplyChainNode?  @relation("SupplyChainHierarchy", fields: [parentNodeId], references: [id])
+  childNodes   SupplyChainNode[] @relation("SupplyChainHierarchy")
+
+  @@index([workspaceId])
+  @@index([supplierId])
+  @@index([parentNodeId])
+  @@index([workspaceId, tier])
+}
+
+/// Approval workflow templates (reusable)
+model WorkflowTemplate {
+  id          String             @id @default(cuid())
+  workspaceId String
+  name        String
+  type        String             // "dds_approval" | "evidence_validation" | "supplier_onboarding" | "risk_override"
+  steps       Json               // Array of step definitions
+  slaHours    Int                @default(72)
+  active      Boolean            @default(true)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+  workspace   Workspace          @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  instances   WorkflowInstance[]
+
+  @@index([workspaceId, type])
+}
+
+/// Running workflow instances
+model WorkflowInstance {
+  id           String           @id @default(cuid())
+  workspaceId  String
+  templateId   String
+  entityType   String           // "evidence" | "report" | "supplier" | "dds"
+  entityId     String
+  status       String           @default("active") // "active" | "completed" | "cancelled" | "overdue"
+  currentStep  Int              @default(0)
+  initiatedBy  String?          // userId
+  completedAt  DateTime?
+  dueAt        DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  template     WorkflowTemplate @relation(fields: [templateId], references: [id])
+  workspace    Workspace        @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  steps        WorkflowStep[]
+
+  @@index([workspaceId, status])
+  @@index([workspaceId, entityType, entityId])
+  @@index([templateId])
+}
+
+/// Individual steps within a workflow instance
+model WorkflowStep {
+  id           String           @id @default(cuid())
+  instanceId   String
+  stepIndex    Int
+  role         String           // Required role to complete this step
+  assigneeId   String?          // Optional: specific user assigned
+  status       String           @default("pending") // "pending" | "approved" | "rejected" | "skipped"
+  decision     String?
+  comment      String?
+  completedAt  DateTime?
+  dueAt        DateTime?
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+  instance     WorkflowInstance @relation(fields: [instanceId], references: [id], onDelete: Cascade)
+
+  @@index([instanceId, stepIndex])
+  @@index([assigneeId, status])
+  @@index([role, status])
+}
+

@@ -1,0 +1,121 @@
+name: Documentation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "prisma/schema.prisma"
+      - ".github/CONTRIBUTING.md"
+      - ".github/SECURITY.md"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "docs"
+  cancel-in-progress: true
+
+jobs:
+  validate-docs:
+    name: Validate Documentation
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check for broken markdown links
+        run: |
+          # Verify internal doc links resolve to actual files
+          find . -name "*.md" \
+            -not -path "*/node_modules/*" \
+            -not -path "*/.next/*" \
+            -not -path "*/prisma/migrations/*" | while read f; do
+            # Extract local markdown links (not http/https)
+            grep -oP '\[.*?\]\(\K[^)]+' "$f" | grep -v "^http" | grep -v "^mailto" | while read link; do
+              # Strip anchors
+              file_path="${link%%#*}"
+              # Resolve relative to the file
+              dir=$(dirname "$f")
+              resolved="$dir/$file_path"
+              if [ -n "$file_path" ] && [ ! -e "$resolved" ]; then
+                echo "::warning file=$f::Potentially broken link: $link"
+              fi
+            done
+          done
+          echo "Link validation complete."
+
+      - name: Verify README screenshots exist
+        run: |
+          MISSING=0
+          # Extract image references from README
+          grep -oP '!\[.*?\]\(\K[^)]+' README.md | grep -v "^http" | while read img; do
+            if [ ! -f "$img" ]; then
+              echo "::warning::Missing image: $img"
+              MISSING=$((MISSING + 1))
+            fi
+          done
+          echo "Screenshot validation complete."
+
+      - name: Check CHANGELOG format
+        run: |
+          if [ -f CHANGELOG.md ]; then
+            # Verify CHANGELOG.md follows Keep a Changelog format
+            if grep -q "## \[" CHANGELOG.md; then
+              echo "✓ CHANGELOG.md uses standard versioned sections"
+            else
+              echo "::warning::CHANGELOG.md may not follow Keep a Changelog format"
+            fi
+          else
+            echo "::warning::CHANGELOG.md not found"
+          fi
+
+      - name: Validate env.production.example
+        run: |
+          if [ -f .env.production.example ]; then
+            echo "✓ .env.production.example exists"
+            LINES=$(wc -l < .env.production.example)
+            echo "  Lines: $LINES"
+          else
+            echo "::error::.env.production.example is missing — required for developer onboarding"
+            exit 1
+          fi
+
+  schema-docs:
+    name: Schema Documentation
+    runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npx prisma generate
+      - name: Generate Prisma DBML (informational)
+        run: |
+          # Confirm schema can be parsed
+          npx prisma validate
+          echo "✓ Prisma schema is valid"
+          # Report model count
+          MODEL_COUNT=$(grep -c "^model " prisma/schema.prisma || echo 0)
+          echo "  Models: $MODEL_COUNT"
+          ENUM_COUNT=$(grep -c "^enum " prisma/schema.prisma || echo 0)
+          echo "  Enums: $ENUM_COUNT"
+
+  docs-summary:
+    name: Documentation Summary
+    runs-on: ubuntu-latest
+    needs: [validate-docs, schema-docs]
+    if: always()
+    steps:
+      - name: Report documentation status
+        run: |
+          echo "validate-docs: ${{ needs.validate-docs.result }}"
+          echo "schema-docs:   ${{ needs.schema-docs.result }}"
+          echo "Documentation pipeline complete."

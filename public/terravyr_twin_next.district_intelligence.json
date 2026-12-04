@@ -1,0 +1,15 @@
+{
+  "districts": {
+    "proof": {
+      "downtimeHours": 5.77,
+      "maintenanceBacklog": 4,
+      "productionRate": 123,
+      "shiftCount": 3,
+      "staffCount": 50,
+      "status": "maintenance",
+      "utilization": 0.993
+    }
+  },
+  "seed": 123456,
+  "version": "2026.07.04"
+}

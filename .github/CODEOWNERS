@@ -1,0 +1,21 @@
+*                          @marketvault01-prog
+
+# Security-sensitive paths
+/lib/scim-auth.ts          @marketvault01-prog
+/lib/session.ts            @marketvault01-prog
+/lib/api-token-auth.ts     @marketvault01-prog
+/app/api/scim/             @marketvault01-prog
+/app/api/enterprise/       @marketvault01-prog
+/app/api/auth/             @marketvault01-prog
+
+# Billing
+/lib/payments.ts           @marketvault01-prog
+/lib/stripe.ts             @marketvault01-prog
+/app/api/billing/          @marketvault01-prog
+
+# Database schema
+/prisma/schema.prisma      @marketvault01-prog
+/prisma/migrations/        @marketvault01-prog
+
+# CI/CD
+/.github/workflows/        @marketvault01-prog

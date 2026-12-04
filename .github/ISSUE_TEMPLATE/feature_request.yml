@@ -1,0 +1,82 @@
+---
+name: Feature request
+description: Suggest a new feature or improvement for Terravyr
+title: "[Feature]: "
+labels: ["enhancement", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your feature idea. Help us understand what you need and why it matters.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I have searched existing issues and discussions for similar requests
+          required: true
+        - label: I have checked the roadmap at terravyr.com/roadmap
+          required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Terravyr does this relate to?
+      options:
+        - Evidence / AI Extraction
+        - Compliance / EUDR Reporting
+        - Suppliers
+        - Plots / Geolocation
+        - Reports / Exports
+        - Billing / Subscriptions
+        - API / Webhooks / Integrations
+        - Members / RBAC
+        - Supplier Portal
+        - Developer Experience
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+      description: What problem does this solve? What opportunity would it unlock?
+      placeholder: "As a sustainability manager, I need to... because..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How would you like this to work?
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: What alternatives have you considered or tried?
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority for your use case
+      options:
+        - Critical — blocking production use
+        - High — significantly limits workflow
+        - Medium — would improve workflow noticeably
+        - Low — nice to have
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Compliance requirements, regulatory deadlines, industry context, or other relevant background.

@@ -1,0 +1,35 @@
+{
+  "campusSummary": "Interconnected industrial ecosystem with manufacturing, logistics, utilities, and administration.",
+  "districts": {
+    "proof": {
+      "capabilities": [
+        "administration",
+        "inspection",
+        "logistics",
+        "production",
+        "storage"
+      ],
+      "dependencies": [
+        "logistics",
+        "rail",
+        "roads"
+      ],
+      "kpis": {
+        "downtimeRatio": 0.104,
+        "maintenanceBacklog": 0,
+        "safetyIncidents": 0,
+        "throughput": 0.799,
+        "utilization": 1.073
+      },
+      "risks": [
+        "road_closure"
+      ],
+      "summary": "Operational Proof district with maintenance status."
+    }
+  },
+  "globalRisks": [
+    "flooding"
+  ],
+  "seed": 123456,
+  "version": "2026.07.04"
+}

@@ -1,0 +1,14 @@
+version: 2026.07.02
+profiles:
+  preview:
+    textureSize: 256
+    maxFileSizeMB: 8
+  development:
+    textureSize: 512
+    maxFileSizeMB: 16
+  production:
+    textureSize: 1024
+    maxFileSizeMB: 32
+  cinematic:
+    textureSize: 2048
+    maxFileSizeMB: 256

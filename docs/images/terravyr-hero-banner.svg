@@ -1,0 +1,103 @@
+<svg width="1200" height="340" viewBox="0 0 1200 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1f13"/>
+      <stop offset="50%" stop-color="#14532d"/>
+      <stop offset="100%" stop-color="#0f4c25"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="600" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ade80"/>
+      <stop offset="100%" stop-color="#86efac"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="340" fill="url(#bg)"/>
+
+  <!-- Dot grid pattern -->
+  <pattern id="dots" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1" fill="rgba(255,255,255,0.04)"/>
+  </pattern>
+  <rect width="1200" height="340" fill="url(#dots)"/>
+
+  <!-- Decorative arcs -->
+  <circle cx="1100" cy="170" r="260" fill="none" stroke="rgba(74,222,128,0.06)" stroke-width="1"/>
+  <circle cx="1100" cy="170" r="200" fill="none" stroke="rgba(74,222,128,0.04)" stroke-width="1"/>
+  <circle cx="1100" cy="170" r="140" fill="none" stroke="rgba(74,222,128,0.06)" stroke-width="1"/>
+
+  <!-- Left accent line -->
+  <rect x="64" y="80" width="3" height="180" rx="1.5" fill="url(#accent)" opacity="0.7"/>
+
+  <!-- Wordmark -->
+  <text x="84" y="137" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="64" letter-spacing="-2" fill="white">Terravyr</text>
+
+  <!-- Tagline -->
+  <text x="84" y="180" font-family="system-ui, -apple-system, sans-serif" font-weight="400" font-size="20" fill="rgba(255,255,255,0.65)" letter-spacing="0.2">Evidence infrastructure for deforestation-free sourcing</text>
+
+  <!-- Feature pills -->
+  <g transform="translate(84, 208)">
+    <!-- EUDR pill -->
+    <rect width="80" height="26" rx="13" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.35)" stroke-width="1"/>
+    <text x="40" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" letter-spacing="0.8" fill="#4ade80">EUDR READY</text>
+
+    <!-- Scope 3 pill -->
+    <rect x="90" width="80" height="26" rx="13" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.35)" stroke-width="1"/>
+    <text x="130" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" letter-spacing="0.8" fill="#4ade80">SCOPE 3</text>
+
+    <!-- AI pill -->
+    <rect x="180" width="96" height="26" rx="13" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.35)" stroke-width="1"/>
+    <text x="228" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" letter-spacing="0.8" fill="#4ade80">AI-POWERED</text>
+
+    <!-- Enterprise pill -->
+    <rect x="286" width="100" height="26" rx="13" fill="rgba(74,222,128,0.15)" stroke="rgba(74,222,128,0.35)" stroke-width="1"/>
+    <text x="336" y="17" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" letter-spacing="0.8" fill="#4ade80">ENTERPRISE</text>
+  </g>
+
+  <!-- URL -->
+  <text x="84" y="300" font-family="system-ui, sans-serif" font-weight="500" font-size="14" fill="rgba(255,255,255,0.35)" letter-spacing="0.5">terravyr.com</text>
+
+  <!-- Right side — stat cards -->
+  <g transform="translate(820, 60)">
+    <!-- Card 1 -->
+    <rect width="150" height="80" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text x="75" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="28" fill="white">147</text>
+    <text x="75" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">E2E Tests</text>
+    <text x="75" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#4ade80">All passing</text>
+
+    <!-- Card 2 -->
+    <rect x="165" width="150" height="80" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text x="240" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="28" fill="white">3</text>
+    <text x="240" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">Billing Providers</text>
+    <text x="240" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#4ade80">Stripe · Razorpay · PayPal</text>
+  </g>
+
+  <g transform="translate(820, 158)">
+    <!-- Card 3 -->
+    <rect width="150" height="80" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text x="75" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="28" fill="white">PDF</text>
+    <text x="75" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">Audit Reports</text>
+    <text x="75" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#4ade80">Buyer-ready exports</text>
+
+    <!-- Card 4 -->
+    <rect x="165" width="150" height="80" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text x="240" y="32" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="28" fill="white">RBAC</text>
+    <text x="240" y="52" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">Workspace Roles</text>
+    <text x="240" y="68" text-anchor="middle" font-family="system-ui, sans-serif" font-size="10" fill="#4ade80">Owner · Admin · Analyst</text>
+  </g>
+
+  <g transform="translate(820, 256)">
+    <!-- Card 5 -->
+    <rect width="150" height="58" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text x="75" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="20" fill="white">GPT-4o</text>
+    <text x="75" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">AI + Groq failover</text>
+
+    <!-- Card 6 -->
+    <rect x="165" width="150" height="58" rx="8" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    <text x="240" y="26" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="20" fill="white">Next.js 16</text>
+    <text x="240" y="44" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11" fill="rgba(255,255,255,0.45)">TypeScript + Prisma</text>
+  </g>
+</svg>

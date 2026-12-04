@@ -1,0 +1,176 @@
+# GitHub Labels for Terravyr
+# Apply with: gh label create --repo marketvault01-prog/Terravyr ...
+# Or use the GitHub CLI script: scripts/apply-labels.sh
+#
+# Format: name | color | description
+
+labels:
+  # ── Type ──────────────────────────────────────────────────────────────────
+  - name: "type: bug"
+    color: "d73a4a"
+    description: "Something is not working correctly"
+
+  - name: "type: feature"
+    color: "0075ca"
+    description: "New feature or request"
+
+  - name: "type: improvement"
+    color: "a2eeef"
+    description: "Enhancement to an existing feature"
+
+  - name: "type: documentation"
+    color: "0075ca"
+    description: "Improvements or additions to documentation"
+
+  - name: "type: chore"
+    color: "e4e669"
+    description: "Maintenance, dependency updates, refactors"
+
+  - name: "type: security"
+    color: "e11d48"
+    description: "Security vulnerability or hardening"
+
+  - name: "type: performance"
+    color: "f97316"
+    description: "Performance improvement"
+
+  - name: "type: refactor"
+    color: "6366f1"
+    description: "Code refactoring without behaviour change"
+
+  # ── Priority ──────────────────────────────────────────────────────────────
+  - name: "priority: critical"
+    color: "b91c1c"
+    description: "Drop everything — production blocker"
+
+  - name: "priority: high"
+    color: "dc2626"
+    description: "High priority — affects core workflows"
+
+  - name: "priority: medium"
+    color: "d97706"
+    description: "Medium priority — address in current sprint"
+
+  - name: "priority: low"
+    color: "6b7280"
+    description: "Low priority — backlog"
+
+  # ── Domain ────────────────────────────────────────────────────────────────
+  - name: "domain: evidence"
+    color: "14532d"
+    description: "Evidence vault, AI extraction, uploads"
+
+  - name: "domain: suppliers"
+    color: "166534"
+    description: "Supplier management and portal"
+
+  - name: "domain: plots"
+    color: "15803d"
+    description: "Plot register, geolocation, risk scoring"
+
+  - name: "domain: compliance"
+    color: "16a34a"
+    description: "EUDR, Scope 3, audit packs, reports"
+
+  - name: "domain: billing"
+    color: "4f46e5"
+    description: "Stripe, Razorpay, PayPal, subscriptions"
+
+  - name: "domain: auth"
+    color: "7c3aed"
+    description: "Authentication, sessions, RBAC"
+
+  - name: "domain: ai"
+    color: "0891b2"
+    description: "AI extraction, semantic search, queues"
+
+  - name: "domain: api"
+    color: "0369a1"
+    description: "API tokens, webhooks, developer platform"
+
+  - name: "domain: exports"
+    color: "065f46"
+    description: "PDF, XLSX, CSV export generation"
+
+  - name: "domain: infra"
+    color: "78350f"
+    description: "Infrastructure, deployment, CI/CD"
+
+  - name: "domain: observability"
+    color: "374151"
+    description: "Logging, monitoring, Sentry, PostHog"
+
+  # ── Status ────────────────────────────────────────────────────────────────
+  - name: "status: needs triage"
+    color: "f59e0b"
+    description: "Needs assessment before work begins"
+
+  - name: "status: in progress"
+    color: "3b82f6"
+    description: "Actively being worked on"
+
+  - name: "status: blocked"
+    color: "dc2626"
+    description: "Blocked by external dependency"
+
+  - name: "status: needs review"
+    color: "8b5cf6"
+    description: "Ready for code review"
+
+  - name: "status: approved"
+    color: "22c55e"
+    description: "Approved and ready to merge"
+
+  - name: "status: wontfix"
+    color: "6b7280"
+    description: "Will not be addressed"
+
+  - name: "status: duplicate"
+    color: "9ca3af"
+    description: "Duplicate of another issue"
+
+  - name: "status: needs more info"
+    color: "f3f4f6"
+    description: "Additional context needed from reporter"
+
+  # ── Size (set automatically by pr-checks.yml) ─────────────────────────────
+  - name: "size/XS"
+    color: "c6e8a2"
+    description: "< 50 line changes"
+
+  - name: "size/S"
+    color: "a8d5a2"
+    description: "50–200 line changes"
+
+  - name: "size/M"
+    color: "f9d56e"
+    description: "200–500 line changes"
+
+  - name: "size/L"
+    color: "f4a261"
+    description: "500–1000 line changes"
+
+  - name: "size/XL"
+    color: "e63946"
+    description: "> 1000 line changes — consider splitting"
+
+  # ── Special ───────────────────────────────────────────────────────────────
+  - name: "good first issue"
+    color: "7057ff"
+    description: "Good for newcomers to the codebase"
+
+  - name: "help wanted"
+    color: "008672"
+    description: "Extra attention needed — external contribution welcome"
+
+  - name: "breaking change"
+    color: "b91c1c"
+    description: "Introduces a breaking API or data change"
+
+  - name: "compliance: eudr"
+    color: "14532d"
+    description: "Related to EUDR regulatory requirements"
+
+  - name: "compliance: scope3"
+    color: "166534"
+    description: "Related to Scope 3 / GHG reporting"

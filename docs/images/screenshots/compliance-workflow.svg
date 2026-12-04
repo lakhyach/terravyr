@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a1a12"/>
+      <stop offset="100%" style="stop-color:#0d2118"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#132b1c"/>
+      <stop offset="100%" style="stop-color:#0f2217"/>
+    </linearGradient>
+    <linearGradient id="progressGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#16a34a"/>
+      <stop offset="100%" style="stop-color:#4ade80"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="800" fill="url(#bg)"/>
+
+  <!-- Sidebar -->
+  <rect x="0" y="0" width="240" height="800" fill="#0b1f14"/>
+  <rect x="20" y="18" width="32" height="32" rx="6" fill="#16a34a"/>
+  <text x="60" y="40" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f0fdf4">Terravyr</text>
+  <rect x="28" y="82" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="94" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Dashboard</text>
+  <rect x="28" y="122" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="134" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Suppliers</text>
+  <rect x="28" y="162" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="174" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Plots</text>
+  <rect x="28" y="202" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="214" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Evidence</text>
+  <rect x="28" y="242" width="16" height="14" rx="3" fill="#6b7280"/>
+  <text x="52" y="254" font-family="system-ui, sans-serif" font-size="13" fill="#9ca3af">Intelligence</text>
+  <rect x="12" y="272" width="216" height="34" rx="6" fill="#16a34a" opacity="0.2"/>
+  <rect x="28" y="282" width="16" height="14" rx="3" fill="#4ade80"/>
+  <text x="52" y="294" font-family="system-ui, sans-serif" font-size="13" fill="#4ade80">Reports</text>
+
+  <!-- Header -->
+  <text x="260" y="44" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#f0fdf4">Compliance Reports &amp; Audit Packs</text>
+  <text x="260" y="64" font-family="system-ui, sans-serif" font-size="13" fill="#6b7280">EUDR Due Diligence · Demo Workspace · Coffee, Brazil · Q2 2026</text>
+
+  <!-- Compliance score banner -->
+  <rect x="260" y="82" width="1000" height="100" rx="10" fill="url(#card)" stroke="#16a34a" stroke-width="1.5"/>
+  <!-- Score circle -->
+  <circle cx="340" cy="132" r="42" fill="transparent" stroke="#1e3a2a" stroke-width="8"/>
+  <circle cx="340" cy="132" r="42" fill="transparent" stroke="url(#progressGrad)" stroke-width="8" stroke-dasharray="188 264" stroke-dashoffset="66" stroke-linecap="round"/>
+  <text x="340" y="127" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#4ade80" text-anchor="middle">72</text>
+  <text x="340" y="145" font-family="system-ui, sans-serif" font-size="10" fill="#9ca3af" text-anchor="middle">/ 100</text>
+  <text x="406" y="100" font-family="system-ui, sans-serif" font-size="16" font-weight="700" fill="#f0fdf4">EUDR Readiness Score</text>
+  <text x="406" y="120" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">47 suppliers · 312 plots · 1,284 evidence documents · Last calculated 2h ago</text>
+  <text x="406" y="148" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80">✓ Plot-level coordinates complete</text>
+  <text x="560" y="148" font-family="system-ui, sans-serif" font-size="12" fill="#f59e0b">⚠ 6 suppliers below threshold</text>
+  <text x="406" y="168" font-family="system-ui, sans-serif" font-size="12" fill="#4ade80">✓ 25 suppliers fully verified</text>
+  <text x="560" y="168" font-family="system-ui, sans-serif" font-size="12" fill="#f87171">✗ 6 at-risk plots require attention</text>
+  <rect x="1100" y="100" width="140" height="36" rx="8" fill="#16a34a"/>
+  <text x="1170" y="123" font-family="system-ui, sans-serif" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">Export Full Pack</text>
+  <text x="1100" y="162" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">PDF · XLSX · CSV</text>
+
+  <!-- Export type cards -->
+  <!-- Audit Pack PDF -->
+  <rect x="260" y="198" width="310" height="170" rx="10" fill="url(#card)" stroke="#16a34a" stroke-width="1.5"/>
+  <rect x="280" y="216" width="48" height="60" rx="6" fill="#1d4ed8" opacity="0.6"/>
+  <text x="304" y="244" font-family="system-ui, sans-serif" font-size="10" fill="#93c5fd" text-anchor="middle">PDF</text>
+  <text x="304" y="256" font-family="system-ui, sans-serif" font-size="9" fill="#93c5fd" text-anchor="middle">Audit</text>
+  <text x="340" y="228" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f0fdf4">EUDR Audit Pack</text>
+  <text x="340" y="246" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Cover · Summary · Findings</text>
+  <text x="340" y="262" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Supplier register · Plot register</text>
+  <text x="340" y="278" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Evidence index · Verification hash</text>
+  <line x1="280" y1="292" x2="550" y2="292" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="280" y="310" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">Digital ID: TVR-2026-Q2-AUD-7842</text>
+  <rect x="280" y="326" width="112" height="28" rx="6" fill="#16a34a"/>
+  <text x="336" y="345" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Generate</text>
+  <rect x="400" y="326" width="112" height="28" rx="6" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="456" y="345" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="middle">Preview</text>
+
+  <!-- Compliance Report PDF -->
+  <rect x="582" y="198" width="310" height="170" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <rect x="602" y="216" width="48" height="60" rx="6" fill="#7c3aed" opacity="0.6"/>
+  <text x="626" y="244" font-family="system-ui, sans-serif" font-size="10" fill="#c4b5fd" text-anchor="middle">PDF</text>
+  <text x="626" y="256" font-family="system-ui, sans-serif" font-size="9" fill="#c4b5fd" text-anchor="middle">Report</text>
+  <text x="662" y="228" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f0fdf4">Compliance Report</text>
+  <text x="662" y="246" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">EUDR readiness score</text>
+  <text x="662" y="262" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Risk register · Recommendations</text>
+  <text x="662" y="278" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Executive summary · Branding</text>
+  <line x1="602" y1="292" x2="872" y2="292" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="602" y="310" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">PDF · Branded · Buyer-ready</text>
+  <rect x="602" y="326" width="112" height="28" rx="6" fill="#16a34a"/>
+  <text x="658" y="345" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Generate</text>
+
+  <!-- XLSX Export -->
+  <rect x="904" y="198" width="356" height="170" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <rect x="924" y="216" width="48" height="60" rx="6" fill="#065f46" opacity="0.8"/>
+  <text x="948" y="244" font-family="system-ui, sans-serif" font-size="10" fill="#6ee7b7" text-anchor="middle">XLSX</text>
+  <text x="948" y="256" font-family="system-ui, sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle">Full</text>
+  <text x="984" y="228" font-family="system-ui, sans-serif" font-size="13" font-weight="700" fill="#f0fdf4">Full Workspace Export</text>
+  <text x="984" y="246" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Suppliers · Plots · Evidence</text>
+  <text x="984" y="262" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Activity · Audit log · Metadata</text>
+  <text x="984" y="278" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af">Multi-sheet · Human-readable labels</text>
+  <line x1="924" y1="292" x2="1240" y2="292" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="924" y="310" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af">5 sheets · ~3,000 rows · UTF-8</text>
+  <rect x="924" y="326" width="112" height="28" rx="6" fill="#16a34a"/>
+  <text x="980" y="345" font-family="system-ui, sans-serif" font-size="12" font-weight="600" fill="#fff" text-anchor="middle">Export</text>
+
+  <!-- PDF Preview panel -->
+  <rect x="260" y="380" width="480" height="360" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="280" y="408" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f0fdf4">Document Preview</text>
+  <rect x="538" y="390" width="78" height="22" rx="11" fill="#14532d"/>
+  <text x="577" y="405" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80" text-anchor="middle">● Generated</text>
+  <!-- PDF mockup -->
+  <rect x="280" y="420" width="440" height="300" rx="6" fill="#f8fafc"/>
+  <!-- PDF cover page mockup -->
+  <rect x="280" y="420" width="440" height="68" rx="6" fill="#14532d"/>
+  <text x="500" y="448" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">EUDR DUE DILIGENCE AUDIT PACK</text>
+  <text x="500" y="470" font-family="system-ui, sans-serif" font-size="11" fill="#a7f3d0" text-anchor="middle">Demo Workspace · Q2 2026 Submission</text>
+  <rect x="316" y="500" width="368" height="1" fill="#e5e7eb"/>
+  <text x="316" y="522" font-family="system-ui, sans-serif" font-size="9" fill="#374151">EUDR Readiness Score</text>
+  <text x="660" y="522" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#16a34a" text-anchor="end">72 / 100</text>
+  <rect x="316" y="528" width="368" height="1" fill="#e5e7eb"/>
+  <text x="316" y="548" font-family="system-ui, sans-serif" font-size="9" fill="#374151">Suppliers registered</text>
+  <text x="660" y="548" font-family="system-ui, sans-serif" font-size="9" text-anchor="end" fill="#374151">47</text>
+  <rect x="316" y="554" width="368" height="1" fill="#e5e7eb"/>
+  <text x="316" y="574" font-family="system-ui, sans-serif" font-size="9" fill="#374151">Production plots on record</text>
+  <text x="660" y="574" font-family="system-ui, sans-serif" font-size="9" text-anchor="end" fill="#374151">312</text>
+  <rect x="316" y="580" width="368" height="1" fill="#e5e7eb"/>
+  <text x="316" y="600" font-family="system-ui, sans-serif" font-size="9" fill="#374151">Evidence documents verified</text>
+  <text x="660" y="600" font-family="system-ui, sans-serif" font-size="9" text-anchor="end" fill="#374151">1,031</text>
+  <rect x="316" y="606" width="368" height="1" fill="#e5e7eb"/>
+  <text x="316" y="626" font-family="system-ui, sans-serif" font-size="9" fill="#6b7280">Document ID: TVR-2026-Q2-AUD-7842</text>
+  <text x="660" y="626" font-family="system-ui, sans-serif" font-size="9" fill="#6b7280" text-anchor="end">Verification hash: a3f8b...</text>
+  <rect x="280" y="700" width="440" height="18" rx="3" fill="#f3f4f6"/>
+  <text x="500" y="713" font-family="system-ui, sans-serif" font-size="8" fill="#9ca3af" text-anchor="middle">Terravyr · terravyr.com · Generated 2026-06-20</text>
+
+  <!-- Export history panel -->
+  <rect x="754" y="380" width="506" height="360" rx="10" fill="url(#card)" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="774" y="408" font-family="system-ui, sans-serif" font-size="14" font-weight="600" fill="#f0fdf4">Export History</text>
+  <text x="1240" y="408" font-family="system-ui, sans-serif" font-size="12" fill="#9ca3af" text-anchor="end">This month: 14 / 20</text>
+  <!-- History items -->
+  <rect x="774" y="420" width="466" height="52" rx="6" fill="#0f2217"/>
+  <rect x="786" y="432" width="36" height="28" rx="4" fill="#1d4ed8" opacity="0.7"/>
+  <text x="804" y="449" font-family="system-ui, sans-serif" font-size="9" fill="#93c5fd" text-anchor="middle">PDF</text>
+  <text x="832" y="440" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">EUDR Audit Pack Q2 2026</text>
+  <text x="832" y="456" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Ana Costa · 12 min ago · 2.4 MB</text>
+  <rect x="1140" y="432" width="90" height="24" rx="5" fill="#14532d"/>
+  <text x="1185" y="448" font-family="system-ui, sans-serif" font-size="11" fill="#4ade80" text-anchor="middle">↓ Download</text>
+  <rect x="774" y="480" width="466" height="52" rx="6" fill="#0d1f12"/>
+  <rect x="786" y="492" width="36" height="28" rx="4" fill="#065f46" opacity="0.8"/>
+  <text x="804" y="509" font-family="system-ui, sans-serif" font-size="9" fill="#6ee7b7" text-anchor="middle">XLSX</text>
+  <text x="832" y="500" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Full Workspace Export</text>
+  <text x="832" y="516" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Ana Costa · 2h ago · 1.1 MB</text>
+  <rect x="1140" y="492" width="90" height="24" rx="5" fill="#132b1c" stroke="#1e3a2a" stroke-width="1"/>
+  <text x="1185" y="508" font-family="system-ui, sans-serif" font-size="11" fill="#9ca3af" text-anchor="middle">↓ Download</text>
+  <rect x="774" y="540" width="466" height="52" rx="6" fill="#0d1f12"/>
+  <rect x="786" y="552" width="36" height="28" rx="4" fill="#7c3aed" opacity="0.6"/>
+  <text x="804" y="569" font-family="system-ui, sans-serif" font-size="9" fill="#c4b5fd" text-anchor="middle">PDF</text>
+  <text x="832" y="560" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Compliance Report — Serra Dourada</text>
+  <text x="832" y="576" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Carlos Matos · 1d ago · 0.8 MB</text>
+  <rect x="774" y="600" width="466" height="52" rx="6" fill="#0d1f12"/>
+  <rect x="786" y="612" width="36" height="28" rx="4" fill="#0e7490" opacity="0.8"/>
+  <text x="804" y="629" font-family="system-ui, sans-serif" font-size="9" fill="#a5f3fc" text-anchor="middle">CSV</text>
+  <text x="832" y="620" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Suppliers Data Export</text>
+  <text x="832" y="636" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">API · 2d ago · 42 KB</text>
+  <rect x="774" y="660" width="466" height="52" rx="6" fill="#0d1f12"/>
+  <rect x="786" y="672" width="36" height="28" rx="4" fill="#0e7490" opacity="0.8"/>
+  <text x="804" y="689" font-family="system-ui, sans-serif" font-size="9" fill="#a5f3fc" text-anchor="middle">CSV</text>
+  <text x="832" y="680" font-family="system-ui, sans-serif" font-size="12" fill="#d1fae5">Activity Log Export</text>
+  <text x="832" y="696" font-family="system-ui, sans-serif" font-size="11" fill="#6b7280">Admin panel · 5d ago · 18 KB</text>
+
+  <rect x="0" y="794" width="1280" height="6" fill="#16a34a" opacity="0.3"/>
+</svg>

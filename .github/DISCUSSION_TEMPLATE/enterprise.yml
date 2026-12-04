@@ -1,0 +1,30 @@
+---
+name: Enterprise & SCIM Help
+about: Get help with enterprise features — SSO, SCIM, audit logging, and compliance
+title: "[Enterprise] "
+labels: ["enterprise", "question"]
+---
+
+## Enterprise Feature Help
+
+**Feature area:**
+<!-- SSO / SAML, SCIM (Okta/Azure AD/Google), Audit Log, Role-based access, Compliance exports -->
+
+**IdP / Identity Provider (if applicable):**
+<!-- Okta, Azure AD, Google Workspace, OneLogin, Other -->
+
+**What are you trying to configure?**
+
+
+**What have you tried?**
+
+
+**Error messages or unexpected behaviour:**
+```
+Paste error messages here
+```
+
+**Environment:**
+- Terravyr plan: <!-- Growth / Professional / Enterprise -->
+- Self-hosted or Cloud: <!-- cloud.terravyr.com / self-hosted -->
+- Self-hosted version (if applicable): <!-- v1.x.x -->

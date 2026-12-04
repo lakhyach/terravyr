@@ -1,0 +1,69 @@
+# Logs
+logs
+*.log
+*.pid
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+.next
+.vercel
+.netlify
+coverage
+playwright-report
+test-results
+qa-artifacts
+/terravyr-*.png
+test-results-*.txt
+tsconfig.tsbuildinfo
+
+# Test auth state — contains session tokens
+tests/e2e/auth-state.json
+
+# Large generated demo GIFs (regenerated from WebMs via scripts/capture-demos.ts)
+docs/assets/demo/*.gif
+
+# Local QA captures and Blender/Python build output
+scripts/_qa_shots/
+scripts/_v*_shots/
+scripts/**/__pycache__/
+*.pyc
+*.blend1
+*.blend
+*.local
+.env
+.env.production
+.env.staging
+.env.test
+!.env.example
+!.env.production.example
+!.env.staging.example
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# BlenderKit hero source .blend files (large; re-downloadable via scripts/blender/bk_fetch.mjs)
+public/models/hero/*/*.blend
+public/models/hero/*/*.glb
+
+# Local-only asset sources, generated prototypes, and scratch QA captures
+/_assets_src/
+/archive/
+/.playwright-mcp/
+/public/leipzig_industrial_area.glb
+/scripts/_*.ps1
+/scripts/_*.mjs
+/scripts/_*.curl

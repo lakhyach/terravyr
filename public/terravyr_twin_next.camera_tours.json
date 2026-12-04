@@ -1,0 +1,252 @@
+{
+  "seed": 123456,
+  "tourCount": 7,
+  "tours": {
+    "compliance": {
+      "keyframes": [
+        {
+          "durationSeconds": 8.0,
+          "fov": 38,
+          "location": [
+            -5.787,
+            -10.509,
+            16.774
+          ],
+          "target": [
+            -5.0,
+            -12.0,
+            0.0
+          ]
+        },
+        {
+          "durationSeconds": 7.0,
+          "fov": 40,
+          "location": [
+            10.085,
+            -24.754,
+            12.941
+          ],
+          "target": [
+            -5.0,
+            -12.0,
+            0.0
+          ]
+        }
+      ],
+      "loop": false,
+      "name": "Compliance",
+      "seed": 123456
+    },
+    "executive_overview": {
+      "keyframes": [
+        {
+          "durationSeconds": 6.0,
+          "fov": 38,
+          "location": [
+            22.26,
+            18.112,
+            18.998
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "durationSeconds": 8.0,
+          "fov": 36,
+          "location": [
+            53.67,
+            -64.46,
+            27.323
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "loop": true,
+      "name": "Executive Overview",
+      "seed": 123456
+    },
+    "manufacturing": {
+      "keyframes": [
+        {
+          "durationSeconds": 7.0,
+          "fov": 40,
+          "location": [
+            -33.216,
+            10.633,
+            11.226
+          ],
+          "target": [
+            -35.0,
+            10.0,
+            0.0
+          ]
+        },
+        {
+          "durationSeconds": 7.0,
+          "fov": 42,
+          "location": [
+            -18.078,
+            -4.878,
+            5.578
+          ],
+          "target": [
+            -35.0,
+            10.0,
+            0.0
+          ]
+        }
+      ],
+      "loop": true,
+      "name": "Manufacturing",
+      "seed": 123456
+    },
+    "marketing": {
+      "keyframes": [
+        {
+          "durationSeconds": 10.0,
+          "fov": 36,
+          "location": [
+            54.597,
+            -66.94,
+            27.272
+          ],
+          "target": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "durationSeconds": 8.0,
+          "fov": 40,
+          "location": [
+            30.643,
+            -26.895,
+            20.571
+          ],
+          "target": [
+            -15.0,
+            -25.0,
+            0.0
+          ]
+        }
+      ],
+      "loop": true,
+      "name": "Marketing",
+      "seed": 123456
+    },
+    "port": {
+      "keyframes": [
+        {
+          "durationSeconds": 8.0,
+          "fov": 45,
+          "location": [
+            23.644,
+            38.293,
+            15.193
+          ],
+          "target": [
+            22.0,
+            38.0,
+            0.0
+          ]
+        },
+        {
+          "durationSeconds": 8.0,
+          "fov": 45,
+          "location": [
+            17.442,
+            13.938,
+            10.811
+          ],
+          "target": [
+            18.0,
+            15.0,
+            0.0
+          ]
+        }
+      ],
+      "loop": false,
+      "name": "Port",
+      "seed": 123456
+    },
+    "utilities": {
+      "keyframes": [
+        {
+          "durationSeconds": 7.0,
+          "fov": 40,
+          "location": [
+            -14.253,
+            -40.666,
+            9.109
+          ],
+          "target": [
+            -15.0,
+            -40.0,
+            0.0
+          ]
+        },
+        {
+          "durationSeconds": 7.0,
+          "fov": 42,
+          "location": [
+            20.549,
+            -55.365,
+            10.198
+          ],
+          "target": [
+            -15.0,
+            -40.0,
+            0.0
+          ]
+        }
+      ],
+      "loop": false,
+      "name": "Utilities",
+      "seed": 123456
+    },
+    "warehouse": {
+      "keyframes": [
+        {
+          "durationSeconds": 7.0,
+          "fov": 40,
+          "location": [
+            -25.328,
+            26.316,
+            10.722
+          ],
+          "target": [
+            -25.0,
+            25.0,
+            0.0
+          ]
+        },
+        {
+          "durationSeconds": 7.0,
+          "fov": 42,
+          "location": [
+            -13.236,
+            10.415,
+            7.604
+          ],
+          "target": [
+            -25.0,
+            25.0,
+            0.0
+          ]
+        }
+      ],
+      "loop": false,
+      "name": "Warehouse",
+      "seed": 123456
+    }
+  },
+  "version": "2026.07.04"
+}

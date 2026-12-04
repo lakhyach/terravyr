@@ -1,0 +1,99 @@
+[
+  {
+    "category": "concrete",
+    "id": "concrete_floor_02",
+    "license": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/concrete_floor_02",
+    "maps": {
+      "diff": "diff.jpg (758KB)",
+      "nor": "nor.jpg (188KB)",
+      "rough": "rough.jpg (311KB)",
+      "arm": "arm.jpg (143KB)",
+      "ao": "ao.jpg (368KB)"
+    }
+  },
+  {
+    "category": "asphalt",
+    "id": "asphalt_02",
+    "license": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/asphalt_02",
+    "maps": {
+      "diff": "diff.jpg (715KB)",
+      "nor": "nor.jpg (1211KB)",
+      "rough": "rough.jpg (531KB)",
+      "arm": "arm.jpg (290KB)",
+      "ao": "ao.jpg (521KB)"
+    }
+  },
+  {
+    "category": "metal",
+    "id": "corrugated_iron_02",
+    "license": "CC0",
+    "authors": [
+      "Jenelle van Heerden",
+      "Sergej Majboroda"
+    ],
+    "url": "https://polyhaven.com/a/corrugated_iron_02",
+    "maps": {
+      "diff": "diff.jpg (555KB)",
+      "nor": "nor.jpg (478KB)",
+      "rough": "rough.jpg (775KB)",
+      "arm": "arm.jpg (883KB)",
+      "ao": "ao.jpg (338KB)"
+    }
+  },
+  {
+    "category": "steel",
+    "id": "rusty_metal_02",
+    "license": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/rusty_metal_02",
+    "maps": {
+      "diff": "diff.jpg (552KB)",
+      "nor": "nor.jpg (394KB)",
+      "rough": "rough.jpg (132KB)",
+      "arm": "arm.jpg (149KB)",
+      "ao": "ao.jpg (448KB)"
+    }
+  },
+  {
+    "category": "grass",
+    "id": "aerial_grass_rock",
+    "license": "CC0",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "url": "https://polyhaven.com/a/aerial_grass_rock",
+    "maps": {
+      "diff": "diff.jpg (651KB)",
+      "nor": "nor.jpg (884KB)",
+      "rough": "rough.jpg (354KB)",
+      "arm": "arm.jpg (212KB)",
+      "ao": "ao.jpg (495KB)"
+    }
+  },
+  {
+    "category": "gravel",
+    "id": "gravel_road",
+    "license": "CC0",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "url": "https://polyhaven.com/a/gravel_road",
+    "maps": {
+      "diff": "diff.jpg (668KB)",
+      "nor": "nor.jpg (961KB)",
+      "rough": "rough.jpg (353KB)",
+      "arm": "arm.jpg (350KB)",
+      "ao": "ao.jpg (413KB)"
+    }
+  }
+]

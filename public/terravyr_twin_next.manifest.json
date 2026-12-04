@@ -1,0 +1,135 @@
+{
+  "buildProfile": "development",
+  "cameras": {
+    "hero": {
+      "fov": 42,
+      "position": [
+        18,
+        -22,
+        16
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "manufacturing": {
+      "fov": 45,
+      "position": [
+        12,
+        -14,
+        12
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "operations": {
+      "fov": 40,
+      "position": [
+        0,
+        -24,
+        20
+      ],
+      "target": [
+        0,
+        0,
+        0
+      ]
+    },
+    "port": {
+      "fov": 45,
+      "position": [
+        18,
+        -8,
+        14
+      ],
+      "target": [
+        4,
+        0,
+        0
+      ]
+    },
+    "rail": {
+      "fov": 45,
+      "position": [
+        -18,
+        -10,
+        14
+      ],
+      "target": [
+        -4,
+        0,
+        0
+      ]
+    }
+  },
+  "config": {
+    "assets.yaml": {
+      "sha256": "36afda4d954ea2995a4a06b9137d36c5a66db878dd9c01ad609aa97243e5d54a",
+      "version": "2026.07.03"
+    },
+    "build_profiles.yaml": {
+      "sha256": "d78a4e7f9531293c6115e086591001b66dc8bd6065197b658b43ccbe1b3706d2",
+      "version": "2026.07.02"
+    },
+    "cameras.yaml": {
+      "sha256": "03f268aae5e472e6def7505b785ed67b904fdf97f670e6d5e5aaa5743f41fbcd",
+      "version": "2026.07.02"
+    },
+    "districts.yaml": {
+      "sha256": "21626c5355db049cacaea138a5826c7fcde522adda301a7fa1a71094df6e78df",
+      "version": "2026.07.02"
+    },
+    "export.yaml": {
+      "sha256": "b152bf16542dc88eabdf70d57aaccd14f4a12bb1c168ac3fcebe28768ab6e024",
+      "version": "2026.07.02"
+    },
+    "masterplan.yaml": {
+      "sha256": "c12b8ff233a71a6b3f0a942ea681640e2613709750648d66193183a362badbac",
+      "version": "2026.07.02"
+    },
+    "roads.yaml": {
+      "sha256": "44f5923b5df1f028d5a040724e253ab83be6c8de6bf0684e42c3b79624e116ad",
+      "version": "2026.07.02"
+    },
+    "workers.yaml": {
+      "sha256": "ed7b82412c11ed7abf13992c7001986be22e9517967ed3f7d9dec76d26fc5492",
+      "version": "2026.07.02"
+    }
+  },
+  "districts": {
+    "proof": {
+      "centerX": 0,
+      "centerY": 0,
+      "id": "proof",
+      "radius": 10,
+      "risk": "low",
+      "vehicles": 0,
+      "workers": 0,
+      "zone": "foundation"
+    }
+  },
+  "exportTime": "2026-07-04T15:57:40.179727+00:00",
+  "generatorVersion": "2.0.0",
+  "model": "public/terravyr_twin_next.glb",
+  "phase": "phase4",
+  "scene": "composite",
+  "seed": 123456,
+  "statistics": {
+    "animations": 0,
+    "budgetFileSizeMB": 16,
+    "fileSizeMB": 0,
+    "materials": 0,
+    "nodes": 0,
+    "textures": 0
+  },
+  "validation": {
+    "errors": [],
+    "passed": true,
+    "warnings": []
+  }
+}

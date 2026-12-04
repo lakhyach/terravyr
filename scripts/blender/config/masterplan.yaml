@@ -1,0 +1,6 @@
+version: 2026.07.02
+generator:
+  seed: 123456
+campus:
+  name: Terravyr Next Twin Proof
+  units: meters

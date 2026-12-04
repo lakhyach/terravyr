@@ -1,0 +1,48 @@
+{
+  "districts": {
+    "proof": {
+      "inspections": {
+        "completedToday": 6,
+        "failures": 1,
+        "pending": 6
+      },
+      "inventory": {
+        "finishedUnits": 2031,
+        "rawUnits": 1334,
+        "reorderLevel": 508
+      },
+      "logistics": {
+        "avgWaitMinutes": 10.24,
+        "trucksActive": 9,
+        "trucksQueued": 0
+      },
+      "maintenance": {
+        "meanTimeToRepairHours": 3.58,
+        "overdue": 0,
+        "scheduledToday": 1
+      },
+      "paused": false,
+      "production": {
+        "outputPerHour": 127,
+        "qualityYield": 0.9799,
+        "queueDepth": 9
+      },
+      "tick": 0,
+      "timeScale": 4,
+      "utilities": {
+        "emissionsTonsPerHour": 2.551,
+        "powerDrawMW": 14.55,
+        "waterConsumptionCubicM": 347.1
+      }
+    }
+  },
+  "seed": 123456,
+  "timeScaleOptions": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "version": "2026.07.04"
+}

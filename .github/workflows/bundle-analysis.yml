@@ -1,0 +1,101 @@
+name: Bundle Analysis
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: bundle-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  analyze:
+    name: Analyze Bundle Size
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/terravyr_test
+      REDIS_URL: redis://localhost:6379
+      NODE_ENV: production
+      AUTH_SECRET: bundle-ci-auth-secret-not-for-production-0001
+      SECRET_VAULT_KEY: bundle-ci-vault-secret-not-for-production-0001
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+      APP_URL: http://localhost:3000
+      OPENAI_API_KEY: ci-openai-disabled-placeholder
+      STRIPE_SECRET_KEY: ci-stripe-disabled-placeholder
+      STRIPE_WEBHOOK_SECRET: ci-stripe-webhook-disabled-placeholder
+      SENDGRID_API_KEY: ci-sendgrid-disabled-placeholder
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build with bundle analyzer
+        run: ANALYZE=true npm run build
+        env:
+          ANALYZE: "true"
+
+      - name: Upload bundle stats
+        uses: actions/upload-artifact@v4
+        with:
+          name: bundle-analysis-${{ github.sha }}
+          path: |
+            .next/analyze/
+          retention-days: 30
+
+      - name: Comment bundle stats on PR
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+
+            const statsDir = '.next/analyze';
+            if (!fs.existsSync(statsDir)) {
+              console.log('No bundle analysis output found.');
+              return;
+            }
+
+            const files = fs.readdirSync(statsDir);
+            const stats = files.reduce((acc, file) => {
+              if (file.endsWith('.json')) {
+                try {
+                  const data = JSON.parse(fs.readFileSync(path.join(statsDir, file), 'utf8'));
+                  acc.push({ file, size: data.totalSize ?? 'unknown' });
+                } catch {}
+              }
+              return acc;
+            }, []);
+
+            const body = [
+              '## Bundle Analysis',
+              '',
+              'Bundle analysis artifacts have been uploaded for this PR.',
+              '',
+              `**Commit:** \`${context.sha.slice(0, 7)}\``,
+              '',
+              'View the full analysis in the [Actions artifacts](' +
+                `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
+              '',
+              '> Bundle analysis helps track JavaScript size regressions over time.',
+            ].join('\n');
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });

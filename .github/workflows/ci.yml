@@ -1,0 +1,109 @@
+name: Terravyr CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: terravyr
+          POSTGRES_PASSWORD: terravyr
+          POSTGRES_DB: terravyr
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U terravyr -d terravyr"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+      APP_URL: http://127.0.0.1:3002
+      NEXT_PUBLIC_APP_URL: http://127.0.0.1:3002
+      AUTH_SECRET: ci_AUTH_secret_32_chars_minimum_value!
+      SECRET_VAULT_KEY: ci_VAULT_secret_32_chars_minimum_value!
+      DATABASE_URL: postgresql://terravyr:terravyr@localhost:5432/terravyr?schema=public
+      REDIS_URL: redis://localhost:6379
+      GROQ_API_KEY: ${{ format('gsk_{0}', 'ci00000000000000000000000000000000') }}
+      STRIPE_SECRET_KEY: ${{ format('sk_{0}_{1}', 'test', 'ci000000000000000000000000000000') }}
+      STRIPE_WEBHOOK_SECRET: ${{ format('whsec_{0}', 'ci000000000000000000000000000000') }}
+      STRIPE_PRICE_STARTER_MONTHLY: price_ciStarter000000000000000000
+      STRIPE_PRICE_GROWTH_MONTHLY: price_ciGrowth000000000000000000
+      STRIPE_PRICE_SCALE_MONTHLY: price_ciScale000000000000000000
+      S3_BUCKET: terravyr-ci-evidence
+      S3_REGION: us-east-1
+      S3_ACCESS_KEY_ID: ci_access_key
+      S3_SECRET_ACCESS_KEY: ci_secret_key_32_chars_minimum
+      SENTRY_DSN: https://public@example.ingest.sentry.io/1
+      SENDGRID_API_KEY: ${{ format('SG.{0}.{1}', 'ci0000000000000000000000', 'ci0000000000000000000000000000000000000000000') }}
+      SMTP_FROM: Terravyr CI <ci@terravyr.test>
+      POSTHOG_API_KEY: phc_ci000000000000000000000000000000
+      POSTHOG_HOST: https://app.posthog.com
+      ALERT_EMAIL: ops@terravyr.test
+      BACKUP_PREFIX: backups/postgres
+      BACKUP_RETENTION_DAYS: "30"
+      BACKUP_S3_KEY: backups/postgres/2026/06/11/terravyr-postgres-20260611T000000000Z.dump
+      RESTORE_DATABASE_URL: postgresql://terravyr:terravyr@localhost:5432/terravyr_restore?schema=public
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx prisma generate
+      - name: Fail CI on schema/migration drift
+        # A clean `prisma migrate deploy` silently creates a database missing any
+        # model, column, or index that has no migration file. That lets V4 routes
+        # (workflows, DDS, copilot, supply-chain, review packets, SCIM, portal)
+        # crash at runtime in production. This gate fails the build when the
+        # schema and the committed migrations disagree.
+        #
+        # Prisma 7 removed `--shadow-database-url`: the shadow URL now comes from
+        # `datasource.shadowDatabaseUrl` in prisma.config.ts. Passing the old flag
+        # made this step exit 1 (usage error), so drift stopped being checked.
+        # --exit-code makes an empty diff 0 and a real diff 2.
+        env:
+          DATABASE_SHADOW_URL: postgresql://terravyr:terravyr@localhost:5432/terravyr_shadow?schema=public
+        run: |
+          # Create the shadow DB through the postgres service container so this
+          # does not depend on a psql client being present on the runner image.
+          docker exec "$(docker ps -qf ancestor=postgres:16-alpine)" \
+            psql -U terravyr -d postgres \
+            -c "DROP DATABASE IF EXISTS terravyr_shadow;" \
+            -c "CREATE DATABASE terravyr_shadow;"
+          npx prisma migrate diff \
+            --from-migrations prisma/migrations \
+            --to-schema prisma/schema.prisma \
+            --exit-code
+      - run: node scripts/validate-env.mjs --from-process --profile local
+      - run: npm run prisma:deploy
+      # Playwright's globalSetup signs in as the deterministic audit account
+      # (tests/e2e/global-setup.ts). `migrate deploy` only creates schema, so the
+      # test:e2e:ci specs below would fail on a fresh CI database without this
+      # idempotent localhost-only seed (scripts/seed-e2e.ts refuses non-local URLs).
+      - run: npx tsx scripts/seed-e2e.ts
+      - run: npm run lint
+      - run: npx tsc --noEmit --incremental false --pretty false
+      - run: npm run security:secrets
+      - run: npm run backup:postgres -- --dry-run
+      - run: npm run restore:postgres:check -- --dry-run
+      - run: npm run build
+      - run: npm run test:ci
+      - run: npm audit --audit-level=high

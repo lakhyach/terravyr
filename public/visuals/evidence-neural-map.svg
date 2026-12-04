@@ -1,0 +1,44 @@
+<svg width="1800" height="1200" viewBox="0 0 1800 1200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1800" height="1200" fill="#F7F8F4"/>
+  <path d="M0 0H1800V1200H0V0Z" fill="url(#wash)"/>
+  <g opacity="0.72">
+    <path d="M162 831C312 728 423 747 543 656C663 565 690 418 837 359C984 300 1104 359 1237 280C1370 200 1469 156 1644 201" stroke="#0B5B31" stroke-width="3" stroke-opacity="0.34"/>
+    <path d="M170 916C353 812 462 831 604 735C746 638 792 493 946 441C1100 389 1217 461 1351 382C1485 303 1561 271 1692 310" stroke="#567B69" stroke-width="2" stroke-opacity="0.32"/>
+    <path d="M94 705C291 619 410 623 530 544C650 465 705 349 842 300C979 251 1093 295 1205 228C1317 161 1437 110 1610 134" stroke="#C1A861" stroke-width="2" stroke-opacity="0.28"/>
+  </g>
+  <g opacity="0.8">
+    <path d="M286 794L543 656L837 359L1237 280L1534 196" stroke="#052E16" stroke-opacity="0.26"/>
+    <path d="M423 747L604 735L946 441L1351 382L1692 310" stroke="#052E16" stroke-opacity="0.18"/>
+    <path d="M291 619L530 544L842 300L1205 228L1610 134" stroke="#052E16" stroke-opacity="0.18"/>
+    <path d="M543 656L604 735L530 544" stroke="#052E16" stroke-opacity="0.18"/>
+    <path d="M837 359L946 441L842 300" stroke="#052E16" stroke-opacity="0.18"/>
+    <path d="M1237 280L1351 382L1205 228" stroke="#052E16" stroke-opacity="0.18"/>
+  </g>
+  <g fill="#052E16">
+    <circle cx="286" cy="794" r="8"/>
+    <circle cx="543" cy="656" r="10"/>
+    <circle cx="837" cy="359" r="9"/>
+    <circle cx="1237" cy="280" r="11"/>
+    <circle cx="1534" cy="196" r="7"/>
+  </g>
+  <g fill="#C1A861">
+    <circle cx="423" cy="747" r="6"/>
+    <circle cx="604" cy="735" r="7"/>
+    <circle cx="946" cy="441" r="6"/>
+    <circle cx="1351" cy="382" r="8"/>
+    <circle cx="1692" cy="310" r="6"/>
+  </g>
+  <g opacity="0.42">
+    <path d="M118 1012H1648" stroke="#052E16" stroke-opacity="0.12"/>
+    <path d="M118 950H1648" stroke="#052E16" stroke-opacity="0.1"/>
+    <path d="M118 888H1648" stroke="#052E16" stroke-opacity="0.08"/>
+    <path d="M118 826H1648" stroke="#052E16" stroke-opacity="0.06"/>
+  </g>
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0" x2="1800" y2="1200" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F8F4"/>
+      <stop offset="0.45" stop-color="#EEF3EA"/>
+      <stop offset="1" stop-color="#DDE9DA"/>
+    </linearGradient>
+  </defs>
+</svg>

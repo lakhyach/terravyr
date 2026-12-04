@@ -1,0 +1,44 @@
+{
+  "$comment": "Asset attribution/licence manifest for the Terravyr Master Digital Twin (public/terravyr_twin.glb). Ground PBR textures are documented separately in public/textures/twin/MANIFEST.json. These 3D models were present locally in the project; provenance below is best-effort from asset naming/style. Items marked confidence:'confirm' should have their licence verified before production distribution.",
+  "twin_output": "public/terravyr_twin.glb",
+  "ground_textures_manifest": "public/textures/twin/MANIFEST.json",
+  "assets_used": [
+    {
+      "group": "Kenney modular kits",
+      "files": [
+        "kit/industrial/building-1..6.glb", "kit/industrial/chimney.glb", "kit/industrial/tank.glb",
+        "kit/factory/crane.glb", "kit/factory/structure-tall.glb",
+        "kit/conveyor/conveyor-long.glb", "kit/conveyor/robot-arm-a.glb",
+        "kit/roads/streetlight.glb", "vehicles/car.glb", "vehicles/suv.glb", "vehicles/taxi.glb"
+      ],
+      "author": "Kenney (kenney.nl)",
+      "license": "CC0 1.0 (public domain)",
+      "source": "https://kenney.nl/assets",
+      "attribution_required": false,
+      "confidence": "high (matches Kenney Industrial / Conveyor / City / Car kit style + naming)"
+    },
+    {
+      "group": "Low-poly industrial + marine + vegetation",
+      "files": [
+        "industrial/coolingtower.glb", "industrial/silo.glb", "industrial/forklift.glb", "industrial/truck.glb",
+        "cargo_container/scene.gltf", "marine/cargoship.glb", "marine/tugboat.glb", "marine/buoy.glb",
+        "tree.glb", "tree2.glb", "shrub.glb", "tower.glb", "antenna.glb"
+      ],
+      "author": "unspecified (pre-existing local project assets)",
+      "license": "presumed permissive/CC0 by low-poly style; NOT verified",
+      "source": "local (public/models) — added in a prior project sprint",
+      "attribution_required": "unknown",
+      "confidence": "confirm — verify licence before production distribution"
+    }
+  ],
+  "assets_available_but_not_used": {
+    "reason": "excluded for web performance (very high polycount) or unverified suitability",
+    "files": [
+      "industrial/storage_tank.glb (265k tris)",
+      "coastal_cliff_04 (1.5M tris)",
+      "props/fence (89k tris)", "plants/periwinkle (34k tris)",
+      "namaqualand_boulders_01 (41k tris)", "electricity_poles (200k tris set)",
+      "agents/*.gltf (animated characters — skipped: negligible at aerial zoom, armature-merge risk)"
+    ]
+  }
+}

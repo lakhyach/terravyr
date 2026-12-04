@@ -1,0 +1,57 @@
+[
+  {
+    "key": "cargo_ship",
+    "name": "Low-Poly General Cargo Vessel (Game Ready)",
+    "uid": "ce2f9b812db24421b0b2dcd5bb68536a",
+    "license": "CC-BY",
+    "author": "Muyaya Concept",
+    "attribution_required": true,
+    "faces": 3963,
+    "mb": 0.3,
+    "source": "https://sketchfab.com/3d-models/ce2f9b812db24421b0b2dcd5bb68536a"
+  },
+  {
+    "key": "office_hq",
+    "name": "Modern Building - Gallery - Office",
+    "uid": "5546323923cf4b539071809d87a3e3b8",
+    "license": "CC-BY",
+    "author": "cjmitchell",
+    "attribution_required": true,
+    "faces": 4995,
+    "mb": 5.7,
+    "source": "https://sketchfab.com/3d-models/5546323923cf4b539071809d87a3e3b8"
+  },
+  {
+    "key": "silo",
+    "name": "Low Poly Silo",
+    "uid": "a7814afddf2b4736a65e551a4e8ff1ed",
+    "license": "CC-BY",
+    "author": "CevoCreative",
+    "attribution_required": true,
+    "faces": 7036,
+    "mb": 0.3,
+    "source": "https://sketchfab.com/3d-models/a7814afddf2b4736a65e551a4e8ff1ed"
+  },
+  {
+    "key": "cooling_tower",
+    "name": "Cooling Tower (Animated)",
+    "uid": "174ff3bcba98413997c0ec88e5c65e81",
+    "license": "CC-BY",
+    "author": "dubey.ujjwal1994",
+    "attribution_required": true,
+    "faces": 7608,
+    "mb": 0.5,
+    "source": "https://sketchfab.com/3d-models/174ff3bcba98413997c0ec88e5c65e81"
+  },
+  {
+    "key": "sts_crane",
+    "name": "Port crane \"Sokol\"",
+    "uid": "4964eaa7634e47c9bac4c2a74fa91c20",
+    "license": "CC-BY",
+    "author": "Vitaliy Kovalchuk",
+    "attribution_required": true,
+    "faces": 14356,
+    "mb": 14.3,
+    "source": "https://sketchfab.com/3d-models/4964eaa7634e47c9bac4c2a74fa91c20"
+  }
+]

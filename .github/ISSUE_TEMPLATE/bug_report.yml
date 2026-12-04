@@ -1,0 +1,109 @@
+---
+name: Bug report
+description: Report a bug or unexpected behaviour in Terravyr
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a bug. Please fill out this form completely to help us diagnose and fix the issue.
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checklist
+      options:
+        - label: I have searched existing issues and this is not a duplicate
+          required: true
+        - label: I have checked the documentation
+          required: true
+        - label: This is not a security vulnerability (see SECURITY.md for that)
+          required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: Which part of Terravyr is affected?
+      options:
+        - Authentication / Sessions
+        - Suppliers
+        - Plots / Geolocation
+        - Evidence / AI Extraction
+        - Reports / Exports
+        - Billing / Subscriptions
+        - API / Webhooks
+        - Members / RBAC
+        - Admin Console
+        - Supplier Portal
+        - Database / Migrations
+        - Deployment / Infrastructure
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Bug description
+      description: A clear description of what the bug is.
+      placeholder: When I click the "Export Audit Pack" button, the download fails with a 500 error...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Steps to reproduce the behaviour.
+      value: |
+        1. Go to '...'
+        2. Click on '...'
+        3. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What actually happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Please complete the following information.
+      value: |
+        - Node.js version:
+        - Database version:
+        - Deployment platform: (Vercel / Render / Docker / local)
+        - Browser (if UI issue):
+        - Operating system:
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or screenshots
+      description: Add any relevant error messages, logs, or screenshots.
+      render: shell
+
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      description: Any other context about the problem.

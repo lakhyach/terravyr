@@ -1,0 +1,102 @@
+[
+  {
+    "key": "factory",
+    "name": "Old Factory",
+    "assetBaseId": "c53cc966-c299-4c82-9fde-ea2e4dc98528",
+    "license": "cc_zero",
+    "author": "Free poly",
+    "res": "resolution_0_5K",
+    "mb": 20,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/c53cc966-c299-4c82-9fde-ea2e4dc98528/"
+  },
+  {
+    "key": "warehouse",
+    "name": "Small warehouse with office",
+    "assetBaseId": "2de66f30-d5ea-4ce8-8c47-e3aaac73a2b4",
+    "license": "royalty_free",
+    "author": "Paweł Wałasiewicz",
+    "res": "resolution_0_5K",
+    "mb": 1.5,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/2de66f30-d5ea-4ce8-8c47-e3aaac73a2b4/"
+  },
+  {
+    "key": "cargo_ship",
+    "name": "Heavy Duty Cargo Freighter",
+    "assetBaseId": "9890abed-1445-4f2e-ae96-7f2472ff2378",
+    "license": "royalty_free",
+    "author": "Nobody ",
+    "res": "resolution_0_5K",
+    "mb": 20.9,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/9890abed-1445-4f2e-ae96-7f2472ff2378/"
+  },
+  {
+    "key": "tower_crane",
+    "name": "Tower Crane",
+    "assetBaseId": "affefb16-ab20-4215-b803-a9f9f4d771d2",
+    "license": "royalty_free",
+    "author": "Andrew Crook",
+    "res": "resolution_0_5K",
+    "mb": 5.4,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/affefb16-ab20-4215-b803-a9f9f4d771d2/"
+  },
+  {
+    "key": "wind_turbine",
+    "name": "Multibladed wind turbine 01",
+    "assetBaseId": "7bb3a815-e4ff-421f-991a-0398cb206996",
+    "license": "royalty_free",
+    "author": "Eleanie ",
+    "res": "resolution_0_5K",
+    "mb": 1.5,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/7bb3a815-e4ff-421f-991a-0398cb206996/"
+  },
+  {
+    "key": "forklift",
+    "name": "Forklift Truck",
+    "assetBaseId": "e130bcae-b9cd-43d5-a1ba-46a1654a7749",
+    "license": "royalty_free",
+    "author": "Alexander Novgorodtsev",
+    "res": "blend",
+    "mb": 31.1,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/e130bcae-b9cd-43d5-a1ba-46a1654a7749/"
+  },
+  {
+    "key": "storage_tank",
+    "name": "Propane Tank Dirty",
+    "assetBaseId": "7f4a531a-7a83-4e59-9442-17d6424d39ed",
+    "license": "royalty_free",
+    "author": "Occams Render",
+    "res": "resolution_0_5K",
+    "mb": 0.5,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/7f4a531a-7a83-4e59-9442-17d6424d39ed/"
+  },
+  {
+    "key": "locomotive",
+    "name": "SD70 Union Pacific Locomotive",
+    "assetBaseId": "d9962331-e0e4-4442-b3e1-43a90788130d",
+    "license": "royalty_free",
+    "author": "RailMonster Inc",
+    "res": "resolution_0_5K",
+    "mb": 12.2,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/d9962331-e0e4-4442-b3e1-43a90788130d/"
+  },
+  {
+    "key": "pipes",
+    "name": "Modular Industrial Pipes 01",
+    "assetBaseId": "aa9e0923-6ea0-4af7-bd8a-939da192a930",
+    "license": "cc_zero",
+    "author": "Poly Haven ",
+    "res": "resolution_0_5K",
+    "mb": 0.9,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/aa9e0923-6ea0-4af7-bd8a-939da192a930/"
+  },
+  {
+    "key": "electric_box",
+    "name": "White Electric box",
+    "assetBaseId": "8073f8a9-e553-452f-9253-993dbba7f782",
+    "license": "cc_zero",
+    "author": "Free poly",
+    "res": "resolution_0_5K",
+    "mb": 6.1,
+    "source": "https://www.blenderkit.com/asset-gallery-detail/8073f8a9-e553-452f-9253-993dbba7f782/"
+  }
+]

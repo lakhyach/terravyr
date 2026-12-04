@@ -1,0 +1,287 @@
+services:
+  - type: web
+    name: terravyr-web
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: sh -c "npm run env:validate:process && npm run prisma:deploy && npm run preview"
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        sync: false
+      - key: NEXT_PUBLIC_APP_URL
+        sync: false
+      - key: AUTH_SECRET
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+      - key: SECRET_VAULT_KEY
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: terravyr-postgres
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          name: terravyr-redis
+          type: keyvalue
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY
+        sync: false
+      - key: STRIPE_PRICE_STARTER_MONTHLY
+        sync: false
+      - key: STRIPE_PRICE_GROWTH_MONTHLY
+        sync: false
+      - key: STRIPE_PRICE_SCALE_MONTHLY
+        sync: false
+      - key: STRIPE_PRICE_STARTER_ANNUAL
+        sync: false
+      - key: STRIPE_PRICE_GROWTH_ANNUAL
+        sync: false
+      - key: STRIPE_PRICE_SCALE_ANNUAL
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+      - key: RAZORPAY_WEBHOOK_SECRET
+        sync: false
+      - key: RAZORPAY_PLAN_STARTER_MONTHLY
+        sync: false
+      - key: RAZORPAY_PLAN_GROWTH_MONTHLY
+        sync: false
+      - key: RAZORPAY_PLAN_SCALE_MONTHLY
+        sync: false
+      - key: RAZORPAY_PLAN_STARTER_ANNUAL
+        sync: false
+      - key: RAZORPAY_PLAN_GROWTH_ANNUAL
+        sync: false
+      - key: RAZORPAY_PLAN_SCALE_ANNUAL
+        sync: false
+      - key: RAZORPAY_TOTAL_COUNT
+        value: "120"
+      - key: RAZORPAY_TOTAL_COUNT_ANNUAL
+        value: "10"
+      - key: PAYPAL_ENV
+        value: live
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+      - key: PAYPAL_WEBHOOK_ID
+        sync: false
+      - key: PAYPAL_PLAN_STARTER_MONTHLY
+        sync: false
+      - key: PAYPAL_PLAN_GROWTH_MONTHLY
+        sync: false
+      - key: PAYPAL_PLAN_SCALE_MONTHLY
+        sync: false
+      - key: PAYPAL_PLAN_STARTER_ANNUAL
+        sync: false
+      - key: PAYPAL_PLAN_GROWTH_ANNUAL
+        sync: false
+      - key: PAYPAL_PLAN_SCALE_ANNUAL
+        sync: false
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SMTP_REPLY_TO
+        sync: false
+      - key: SENDGRID_DOMAIN_ID
+        sync: false
+      - key: SENDGRID_EVENT_WEBHOOK_PUBLIC_KEY
+        sync: false
+      - key: SENDGRID_EVENT_WEBHOOK_TOLERANCE_SECONDS
+        value: "300"
+      - key: POSTHOG_API_KEY
+        sync: false
+      - key: POSTHOG_HOST
+        value: https://app.posthog.com
+      - key: ALERT_EMAIL
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENAI_EXTRACTION_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_STREAM_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+
+  - type: worker
+    name: terravyr-ai-worker
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerCommand: npm run worker:ai
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: terravyr-postgres
+          property: connectionString
+      - key: AUTH_SECRET
+        sync: false
+      - key: SECRET_VAULT_KEY
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          name: terravyr-redis
+          type: keyvalue
+          property: connectionString
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: OPENAI_EXTRACTION_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_STREAM_MODEL
+        value: gpt-4.1-mini
+      - key: OPENAI_EMBEDDING_MODEL
+        value: text-embedding-3-small
+      - key: SENTRY_DSN
+        sync: false
+
+  - type: keyvalue
+    name: terravyr-redis
+    ipAllowList: []
+
+  - type: cron
+    name: terravyr-webhook-retry
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    schedule: "*/10 * * * *"
+    dockerCommand: npm run cron:webhook-retry
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: terravyr-postgres
+          property: connectionString
+      - key: AUTH_SECRET
+        sync: false
+      - key: SECRET_VAULT_KEY
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          name: terravyr-redis
+          type: keyvalue
+          property: connectionString
+
+  - type: cron
+    name: terravyr-gfw-scan
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    schedule: "0 2 * * *"
+    dockerCommand: >-
+      sh -c 'wget -qO- --post-data="" --header="Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/gfw-scan"'
+    envVars:
+      - key: APP_URL
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+
+  - type: cron
+    name: terravyr-evidence-lifecycle
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    schedule: "15 2 * * *"
+    dockerCommand: >-
+      sh -c 'wget -qO- --post-data="" --header="Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/evidence-lifecycle"'
+    envVars:
+      - key: APP_URL
+        sync: false
+      - key: CRON_SECRET
+        sync: false
+
+  - type: cron
+    name: terravyr-production-monitor
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    schedule: "*/5 * * * *"
+    dockerCommand: npm run monitor:production
+    envVars:
+      - key: APP_URL
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SMTP_REPLY_TO
+        sync: false
+      - key: ALERT_EMAIL
+        sync: false
+
+  - type: cron
+    name: terravyr-postgres-backup
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    schedule: "0 2 * * *"
+    dockerCommand: npm run backup:postgres
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: terravyr-postgres
+          property: connectionString
+      - key: S3_BUCKET
+        sync: false
+      - key: S3_REGION
+        sync: false
+      - key: S3_ENDPOINT
+        sync: false
+      - key: S3_ACCESS_KEY_ID
+        sync: false
+      - key: S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: BACKUP_PREFIX
+        value: backups/postgres
+      - key: BACKUP_RETENTION_DAYS
+        value: "30"
+
+  - type: cron
+    name: terravyr-dunning-sweep
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    schedule: "0 */6 * * *"
+    dockerCommand: npm run dunning:sweep
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: terravyr-postgres
+          property: connectionString
+      - key: AUTH_SECRET
+        sync: false
+      - key: SECRET_VAULT_KEY
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: SMTP_FROM
+        sync: false
+      - key: SMTP_REPLY_TO
+        sync: false
+      - key: ALERT_EMAIL
+        sync: false
+
+databases:
+  - name: terravyr-postgres
+    databaseName: terravyr
+    user: terravyr

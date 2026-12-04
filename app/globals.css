@@ -1,0 +1,1707 @@
+/* Tailwind V4.0 */
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   TERRAVYR DESIGN TOKEN SYSTEM — Single source of visual truth
+   All card surfaces, accents, borders, and overlays should reference these
+   tokens to ensure brand consistency across public and application layers.
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* ── Core green palette ── */
+  --tv-green-950:    #052e16;    /* green-950 — deep forest, card surface     */
+  --tv-green-900:    #14532d;    /* green-900 — buttons, interactive elements  */
+  --tv-green-800:    #166534;    /* green-800 — hover states, accents          */
+  --tv-green-400:    #4ade80;    /* green-400 — highlights on dark surfaces    */
+
+  /* ── Lime accent palette ── */
+  --tv-lime-200:     #d9f99d;    /* lime-200 — headings on dark cards          */
+  --tv-lime-300:     #d8f59c;    /* lime-300 — metadata on dark cards          */
+  --tv-lime-glow:    rgba(216, 245, 156, 0.22); /* atmospheric lime glow      */
+  --tv-lime-subtle:  rgba(216, 245, 156, 0.10); /* subtle lime radial blend   */
+
+  /* ── Card surface tokens ── */
+  --tv-surface-dark:          rgba(3, 35, 16, 0.97);   /* bg-green-950 base   */
+  --tv-surface-dark-elevated: rgba(5, 46, 22, 0.95);   /* elevated dark card  */
+  --tv-surface-light:         rgba(255, 255, 255, 0.92);/* bg-white card       */
+  --tv-surface-muted:         rgba(244, 244, 245, 0.72);/* bg-zinc-50 surface  */
+
+  /* ── Atmospheric gradient components ── */
+  --tv-radial-lime:    radial-gradient(ellipse at 22% 18%, rgba(216, 245, 156, 0.13), transparent 28%);
+  --tv-radial-emerald: radial-gradient(ellipse at 78% 74%, rgba(5, 150, 105, 0.10), transparent 34%);
+  --tv-gradient-dark:  linear-gradient(135deg, rgba(5, 46, 22, 0.78), rgba(2, 20, 9, 0.94) 52%);
+
+  /* ── Border tokens ── */
+  --tv-border-dark:    rgba(216, 245, 156, 0.13);   /* dark card border       */
+  --tv-border-light:   rgba(24, 24, 27, 0.06);      /* light card border      */
+  --tv-border-accent:  rgba(5, 150, 105, 0.28);     /* green accent border    */
+
+  /* ── Shadow tokens ── */
+  --tv-shadow-dark:    0 28px 80px rgba(3, 35, 16, 0.42);  /* dark card glow  */
+  --tv-shadow-light:   0 22px 70px rgba(24, 24, 27, 0.04); /* light card lift */
+  --tv-shadow-green:   0 26px 84px rgba(3, 35, 16, 0.32);  /* green hover     */
+
+  /* ── Sidebar ── */
+  --tv-sidebar-bg:     #050506;  /* near-black — deep intelligence atmosphere */
+}
+
+
+/* Dark-Mode Toggle manually */
+@variant dark (&:where(.dark, .dark *));
+
+/* on-special-cases */
+/* body {
+  background: #1b1b1b;
+  scroll-behavior: smooth;
+} */
+
+/* FONTS */
+
+/* Custom Fonts */
+
+@font-face {
+  font-family: "helvetica";
+  src: url(/fonts/Helvetica.ttf);
+}
+
+.helvetica-font {
+  font-family: "helvetica", sans-serif !important;
+}
+
+/* `.space-font` is the semantic "large display number" class (KPI values,
+   prices, metrics) and is referenced by markup and e2e selectors. It was
+   unified to the official Helvetica stack in HF1 — the class name is retained
+   so existing markup and selectors keep working; only the font-family changed.
+   The former SpaceGrotesk @font-face is gone because nothing references the
+   "space" family any longer. Sizes, weights, and spacing are unaffected. */
+.space-font {
+  font-family: "helvetica", sans-serif !important;
+}
+
+/* Single source of truth: every element renders the bundled Helvetica. */
+* {
+  font-family: "helvetica", sans-serif;
+}
+
+a.active hr {
+  display: block;
+}
+
+::-webkit-scrollbar {
+  display: none;
+  -webkit-scrollbar: none;
+}
+
+html.terravyr-menu-locked,
+body.terravyr-menu-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+body.terravyr-menu-locked {
+  left: 0;
+  position: fixed;
+  right: 0;
+  width: 100%;
+}
+
+.terravyr-menu-overlay {
+  max-height: 100dvh;
+  min-height: 100dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
+  animation: terravyr-menu-overlay-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.terravyr-menu-overlay::-webkit-scrollbar {
+  display: none;
+}
+
+.terravyr-hero-progress {
+  animation: terravyr-hero-progress var(--terravyr-hero-progress-duration, 35.2s) linear both;
+  transform-origin: top center;
+}
+
+.terravyr-hero-slide {
+  opacity: 0;
+  transform: scale(0.98);
+  transition:
+    opacity 2s ease-in-out,
+    transform 2s ease-in-out;
+}
+
+.terravyr-hero-slide.is-active {
+  opacity: 0.6;
+  transform: scale(1);
+}
+
+@keyframes terravyr-hero-progress {
+  from {
+    opacity: 0.52;
+    transform: scaleY(0.12);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes terravyr-menu-overlay-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -1.25rem, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* 🔷  Marquee Effect — removed (V5 audit): the `.animate-marquee` class and its
+   keyframes were orphaned (referenced nowhere in the app). */
+
+@keyframes cinematic-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-1.6%, 1.2%, 0) scale(1.035);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes cinematic-scan {
+  0% {
+    transform: translate3d(-18%, -12%, 0) rotate(0deg);
+    opacity: 0.1;
+  }
+  50% {
+    transform: translate3d(12%, 10%, 0) rotate(0.001deg);
+    opacity: 0.34;
+  }
+  100% {
+    transform: translate3d(-18%, -12%, 0) rotate(0deg);
+    opacity: 0.1;
+  }
+}
+
+@keyframes cinematic-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cinematic-particle-drift {
+  0% {
+    transform: translate3d(-0.8%, 0.7%, 0) scale(0.98);
+    opacity: 0.64;
+  }
+  50% {
+    transform: translate3d(5.2%, -4.1%, 0) scale(1.025);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-0.8%, 0.7%, 0) scale(0.98);
+    opacity: 0.64;
+  }
+}
+
+@keyframes cinematic-particle-bloom {
+  0% {
+    transform: translate3d(-2.4%, 1.2%, 0) scale(0.98);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(4.4%, -3.2%, 0) scale(1.025);
+    opacity: 0.86;
+  }
+  100% {
+    transform: translate3d(-2.4%, 1.2%, 0) scale(0.98);
+    opacity: 0.58;
+  }
+}
+
+@keyframes cinematic-rail-flow {
+  0% {
+    transform: translate3d(0, -2%, 0);
+    opacity: 0.58;
+  }
+  50% {
+    transform: translate3d(0, 2%, 0);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(0, -2%, 0);
+    opacity: 0.58;
+  }
+}
+
+@keyframes cinematic-rail-depth {
+  0% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.62;
+  }
+  48% {
+    transform: translate3d(3%, 2%, 0) scale(1.035);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-2%, -1%, 0) scale(1);
+    opacity: 0.62;
+  }
+}
+
+@keyframes cinematic-field-current {
+  0% {
+    transform: translate3d(-1.5%, 0.5%, 0) scale(1);
+    opacity: 0.46;
+  }
+  50% {
+    transform: translate3d(2%, -1%, 0) scale(1.025);
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(-1.5%, 0.5%, 0) scale(1);
+    opacity: 0.46;
+  }
+}
+
+.cinematic-app-shell {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 18% 10%, rgba(216, 245, 156, 0.12), transparent 26%),
+    radial-gradient(circle at 82% 24%, rgba(5, 46, 22, 0.06), transparent 32%),
+    linear-gradient(180deg, #f7f8f4 0%, #f3f5ee 60%, #eef1e7 100%);
+}
+
+.cinematic-app-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(216, 245, 156, 0.12), transparent 26%),
+    radial-gradient(circle at 78% 28%, rgba(5, 46, 22, 0.07), transparent 32%),
+    linear-gradient(180deg, rgba(247, 248, 244, 0.94), rgba(247, 248, 244, 0.84));
+  background-size: cover;
+  background-position: center top;
+  opacity: 0.4;
+  transform: translateZ(0);
+}
+
+.cinematic-app-shell::after {
+  display: none;
+}
+
+.cinematic-side-rail {
+  min-height: 100%;
+  overflow: hidden;
+  perspective: 900px;
+  background: #ffffff !important;
+}
+
+.cinematic-side-rail::before,
+.cinematic-side-rail::after {
+  content: none;
+}
+
+.cinematic-side-rail::before {
+  inset: -12% 0;
+  background:
+    radial-gradient(ellipse at 28% 18%, rgba(216, 245, 156, 0.2), transparent 20%),
+    radial-gradient(ellipse at 74% 78%, rgba(255, 255, 255, 0.08), transparent 28%),
+    linear-gradient(116deg, transparent 0 32%, rgba(216, 245, 156, 0.1) 44%, transparent 58%),
+    radial-gradient(circle, rgba(236, 255, 208, 0.34) 0 1px, transparent 2.8px);
+  background-size:
+    240px 300px,
+    330px 380px,
+    380px 100%,
+    178px 142px;
+  background-position:
+    center,
+    center,
+    -90px center,
+    22px 18px;
+  opacity: 0.8;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: cinematic-rail-depth 34s ease-in-out infinite;
+}
+
+.cinematic-side-rail::after {
+  inset: -8% -12%;
+  background:
+    radial-gradient(ellipse at 18% 42%, rgba(216, 245, 156, 0.12), transparent 22%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.28) 0 1px, transparent 2.6px),
+    radial-gradient(circle, rgba(216, 245, 156, 0.24) 0 1px, transparent 2.8px),
+    linear-gradient(180deg, transparent 0 28%, rgba(255, 255, 255, 0.045) 46%, transparent 68%);
+  background-size:
+    310px 430px,
+    244px 186px,
+    152px 128px,
+    100% 360px;
+  background-position:
+    center,
+    18px 10px,
+    78px 64px,
+    center -80px;
+  opacity: 0.42;
+  mix-blend-mode: screen;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: cinematic-rail-flow 42s ease-in-out infinite;
+}
+
+.cinematic-side-rail-inner {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  overflow: hidden;
+  scrollbar-width: none;
+}
+
+.cinematic-side-rail-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.cinematic-side-rail-readiness {
+  min-height: 58px;
+  max-height: 128px;
+}
+
+.cinematic-side-rail-readiness summary::-webkit-details-marker {
+  display: none;
+}
+
+.cinematic-side-rail-readiness p {
+  animation: cinematic-field-meta-in 220ms ease both;
+}
+
+.cinematic-public-shell {
+  position: relative;
+  isolation: isolate;
+}
+
+.cinematic-public-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(216, 245, 156, 0.1), transparent 25%),
+    radial-gradient(circle at 78% 28%, rgba(5, 46, 22, 0.08), transparent 32%),
+    linear-gradient(180deg, rgba(247, 248, 244, 0.94), rgba(247, 248, 244, 0.86));
+  background-size: cover;
+  background-position: center;
+  opacity: 0.26;
+}
+
+.cinematic-page-header {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(24px);
+  box-shadow: 0 32px 90px rgba(24, 24, 27, 0.04);
+  animation: cinematic-rise 0.8s ease-out both;
+}
+
+.cinematic-page-header::before {
+  display: none;
+}
+
+.cinematic-page-header::after {
+  display: none;
+}
+
+.cinematic-content {
+  position: relative;
+  z-index: 1;
+}
+
+.settings-command-header {
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.22);
+}
+
+.settings-control-card {
+  border-color: rgba(212, 212, 216, 0.82);
+  background: rgba(255, 255, 255, 0.96);
+  color: #09090b;
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.08);
+}
+
+.settings-control-card-icon {
+  border-color: #e4e4e7;
+  background: #f4f4f5;
+  color: #27272a;
+}
+
+.settings-control-card-label,
+.settings-control-card-meta {
+  color: #52525b;
+}
+
+.settings-control-card-detail {
+  color: #09090b;
+}
+
+.settings-control-card:hover,
+.settings-control-card:focus-visible {
+  border-color: rgba(5, 150, 105, 0.38);
+  background: #052e16;   /* forest green — Terravyr brand identity */
+  color: #fff;
+  box-shadow: 0 26px 84px rgba(3, 35, 16, 0.32);
+  transform: translate3d(0, -2px, 0);
+}
+
+.settings-control-card:hover .settings-control-card-icon,
+.settings-control-card:focus-visible .settings-control-card-icon {
+  border-color: rgba(5, 150, 105, 0.36);
+  background: #064e3b;
+  color: #d8f59c;
+}
+
+.settings-control-card:hover .settings-control-card-label,
+.settings-control-card:hover .settings-control-card-detail,
+.settings-control-card:focus-visible .settings-control-card-label,
+.settings-control-card:focus-visible .settings-control-card-detail {
+  color: #fff;
+}
+
+.settings-control-card:hover .settings-control-card-meta,
+.settings-control-card:focus-visible .settings-control-card-meta {
+  color: #d4d4d8;
+}
+
+.cinematic-app-shell .bg-white,
+.cinematic-public-shell .bg-white {
+  border: 1px solid rgba(24, 24, 27, 0.06);
+  background-color: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 22px 70px rgba(24, 24, 27, 0.04);
+}
+
+.cinematic-app-shell .bg-zinc-50,
+.cinematic-public-shell .bg-zinc-50 {
+  background-color: rgba(244, 244, 245, 0.72) !important;
+}
+
+.cinematic-app-shell .supplier-record-card:hover,
+.cinematic-app-shell .enterprise-control-link:hover {
+  border-color: rgba(5, 150, 105, 0.32) !important;
+  background-color: rgba(9, 9, 11, 0.96) !important;
+  color: #fff !important;
+}
+
+/* ── Terravyr green-card surface: ONE shared animated treatment ───────────
+   Solid forest-green base (no static multi-gradient bands — those read as
+   "stacked waves" at large sizes). The single animated wave below is the only
+   motion layer, so every green card — banner, metric card, billing, panels —
+   animates identically regardless of size. */
+.cinematic-app-shell .bg-green-950,
+.cinematic-public-shell .bg-green-950 {
+  background-color: #052e16 !important;  /* forest green */
+  box-shadow:
+    inset 0 1px 0 rgba(216, 245, 156, 0.12),
+    0 28px 80px rgba(3, 35, 16, 0.42);
+}
+
+.cinematic-app-shell :is(section, article, div, a).rounded-sm.bg-green-950,
+.cinematic-public-shell :is(section, article, div, a).rounded-sm.bg-green-950,
+.cinematic-visual-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.cinematic-app-shell :is(section, article, div, a).rounded-sm.bg-green-950 > *,
+.cinematic-public-shell :is(section, article, div, a).rounded-sm.bg-green-950 > *,
+.cinematic-visual-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── The single shared green-card wave (the GreenAnimatedSurface treatment) ─
+   ONE GPU-only wave (transform + opacity, no background-position repaint, no
+   per-frame filters) applied to every rounded green card so the motion is
+   pixel-identical across the app. */
+.cinematic-app-shell :is(section, article, div, a).rounded-sm.bg-green-950::before,
+.cinematic-public-shell :is(section, article, div, a).rounded-sm.bg-green-950::before,
+.cinematic-visual-panel::before {
+  content: "";
+  position: absolute;
+  inset: -160px;
+  z-index: 0;
+  pointer-events: none;
+  /* Fixed PIXEL size + fixed PIXEL motion so the glow looks visually identical on
+     every card regardless of aspect ratio (a wide banner vs a narrow metric card).
+     Percentage sizing previously made the glow scale with the card → different look. */
+  background: radial-gradient(380px 240px at 50% 45%, rgba(216, 245, 156, 0.18), rgba(16, 185, 129, 0.06) 46%, transparent 72%);
+  background-repeat: no-repeat;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: cinematic-green-sheen 26s ease-in-out infinite;
+}
+
+@keyframes cinematic-green-sheen {
+  0% {
+    transform: translate3d(-70px, -26px, 0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(70px, 26px, 0);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(-70px, -26px, 0);
+    opacity: 0.4;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-app-shell :is(section, article, div, a).rounded-sm.bg-green-950::before,
+  .cinematic-public-shell :is(section, article, div, a).rounded-sm.bg-green-950::before,
+  .cinematic-visual-panel::before {
+    animation: none;
+  }
+}
+
+.cinematic-app-shell .rounded-sm,
+.cinematic-public-shell .rounded-sm {
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinematic-app-shell a.rounded-sm:hover,
+.cinematic-app-shell button.rounded-sm:hover,
+.cinematic-public-shell a.rounded-sm:hover,
+.cinematic-public-shell button.rounded-sm:hover {
+  box-shadow: 0 26px 80px rgba(5, 46, 22, 0.14);
+}
+
+.cinematic-app-shell,
+.cinematic-public-shell,
+.cinematic-auth-shell {
+  --button-glow: rgba(216, 245, 156, 0.22);
+  --button-sheen: rgba(255, 255, 255, 0.44);
+  --button-sheen-soft: rgba(216, 245, 156, 0.18);
+  --button-hover-y: -0.5rem;
+  --button-sweep-angle: 112deg;
+  --button-motion-duration: 1700ms;
+  --button-aura-scale: 1.18;
+}
+
+.cinematic-app-shell[data-active="/dashboard"] {
+  --button-glow: rgba(216, 245, 156, 0.3);
+  --button-sheen: rgba(255, 255, 255, 0.5);
+  --button-sweep-angle: 88deg;
+  --button-motion-duration: 1450ms;
+}
+
+.cinematic-app-shell[data-active="/suppliers"] {
+  --button-glow: rgba(132, 204, 22, 0.26);
+  --button-sheen: rgba(220, 255, 177, 0.44);
+  --button-sweep-angle: 132deg;
+}
+
+.cinematic-app-shell[data-active="/plots"] {
+  --button-glow: rgba(190, 242, 100, 0.24);
+  --button-sheen: rgba(255, 255, 255, 0.38);
+  --button-sweep-angle: 58deg;
+}
+
+.cinematic-app-shell[data-active="/evidence"] {
+  --button-glow: rgba(236, 255, 208, 0.28);
+  --button-sheen: rgba(255, 255, 255, 0.56);
+  --button-motion-duration: 1320ms;
+}
+
+.cinematic-app-shell[data-active="/intelligence"] {
+  --button-glow: rgba(122, 182, 90, 0.34);
+  --button-sheen: rgba(224, 255, 177, 0.48);
+  --button-sweep-angle: 150deg;
+}
+
+.cinematic-app-shell[data-active="/reports"] {
+  --button-glow: rgba(216, 245, 156, 0.28);
+  --button-sheen: rgba(255, 255, 255, 0.62);
+  --button-motion-duration: 1200ms;
+}
+
+.cinematic-app-shell[data-active="/activity"],
+.cinematic-app-shell[data-active="/developers"],
+.cinematic-app-shell[data-active="/settings"],
+.cinematic-app-shell[data-active="/admin"] {
+  --button-glow: rgba(255, 255, 255, 0.18);
+  --button-sheen: rgba(216, 245, 156, 0.34);
+  --button-sweep-angle: 96deg;
+  --button-motion-duration: 1850ms;
+  --button-aura-scale: 1.08;
+}
+
+.cinematic-app-shell[data-active="/billing"],
+.cinematic-public-shell[data-surface="pricing"] {
+  --button-glow: rgba(216, 245, 156, 0.36);
+  --button-sheen: rgba(255, 255, 255, 0.66);
+  --button-sheen-soft: rgba(132, 204, 22, 0.26);
+  --button-sweep-angle: 126deg;
+  --button-motion-duration: 1180ms;
+  --button-aura-scale: 1.24;
+}
+
+.cinematic-public-shell[data-surface="enterprise"] {
+  --button-glow: rgba(255, 255, 255, 0.2);
+  --button-sheen: rgba(246, 255, 230, 0.5);
+  --button-sweep-angle: 74deg;
+}
+
+.cinematic-public-shell[data-surface="docs"],
+.cinematic-public-shell[data-surface="api docs"] {
+  --button-glow: rgba(5, 46, 22, 0.16);
+  --button-sheen: rgba(216, 245, 156, 0.4);
+  --button-sweep-angle: 180deg;
+  --button-aura-scale: 1.06;
+}
+
+.cinematic-public-shell[data-surface="trust"],
+.cinematic-public-shell[data-surface="security"],
+.cinematic-public-shell[data-surface="privacy"],
+.cinematic-public-shell[data-surface="terms"],
+.cinematic-public-shell[data-surface="dpa"] {
+  --button-glow: rgba(255, 255, 255, 0.2);
+  --button-sheen: rgba(224, 255, 177, 0.32);
+  --button-motion-duration: 2100ms;
+  --button-aura-scale: 1.04;
+}
+
+.cinematic-public-shell[data-surface="contact"],
+.cinematic-public-shell[data-surface="demo"],
+.cinematic-auth-shell[data-surface="signup"],
+.cinematic-auth-shell[data-surface="signin"],
+.cinematic-auth-shell[data-surface="onboarding"] {
+  --button-glow: rgba(216, 245, 156, 0.34);
+  --button-sheen: rgba(255, 255, 255, 0.58);
+  --button-sheen-soft: rgba(94, 150, 62, 0.28);
+  --button-sweep-angle: 118deg;
+  --button-motion-duration: 1400ms;
+}
+
+.cinematic-app-shell :is(a, button).rounded-full:not(.absolute):not(.fixed):not(.sticky),
+.cinematic-public-shell :is(a, button).rounded-full:not(.absolute):not(.fixed):not(.sticky),
+.cinematic-auth-shell :is(a, button).rounded-full:not(.absolute):not(.fixed):not(.sticky) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transform: translateZ(0);
+  will-change: transform, box-shadow;
+  transition:
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinematic-app-shell :is(a, button).rounded-full:not(.absolute):not(.fixed):not(.sticky)::before,
+.cinematic-public-shell :is(a, button).rounded-full:not(.absolute):not(.fixed):not(.sticky)::before,
+.cinematic-auth-shell :is(a, button).rounded-full:not(.absolute):not(.fixed):not(.sticky)::before {
+  content: "";
+  position: absolute;
+  inset: -55% -40%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--button-sweep-angle), transparent 26%, var(--button-sheen) 46%, var(--button-sheen-soft) 55%, transparent 72%),
+    radial-gradient(circle at 22% 34%, var(--button-glow), transparent 28%);
+  opacity: 0;
+  transform: translate3d(-34%, 0, 0) rotate(4deg);
+  will-change: transform, opacity;
+  transition: opacity 420ms ease;
+}
+
+.cinematic-app-shell :is(a, button).rounded-full::after,
+.cinematic-public-shell :is(a, button).rounded-full::after,
+.cinematic-auth-shell :is(a, button).rounded-full::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(circle at 50% 50%, var(--button-glow), transparent 62%);
+  opacity: 0;
+  transform: scale(0.72);
+  transition:
+    opacity 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinematic-app-shell :is(a, button).rounded-full:hover,
+.cinematic-public-shell :is(a, button).rounded-full:hover,
+.cinematic-auth-shell :is(a, button).rounded-full:hover {
+  transform: translate3d(0, var(--button-hover-y), 0);
+  box-shadow: 0 22px 62px rgba(5, 46, 22, 0.16), 0 0 34px var(--button-glow);
+}
+
+.cinematic-app-shell :is(a, button).rounded-full:hover::before,
+.cinematic-public-shell :is(a, button).rounded-full:hover::before,
+.cinematic-auth-shell :is(a, button).rounded-full:hover::before {
+  opacity: 0.82;
+  animation: cinematic-button-sweep var(--button-motion-duration) cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.cinematic-app-shell :is(a, button).rounded-full:hover::after,
+.cinematic-public-shell :is(a, button).rounded-full:hover::after,
+.cinematic-auth-shell :is(a, button).rounded-full:hover::after {
+  opacity: 0.7;
+  transform: scale(var(--button-aura-scale));
+  animation: cinematic-button-aura calc(var(--button-motion-duration) * 1.4) ease-in-out infinite;
+}
+
+.cinematic-visual-panel {
+  min-height: 280px;
+  border: 1px solid rgba(216, 245, 156, 0.14);
+  background-image:
+    radial-gradient(ellipse at 20% 18%, rgba(216, 245, 156, 0.11), transparent 28%),
+    radial-gradient(ellipse at 78% 72%, rgba(5, 150, 105, 0.09), transparent 34%),
+    linear-gradient(180deg, rgba(3, 35, 16, 0.22), rgba(2, 18, 8, 0.92));
+  background-size: cover;
+  background-position: center;
+  transform: translateZ(0);
+}
+
+.liquidChrome-card-bg {
+  position: absolute !important;
+  inset: 0;
+  z-index: 0 !important;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 0.58;
+  mix-blend-mode: normal;
+  transform: translateZ(0);
+  will-change: opacity;
+  contain: paint;
+}
+
+.liquidChrome-card-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  /* green-tinted atmospheric overlay — reinforces Terravyr forest-green identity */
+  background:
+    radial-gradient(ellipse at 18% 12%, rgba(216, 245, 156, 0.1), transparent 28%),
+    radial-gradient(ellipse at 76% 72%, rgba(5, 150, 105, 0.08), transparent 34%),
+    linear-gradient(180deg, rgba(3, 35, 16, 0.28), rgba(2, 18, 8, 0.64));
+}
+
+.liquidChrome-container,
+.liquidChrome-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.liquidChrome-container {
+  position: absolute;
+  inset: 0;
+}
+
+.liquidChrome-container canvas {
+  filter: saturate(1.18) contrast(1.06);
+  transform: translateZ(0);
+}
+
+.cinematic-environment-field {
+  position: absolute;
+  inset: -8% -4%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 34% 44%, rgba(224, 255, 177, 0.16), transparent 22%),
+    radial-gradient(ellipse at 64% 40%, rgba(255, 255, 255, 0.08), transparent 36%),
+    linear-gradient(135deg, rgba(2, 20, 9, 0.96), rgba(3, 43, 19, 0.9) 48%, rgba(2, 18, 8, 0.98));
+  border-radius: 2px;
+  filter: saturate(1.12) contrast(1.04);
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.cinematic-environment-field::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 42%, rgba(216, 245, 156, 0.16), transparent 34%),
+    radial-gradient(ellipse at 74% 56%, rgba(255, 255, 255, 0.08), transparent 28%),
+    linear-gradient(116deg, transparent 0 30%, rgba(216, 245, 156, 0.095) 45%, transparent 62%),
+    conic-gradient(from 40deg at 48% 48%, transparent 0deg, rgba(216, 245, 156, 0.08) 54deg, transparent 116deg);
+  background-size:
+    100% 100%,
+    100% 100%,
+    150% 100%,
+    135% 135%;
+  opacity: 0.52;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: screen;
+  transform: translateZ(0);
+  will-change: transform, opacity;
+  animation: cinematic-field-current 30s ease-in-out infinite;
+}
+
+.cinematic-environment-field::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 130px rgba(216, 245, 156, 0.12),
+    inset 0 -70px 150px rgba(0, 0, 0, 0.34),
+    inset 0 46px 110px rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cinematic-environment-field-canvas,
+.cinematic-environment-field-canvas canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  transform: translateZ(0);
+}
+
+.cinematic-environment-field-canvas canvas {
+  position: absolute !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.cinematic-trade-field {
+  min-height: 360px;
+}
+
+.cinematic-trade-field-static,
+.cinematic-trade-field::before,
+.cinematic-trade-field::after {
+  pointer-events: none;
+}
+
+.cinematic-trade-field-static {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.cinematic-trade-field-static span {
+  position: absolute;
+  left: calc(50% + var(--node-x) * 1%);
+  top: calc(50% + var(--node-y) * 1%);
+  width: 0.8rem;
+  height: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--stage-color, #d8f59c) 72%, transparent);
+  border-radius: 999px;
+  background: radial-gradient(circle, #fff, var(--stage-color, #d8f59c) 42%, transparent 74%);
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--stage-color, #d8f59c) 48%, transparent),
+    0 0 54px rgba(216, 245, 156, 0.14);
+  transform: translate3d(-50%, -50%, 0);
+}
+
+.cinematic-trade-field-meta {
+  position: absolute;
+  right: 1rem;
+  top: 1rem;
+  z-index: 5;
+  width: min(18rem, calc(100% - 2rem));
+  border: 1px solid rgba(216, 245, 156, 0.16);
+  border-radius: 2px;
+  background: rgba(3, 35, 16, 0.58);
+  padding: 0.75rem;
+  color: rgba(236, 255, 208, 0.82);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
+  animation: cinematic-field-meta-in 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cinematic-trade-field-meta p,
+.cinematic-trade-field-meta em {
+  color: rgba(216, 245, 156, 0.66);
+  font-size: 0.62rem;
+  font-style: normal;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.cinematic-trade-field-meta h3 {
+  margin-top: 0.35rem;
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+}
+
+.cinematic-trade-field-meta span {
+  display: block;
+  margin-top: 0.5rem;
+  color: rgba(236, 255, 208, 0.68);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.cinematic-trade-field-meta div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid rgba(216, 245, 156, 0.12);
+  padding-top: 0.6rem;
+}
+
+.cinematic-trade-field-meta strong {
+  font-family: "helvetica", sans-serif;
+  color: #fff;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.cinematic-trade-field-rail {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cinematic-trade-field-rail span,
+.cinematic-trade-field-rail button {
+  border: 1px solid color-mix(in srgb, var(--stage-color, #d8f59c) 24%, transparent);
+  border-radius: 999px;
+  background: rgba(3, 35, 16, 0.54);
+  padding: 0.35rem 0.55rem;
+  color: color-mix(in srgb, var(--stage-color, #d8f59c) 74%, #ffffff);
+  font-size: 0.58rem;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(10px);
+}
+
+.cinematic-trade-field-rail span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  pointer-events: none;
+}
+
+.cinematic-trade-field-rail strong {
+  color: #fff;
+  font-family: "helvetica", sans-serif;
+  font-size: 0.76rem;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.cinematic-trade-field-rail button {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition:
+    border-color 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    transform 220ms ease;
+}
+
+.cinematic-trade-field-rail button:hover,
+.cinematic-trade-field-rail button:focus-visible,
+.cinematic-trade-field-rail button.is-active {
+  border-color: color-mix(in srgb, var(--stage-color, #d8f59c) 72%, transparent);
+  background: rgba(216, 245, 156, 0.12);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.cinematic-meter-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.4fr) minmax(140px, 2fr) minmax(64px, 0.4fr);
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid rgba(24, 24, 27, 0.06);
+  padding-top: 1.25rem;
+}
+
+.cinematic-meter {
+  transform-origin: left center;
+  animation: cinematic-fill 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cinematic-heat-cell {
+  position: relative;
+  min-height: 58px;
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 2px;
+  border: 1px solid rgba(5, 46, 22, 0.08);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0)),
+    linear-gradient(90deg, rgba(5, 46, 22, 0.1), rgba(5, 46, 22, var(--heat-alpha)));
+  padding: 0.55rem;
+  color: rgba(5, 46, 22, 0.92);
+  transform: translateZ(0);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cinematic-heat-cell::-webkit-details-marker {
+  display: none;
+}
+
+.cinematic-heat-cell::after {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  right: 0.55rem;
+  bottom: 0.42rem;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(5, 46, 22, 0.72), transparent);
+  opacity: 0.38;
+  transform: scaleX(var(--heat-completion));
+  transform-origin: left center;
+}
+
+.cinematic-heat-cell[data-state="ready"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0)),
+    linear-gradient(90deg, rgba(216, 245, 156, 0.18), rgba(22, 101, 52, var(--heat-alpha)));
+}
+
+.cinematic-heat-cell[data-state="review"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0)),
+    linear-gradient(90deg, rgba(216, 245, 156, 0.2), rgba(132, 122, 28, var(--heat-alpha)));
+}
+
+.cinematic-heat-cell[data-state="missing"] {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.66), rgba(255, 255, 255, 0)),
+    linear-gradient(90deg, rgba(5, 46, 22, 0.06), rgba(126, 41, 41, var(--heat-alpha)));
+}
+
+.cinematic-heat-cell:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 48px rgba(5, 46, 22, 0.14);
+}
+
+.cinematic-heat-lane[open] .cinematic-heat-cell {
+  box-shadow: 0 18px 48px rgba(5, 46, 22, 0.14);
+}
+
+.cinematic-heat-detail {
+  margin-top: 0.5rem;
+  border: 1px solid rgba(5, 46, 22, 0.08);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.7);
+  padding: 0.55rem;
+}
+
+.cinematic-ai-lane {
+  transform-origin: left center;
+  animation: cinematic-fill 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cinematic-timeline-step {
+  position: relative;
+  min-height: 220px;
+  border-top: 1px solid rgba(5, 46, 22, 0.14);
+  padding-top: 1.25rem;
+}
+
+.cinematic-timeline-step::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #166534;
+  box-shadow: 0 0 0 8px rgba(22, 101, 52, 0.08);
+}
+
+.cinematic-timeline-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 1rem;
+  border-top: 1px solid rgba(5, 46, 22, 0.1);
+  padding: 1rem 0 0.85rem;
+}
+
+.cinematic-timeline-row::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #166534;
+  box-shadow: 0 0 0 8px rgba(22, 101, 52, 0.08);
+}
+
+.cinematic-timeline-row > p {
+  grid-column: 2;
+}
+
+.enterprise-chart-surface {
+  position: relative;
+  animation: cinematic-rise 0.76s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enterprise-chart-axis {
+  fill: rgba(113, 113, 122, 0.72);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.enterprise-line-path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: enterprise-line-reveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 8px 18px rgba(5, 46, 22, 0.12));
+}
+
+.enterprise-chart-tooltip,
+.enterprise-chart-tooltip-svg {
+  animation: cinematic-rise 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Sidebar Atmosphere Animations — removed (V5 audit): the DOM-based sidebar
+   atmosphere (.sidebar-atmosphere*, keyframes sidebarPulse/corridorFlow/
+   activityFlash/turbulenceShake) was superseded by the R3F WebGL
+   SidebarAtmosphere component and is referenced nowhere in the app. */
+
+.enterprise-chart-tooltip {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  min-width: 220px;
+  border: 1px solid rgba(5, 46, 22, 0.08);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 0.85rem;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 70px rgba(5, 46, 22, 0.08);
+}
+
+.enterprise-bar-segment {
+  transform-origin: bottom center;
+  animation: enterprise-bar-rise 820ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enterprise-meter {
+  transform-origin: left center;
+  animation: cinematic-fill 880ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enterprise-funnel-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 1.35fr) minmax(120px, 2fr) 58px;
+  align-items: center;
+  gap: 1rem;
+  border-top: 1px solid rgba(24, 24, 27, 0.06);
+  padding-top: 1rem;
+}
+
+.enterprise-radar-polygon {
+  transform-origin: center;
+  animation: enterprise-radar-in 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.enterprise-flow-path {
+  stroke-linecap: round;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: enterprise-flow 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  filter: drop-shadow(0 0 16px rgba(216, 245, 156, 0.24));
+}
+
+.enterprise-flow-node {
+  opacity: 0;
+  transform-origin: center;
+  animation: enterprise-node-in 720ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.enterprise-flow-label {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.enterprise-flow-value {
+  font-family: "helvetica", sans-serif;
+  font-size: 24px;
+  letter-spacing: 0;
+}
+
+.enterprise-pulse-dot {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 999px;
+  background: #166534;
+  box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.28);
+  animation: enterprise-pulse 1.8s ease-in-out infinite;
+}
+
+.enterprise-radial {
+  transition: stroke-dashoffset 720ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.enterprise-radial-value {
+  fill: #052e16;
+  font-family: "helvetica", sans-serif;
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@keyframes enterprise-line-reveal {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes enterprise-bar-rise {
+  from {
+    transform: scaleY(0.04);
+    opacity: 0.42;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes enterprise-radar-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes enterprise-flow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes enterprise-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.78);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes enterprise-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(22, 101, 52, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(22, 101, 52, 0);
+  }
+}
+
+.public-depth-section {
+  position: relative;
+}
+
+.public-depth-section::before {
+  content: "";
+  position: absolute;
+  inset: -2rem 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(5, 46, 22, 0.18), transparent);
+}
+
+@keyframes cinematic-fill {
+  from {
+    transform: scaleX(0.06);
+    opacity: 0.35;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes cinematic-pulse {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.35);
+  }
+}
+
+@keyframes cinematic-button-sweep {
+  0% {
+    transform: translate3d(-42%, 0, 0) rotate(4deg);
+  }
+  52% {
+    transform: translate3d(24%, 1%, 0) rotate(-2deg);
+  }
+  100% {
+    transform: translate3d(56%, 0, 0) rotate(4deg);
+  }
+}
+
+@keyframes cinematic-button-aura {
+  0%,
+  100% {
+    opacity: 0.38;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(var(--button-aura-scale));
+  }
+}
+
+@keyframes cinematic-field-meta-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-page-header,
+  .cinematic-page-header::before,
+  .cinematic-page-header::after,
+  .cinematic-side-rail::before,
+  .cinematic-side-rail::after,
+  .cinematic-environment-field::before,
+  .cinematic-environment-field::after,
+  .cinematic-meter,
+  .cinematic-ai-lane,
+  .terravyr-hero-slide,
+  .terravyr-hero-progress,
+  .terravyr-menu-overlay,
+  .cinematic-app-shell :is(a, button).rounded-full::before,
+  .cinematic-app-shell :is(a, button).rounded-full::after,
+  .cinematic-public-shell :is(a, button).rounded-full::before,
+  .cinematic-public-shell :is(a, button).rounded-full::after,
+  .cinematic-auth-shell :is(a, button).rounded-full::before,
+  .cinematic-auth-shell :is(a, button).rounded-full::after {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The enterprise status pulse is a decorative ambient loop conveying no
+     information; neutralise it when the OS requests reduced motion (V5 audit). */
+  .enterprise-pulse-dot {
+    animation: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cinematic-meter-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cinematic-environment-field {
+    inset: -2% -18%;
+  }
+
+  .cinematic-trade-field-meta {
+    width: min(15rem, calc(100% - 2rem));
+  }
+
+  .cinematic-trade-field-rail {
+    max-height: 5rem;
+    overflow: hidden;
+  }
+
+  .cinematic-trade-field-rail button {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .cinematic-timeline-row {
+    grid-template-columns: 52px minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .cinematic-timeline-row > p {
+    grid-column: auto;
+  }
+}
+
+@media (max-height: 820px) and (min-width: 1024px) {
+  .cinematic-side-rail-readiness {
+    max-height: 72px;
+    min-height: 0;
+  }
+
+  .cinematic-side-rail-readiness p {
+    display: none;
+  }
+}
+
+/* Extending themes-example */
+@theme {
+  --color-prime-accent: #dfff3b;
+  --color-prime-white: #fff4e9;
+  --color-prime-blue: #1b6e9d;
+  --color-prime-dark: #121212;
+  --color-sec-dark: #0b0b0b;
+
+  --drop-shadow-3xl: 0 35px 35px rgba(0, 0, 0, 0.25);
+
+  /* Animations Extension */
+  --animate-wiggle: wiggle 2s ease-out infinite;
+  @keyframes wiggle {
+    0%,
+    100% {
+      transform: rotate(-3deg);
+    }
+    50% {
+      transform: rotate(3deg);
+    }
+  }
+
+  --animate-border: border 5s linear infinite;
+  @keyframes border {
+    0% {
+      border-color: rgb(56, 189, 248); /* Tailwind CSS sky-400 */
+    }
+    50% {
+      border-color: rgb(236, 72, 153);
+    }
+    75% {
+      border-color: #adfe02;
+    }
+    100% {
+      border-color: rgb(56, 189, 248);
+    }
+  }
+
+  --animate-scroll: scroll 40s linear infinite;
+  @keyframes scroll {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+}
+
+/* CUSTOM_UTIITIES */
+/* @utility container {
+  margin-inline: auto;
+  padding-inline: 2rem;
+} */
+
+@utility centered-row {
+  @apply flex items-center;
+}
+
+@utility mirror-x {
+  @apply transform scale-x-[-1];
+}
+
+@layer components {
+  .btn-hover {
+    @apply hover:bg-transparent hover:border hover:border-zinc-600 hover:transition-all;
+  }
+
+  .heading-2 {
+    @apply text-6xl lg:text-9xl uppercase leading-tight mb-12;
+  }
+
+  .col {
+    @apply flex flex-col;
+  }
+
+  .transition2 {
+    @apply transition-all duration-300 cursor-pointer ease-out;
+  }
+
+  .glass {
+    @apply bg-[#0A0A0A]/80  border border-white/10;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-2 transition-all duration-300 cursor-pointer ease-in;
+  }
+
+  .black-text {
+    @apply text-zinc-500/90;
+  }
+
+  .line-bottom {
+    @apply border-b border-b-zinc-500/40;
+  }
+
+  .center-item {
+    @apply centered-row justify-center;
+  }
+
+  .grad-text {
+    @apply text-transparent bg-linear-to-tr  bg-clip-text;
+  }
+
+  .grad1 {
+    @apply text-transparent bg-linear-to-tr bg-clip-text from-indigo-100 to-indigo-400;
+  }
+
+  .link-hover {
+    @apply hover:font-bold hover:text-zinc-800 transition-all duration-300 ease-in-out hover:-translate-y-1;
+  }
+}
+
+/* If Needed try: Small-Screen SpecialCase Fix */
+@media (max-width: 380px) {
+  .test {
+    /* background: salmon; */
+    font-size: 75px;
+  }
+
+  .something {
+    /* background: chocolate; */
+    font-size: 16px;
+    width: 340px;
+    position: absolute;
+    bottom: -380px;
+    left: 5px;
+    gap: 10px;
+  }
+}
+
+/* Full HD Layout Tweaks: special-case */
+@media (min-width: 1920px) {
+  .hero-img {
+    /* background-color: #fff; */
+    width: 1024px;
+  }
+}
+
+/* ── Copilot popup entrance animation (V19 Phase 2) ─────────────────────── */
+@keyframes copilot-panel-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes copilot-backdrop-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.copilot-panel-enter {
+  animation: copilot-panel-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: bottom right;
+  will-change: transform, opacity;
+}
+.copilot-backdrop-enter {
+  animation: copilot-backdrop-in 200ms ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .copilot-panel-enter,
+  .copilot-backdrop-enter {
+    animation: none;
+  }
+}
+
+/* ── Copilot conversation polish (V20 Phase 1) ──────────────────────────── */
+@keyframes copilot-msg-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.copilot-msg-in {
+  animation: copilot-msg-in 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+}
+
+@keyframes copilot-think-dot {
+  0%, 80%, 100% { opacity: 0.25; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+.copilot-think-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--tv-green-800, #166534);
+  animation: copilot-think-dot 1.2s ease-in-out infinite;
+}
+.copilot-think-dot:nth-child(2) { animation-delay: 0.15s; }
+.copilot-think-dot:nth-child(3) { animation-delay: 0.3s; }
+
+/* Premium follow-up / suggestion chips share one hover language. */
+.copilot-chip {
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    background-color 200ms ease,
+    color 200ms ease,
+    box-shadow 200ms ease;
+}
+.copilot-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(5, 46, 22, 0.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .copilot-msg-in { animation: none; }
+  .copilot-think-dot { animation: none; opacity: 0.6; }
+  .copilot-chip:hover { transform: none; }
+}

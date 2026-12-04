@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentation
+    url: https://terravyr.com/docs
+    about: Check the docs before filing an issue — most questions are answered there.
+  - name: Security vulnerability
+    url: https://github.com/marketvault01-prog/Terravyr/security/advisories/new
+    about: Report security vulnerabilities privately through GitHub Security Advisories.
+  - name: Q&A and Discussion
+    url: https://github.com/marketvault01-prog/Terravyr/discussions/categories/q-a
+    about: For general questions, use GitHub Discussions instead of Issues.

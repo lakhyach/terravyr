@@ -1,0 +1,43 @@
+{
+  "incidentCount": 2,
+  "incidents": [
+    {
+      "affectedSystems": [
+        "manufacturing",
+        "warehousing",
+        "utilities"
+      ],
+      "district": "proof",
+      "durationMinutes": 53,
+      "escalationPath": "shift_manager",
+      "id": "INC_001",
+      "kpiImpact": {
+        "throughputDelta": -0.068,
+        "utilizationDelta": -0.14
+      },
+      "severity": "medium",
+      "status": "resolved",
+      "type": "rail_blockage"
+    },
+    {
+      "affectedSystems": [
+        "manufacturing",
+        "warehousing",
+        "port"
+      ],
+      "district": "proof",
+      "durationMinutes": 34,
+      "escalationPath": "site_director",
+      "id": "INC_002",
+      "kpiImpact": {
+        "throughputDelta": -0.283,
+        "utilizationDelta": -0.129
+      },
+      "severity": "medium",
+      "status": "acknowledged",
+      "type": "worker_shortage"
+    }
+  ],
+  "seed": 123456,
+  "version": "2026.07.04"
+}

@@ -1,0 +1,11 @@
+version: 2026.07.02
+districts:
+  proof:
+    id: proof
+    zone: foundation
+    centerX: 0
+    centerY: 0
+    radius: 10
+    workers: 0
+    vehicles: 0
+    risk: low

@@ -1,0 +1,482 @@
+{
+  "routeTypes": [
+    "truck",
+    "rail",
+    "worker",
+    "inspection",
+    "maintenance",
+    "emergency"
+  ],
+  "routes": {
+    "emergency": [
+      {
+        "averageSpeed": 15.28,
+        "destination": "manufacturing",
+        "flowPerHour": 17,
+        "id": "EMERGENCY_ROUTE_001",
+        "source": "administration",
+        "status": "active",
+        "type": "emergency",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 63.99,
+        "destination": "container_terminal",
+        "flowPerHour": 8,
+        "id": "EMERGENCY_ROUTE_002",
+        "source": "port",
+        "status": "active",
+        "type": "emergency",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 55.99,
+        "destination": "manufacturing",
+        "flowPerHour": 16,
+        "id": "EMERGENCY_ROUTE_003",
+        "source": "utilities",
+        "status": "active",
+        "type": "emergency",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "inspection": [
+      {
+        "averageSpeed": 21.45,
+        "destination": "manufacturing",
+        "flowPerHour": 10,
+        "id": "INSPECTION_ROUTE_001",
+        "source": "inspection",
+        "status": "active",
+        "type": "inspection",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 36.99,
+        "destination": "container_terminal",
+        "flowPerHour": 15,
+        "id": "INSPECTION_ROUTE_002",
+        "source": "inspection",
+        "status": "congested",
+        "type": "inspection",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 62.37,
+        "destination": "port",
+        "flowPerHour": 6,
+        "id": "INSPECTION_ROUTE_003",
+        "source": "compliance",
+        "status": "congested",
+        "type": "inspection",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 52.84,
+        "destination": "utilities",
+        "flowPerHour": 3,
+        "id": "INSPECTION_ROUTE_004",
+        "source": "inspection",
+        "status": "active",
+        "type": "inspection",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "maintenance": [
+      {
+        "averageSpeed": 63.66,
+        "destination": "manufacturing",
+        "flowPerHour": 19,
+        "id": "MAINTENANCE_ROUTE_001",
+        "source": "maintenance_yard",
+        "status": "blocked",
+        "type": "maintenance",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 64.35,
+        "destination": "utilities",
+        "flowPerHour": 13,
+        "id": "MAINTENANCE_ROUTE_002",
+        "source": "maintenance_yard",
+        "status": "active",
+        "type": "maintenance",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 29.25,
+        "destination": "port",
+        "flowPerHour": 13,
+        "id": "MAINTENANCE_ROUTE_003",
+        "source": "maintenance_yard",
+        "status": "active",
+        "type": "maintenance",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 56.41,
+        "destination": "container_terminal",
+        "flowPerHour": 15,
+        "id": "MAINTENANCE_ROUTE_004",
+        "source": "maintenance_yard",
+        "status": "blocked",
+        "type": "maintenance",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "rail": [
+      {
+        "averageSpeed": 51.59,
+        "destination": "container_terminal",
+        "flowPerHour": 9,
+        "id": "RAIL_ROUTE_001",
+        "source": "manufacturing",
+        "status": "active",
+        "type": "rail",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 33.32,
+        "destination": "rail",
+        "flowPerHour": 14,
+        "id": "RAIL_ROUTE_002",
+        "source": "port",
+        "status": "active",
+        "type": "rail",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 24.48,
+        "destination": "rail",
+        "flowPerHour": 10,
+        "id": "RAIL_ROUTE_003",
+        "source": "warehousing",
+        "status": "active",
+        "type": "rail",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 42.63,
+        "destination": "rail",
+        "flowPerHour": 10,
+        "id": "RAIL_ROUTE_004",
+        "source": "utilities",
+        "status": "active",
+        "type": "rail",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "truck": [
+      {
+        "averageSpeed": 47.05,
+        "destination": "truck_staging",
+        "flowPerHour": 16,
+        "id": "TRUCK_ROUTE_001",
+        "source": "warehousing",
+        "status": "active",
+        "type": "truck",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 64.5,
+        "destination": "truck_staging",
+        "flowPerHour": 17,
+        "id": "TRUCK_ROUTE_002",
+        "source": "manufacturing",
+        "status": "active",
+        "type": "truck",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 18.33,
+        "destination": "truck_staging",
+        "flowPerHour": 19,
+        "id": "TRUCK_ROUTE_003",
+        "source": "container_terminal",
+        "status": "active",
+        "type": "truck",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 21.91,
+        "destination": "truck_staging",
+        "flowPerHour": 8,
+        "id": "TRUCK_ROUTE_004",
+        "source": "port",
+        "status": "active",
+        "type": "truck",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 42.3,
+        "destination": "container_terminal",
+        "flowPerHour": 9,
+        "id": "TRUCK_ROUTE_005",
+        "source": "warehousing",
+        "status": "active",
+        "type": "truck",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "worker": [
+      {
+        "averageSpeed": 56.28,
+        "destination": "manufacturing",
+        "flowPerHour": 17,
+        "id": "WORKER_ROUTE_001",
+        "source": "employee_facilities",
+        "status": "active",
+        "type": "worker",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 57.21,
+        "destination": "warehousing",
+        "flowPerHour": 14,
+        "id": "WORKER_ROUTE_002",
+        "source": "employee_facilities",
+        "status": "active",
+        "type": "worker",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 31.63,
+        "destination": "administration",
+        "flowPerHour": 7,
+        "id": "WORKER_ROUTE_003",
+        "source": "parking",
+        "status": "congested",
+        "type": "worker",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      {
+        "averageSpeed": 31.81,
+        "destination": "research",
+        "flowPerHour": 6,
+        "id": "WORKER_ROUTE_004",
+        "source": "parking",
+        "status": "congested",
+        "type": "worker",
+        "waypoints": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ]
+  },
+  "seed": 123456,
+  "version": "2026.07.04"
+}

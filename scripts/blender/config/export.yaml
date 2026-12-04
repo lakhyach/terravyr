@@ -1,0 +1,4 @@
+version: 2026.07.02
+export:
+  model: public/terravyr_twin_next.glb
+  manifest: public/terravyr_twin_next.manifest.json

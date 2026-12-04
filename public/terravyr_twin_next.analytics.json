@@ -1,0 +1,30 @@
+{
+  "congestion": {
+    "proof": 0.136
+  },
+  "emissions": {
+    "proof": 0.971
+  },
+  "energy": {
+    "proof": 18.19
+  },
+  "global": {
+    "activeIncidents": 2,
+    "overallUtilization": 0.823,
+    "safetyScore": 0.956
+  },
+  "maintenanceBacklog": {
+    "proof": 2
+  },
+  "occupancy": {
+    "proof": 0.702
+  },
+  "seed": 123456,
+  "throughput": {
+    "proof": 0.794
+  },
+  "utilization": {
+    "proof": 0.615
+  },
+  "version": "2026.07.04"
+}
