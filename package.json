@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/build-production.mjs",
+    "build": "prisma generate && node scripts/build-production.mjs",
     "analyze": "ANALYZE=true npm run build",
     "lint": "eslint .",
     "preview": "node scripts/start-standalone.mjs",
@@ -104,5 +104,9 @@
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.59.4",
     "vitest": "^4.1.7"
+  },
+  "allowScripts": {
+    "@prisma/engines@7.10.1": true,
+    "prisma@7.10.1": true
   }
 }
