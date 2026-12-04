@@ -4,9 +4,10 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 
 const STORAGE_KEY = "terravyr_cookie_consent"; // "all" | "essential"
+const ANALYTICS_ENABLED = process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true";
 
 export function hasAnalyticsConsent(): boolean {
-  if (typeof window === "undefined") return false;
+  if (!ANALYTICS_ENABLED || typeof window === "undefined") return false;
   try {
     return window.localStorage.getItem(STORAGE_KEY) === "all";
   } catch {
@@ -18,6 +19,7 @@ export function CookieConsent() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    if (!ANALYTICS_ENABLED) return undefined;
     let decided = false;
     try {
       decided = Boolean(window.localStorage.getItem(STORAGE_KEY));
@@ -48,7 +50,7 @@ export function CookieConsent() {
     setOpen(false);
   }, []);
 
-  if (!open) return null;
+  if (!ANALYTICS_ENABLED || !open) return null;
 
   return (
     <div

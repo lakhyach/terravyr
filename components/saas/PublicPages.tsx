@@ -5,24 +5,16 @@ import { PageViewTracker } from "@/components/saas/PageViewTracker";
 import { GreenCardChromeLayer } from "@/components/visuals/GreenCardChromeLayer";
 
 const publicNav = [
-  { label: "Pricing", href: "/pricing" },
-  { label: "Docs", href: "/docs" },
-  { label: "Trust", href: "/trust" },
-  { label: "Contact", href: "/contact" },
+  { label: "Workflow scenarios", href: "/case-studies" },
+  { label: "Product notes", href: "/docs" },
 ];
 
 const footerLinks = [
-  { label: "Customers", href: "/customers" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "Integrations", href: "/integrations" },
-  { label: "Security", href: "/security" },
-  { label: "Status", href: "/status" },
-  { label: "Changelog", href: "/changelog" },
+  { label: "Product notes", href: "/docs" },
   { label: "Privacy", href: "/privacy" },
   { label: "Terms", href: "/terms" },
   { label: "Cookie Policy", href: "/cookies" },
-  { label: "Billing & Refunds", href: "/billing-policy" },
-  { label: "DPA", href: "/dpa" },
 ];
 
 const heroBySurface: Record<string, string> = {
@@ -1001,12 +993,15 @@ export function PublicShell({
               {item.label}
             </Link>
           ))}
+          <a href="https://github.com/lakhyach/terravyr" target="_blank" rel="noreferrer" className="transition hover:text-white">
+            Source
+          </a>
         </nav>
         <Link
           href="/demo"
           className="rounded-full bg-white px-5 py-3 text-xs font-black uppercase tracking-wider text-green-950 transition-all hover:-translate-y-0.5"
         >
-          Explore Demo
+          Explore Prototype
         </Link>
       </header>
       <section className="relative min-h-[78vh] overflow-hidden bg-green-950 text-white">
@@ -1056,7 +1051,7 @@ export function PublicShell({
           </Link>
         </nav>
         <Link href="/demo" className="center-item justify-start gap-2 text-green-900 md:col-span-3 md:justify-end">
-          Explore Prototype <ArrowUpRight className="size-4" />
+          Explore Walkthrough <ArrowUpRight className="size-4" />
         </Link>
       </footer>
       <GreenCardChromeLayer scope="public" />

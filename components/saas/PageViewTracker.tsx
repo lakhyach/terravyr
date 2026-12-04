@@ -5,6 +5,7 @@ import { hasAnalyticsConsent } from "@/components/saas/CookieConsent";
 
 export function PageViewTracker({ surface }: { surface: string }) {
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== "true") return;
     // Respect cookie consent: analytics page views are only sent once the
     // visitor has accepted analytics cookies. Strictly necessary cookies are
     // unaffected.

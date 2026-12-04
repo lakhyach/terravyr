@@ -9,6 +9,7 @@
 - The project builds with Prisma client generation enabled. The last verified deployment for commit `51bea5d` completed with status `READY`; `/` and `/demo` returned HTTP 200.
 - The portfolio scope is a read-only prototype walkthrough. Screens and records are illustrative; no signup, live customer data, regulatory filing, or operational workflow is offered.
 - `NEXT_PUBLIC_SITE_URL` sets canonical and social metadata. It defaults to `https://terravyr-showcase.vercel.app`; local development can set it to `http://localhost:3000`.
+- Optional analytics are disabled by default. Keep `NEXT_PUBLIC_ANALYTICS_ENABLED=false` on the portfolio deployment; enabling it requires a configured analytics/data destination and corresponding notice.
 
 ## Real-user service readiness
 
