@@ -6,7 +6,7 @@
 
 - GitHub source: [lakhyach/terravyr](https://github.com/lakhyach/terravyr), connected to Vercel production branch `main`.
 - Vercel project: `terravyr-showcase` (`prj_Tf7i45opTkvqjgFzyVmCsoeb9kWJ`), public alias: [terravyr-showcase.vercel.app](https://terravyr-showcase.vercel.app).
-- The project builds with Prisma client generation enabled. The last verified deployment for commit `51bea5d` completed with status `READY`; `/` and `/demo` returned HTTP 200.
+- The project builds with Prisma client generation enabled. Commit `4462cd6` completed with status `READY`; `/`, `/demo`, and `/cookies` returned HTTP 200, with the root resolving to the walkthrough. The shared page metadata uses the Vercel preview domain.
 - The portfolio scope is a read-only prototype walkthrough. Screens and records are illustrative; no signup, live customer data, regulatory filing, or operational workflow is offered.
 - `NEXT_PUBLIC_SITE_URL` sets canonical and social metadata. It defaults to `https://terravyr-showcase.vercel.app`; local development can set it to `http://localhost:3000`.
 - Optional analytics are disabled by default. Keep `NEXT_PUBLIC_ANALYTICS_ENABLED=false` on the portfolio deployment; enabling it requires a configured analytics/data destination and corresponding notice.
