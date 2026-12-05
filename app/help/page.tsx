@@ -18,7 +18,7 @@ export default function HelpPage() {
           Use synthetic or redacted information only. The prototype is not for production workflows, legal or regulatory decisions, or sensitive data. The documentation describes code and product concepts, not a service availability commitment.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href="/demo" className="inline-flex items-center gap-2 rounded-full bg-green-900 px-6 py-4 text-xs font-black uppercase tracking-wider text-white">Product walkthrough <ArrowUpRight className="size-4" /></Link>
+          <Link href="/signup" className="inline-flex items-center gap-2 rounded-full bg-green-900 px-6 py-4 text-xs font-black uppercase tracking-wider text-white">Product walkthrough <ArrowUpRight className="size-4" /></Link>
           <Link href="/docs" className="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-6 py-4 text-xs font-black uppercase tracking-wider text-green-900">Prototype documentation <ArrowUpRight className="size-4" /></Link>
           <Link href="/status" className="inline-flex items-center gap-2 rounded-full border border-zinc-200 px-6 py-4 text-xs font-black uppercase tracking-wider text-green-900">Deployment status <ArrowUpRight className="size-4" /></Link>
         </div>

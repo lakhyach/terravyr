@@ -108,7 +108,7 @@ export default function PricingPage() {
                 </p>
               ))}
             </div>
-            <Link href="/demo" className="mt-8 center-item gap-2 rounded-full bg-green-900 px-5 py-4 text-xs font-black uppercase tracking-wider text-white">
+            <Link href="/signup" className="mt-8 center-item gap-2 rounded-full bg-green-900 px-5 py-4 text-xs font-black uppercase tracking-wider text-white">
               Explore the demo
               <ArrowUpRight className="size-4" />
             </Link>
@@ -193,7 +193,7 @@ export default function PricingPage() {
           <p className="mt-6 text-sm font-medium leading-relaxed text-green-50/70">
             Pricing, usage limits, and delivery costs still need to be tested with target buyers and modeled against real operating costs.
           </p>
-          <Link href="/demo" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-black uppercase tracking-wider text-green-950">
+          <Link href="/signup" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-black uppercase tracking-wider text-green-950">
             Plan rollout <ArrowUpRight className="size-4" />
           </Link>
         </div>

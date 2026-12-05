@@ -4,10 +4,9 @@ export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://terravyr-sho
 
 export const seoKeywords = [
   "Terravyr",
-  "portfolio prototype",
-  "supplier evidence workflow concept",
-  "agri-food supply chain prototype",
-  "supplier traceability workflow concept",
+  "supplier evidence management",
+  "agri-food supply chain software",
+  "supplier traceability platform",
 ];
 
 export const organizationJsonLd = {
@@ -18,8 +17,8 @@ export const organizationJsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/icon.svg`,
   description:
-    "Terravyr is a portfolio prototype exploring supplier evidence workflows for agri-food teams.",
-  industry: "Software prototype",
+    "Terravyr provides supplier, plot, evidence, review, and reporting workflows for agri-food teams.",
+  industry: "Software",
   knowsAbout: seoKeywords,
 };
 
@@ -39,13 +38,13 @@ export const softwareApplicationJsonLd = {
   "@type": "SoftwareApplication",
   "@id": `${siteUrl}/#software`,
   name: "Terravyr",
-  applicationCategory: "PrototypeApplication",
-  applicationSubCategory: "Supplier evidence workflow prototype",
+  applicationCategory: "BusinessApplication",
+  applicationSubCategory: "Supplier evidence management",
   operatingSystem: "Web",
   url: siteUrl,
   screenshot: `${siteUrl}/images/webp/terravyr-hero-custom-1.webp`,
   description:
-    "A portfolio-stage prototype with illustrative supplier and evidence workflow screens. It is not a live compliance service.",
+    "A supplier evidence workspace for agri-food teams. Compliance outputs require customer review and validation.",
   provider: {
     "@id": `${siteUrl}/#organization`,
   },

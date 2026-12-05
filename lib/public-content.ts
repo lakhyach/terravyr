@@ -11,7 +11,6 @@ export const publicRoutes = [
   "/contact",
   "/cookies",
   "/customers",
-  "/demo",
   "/docs",
   "/docs/api",
   "/docs/eudr-registration",

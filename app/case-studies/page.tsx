@@ -102,7 +102,7 @@ export default function CaseStudiesPage() {
               Turn your next buyer request into a repeatable evidence corridor.
             </h2>
           </div>
-          <Link href="/demo" className="inline-flex items-center gap-2 rounded-full bg-green-900 px-6 py-4 text-xs font-black uppercase tracking-wider text-white transition-all hover:-translate-y-1 hover:bg-green-800">
+          <Link href="/signup" className="inline-flex items-center gap-2 rounded-full bg-green-900 px-6 py-4 text-xs font-black uppercase tracking-wider text-white transition-all hover:-translate-y-1 hover:bg-green-800">
             Walk through a corridor <ArrowUpRight className="size-4" />
           </Link>
         </div>

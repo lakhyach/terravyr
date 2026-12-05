@@ -114,7 +114,7 @@ export default function EnterprisePage() {
       </section>
       <div className="mt-8 flex flex-wrap gap-4">
         <Link
-          href="/demo"
+          href="/signup"
           className="center-item gap-2 rounded-full bg-green-900 px-8 py-4 text-xs font-black uppercase tracking-wider text-white transition-all hover:-translate-y-1 hover:bg-green-800"
         >
           Request enterprise demo <ArrowUpRight className="size-4" />

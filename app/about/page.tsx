@@ -120,7 +120,7 @@ export default function AboutPage() {
           understand the corridor you need to move first.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">
-          <Link href="/demo" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-black uppercase tracking-wider text-green-950">
+          <Link href="/signup" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-xs font-black uppercase tracking-wider text-green-950">
             Book a walkthrough <ArrowUpRight className="size-4" />
           </Link>
           <Link href="/careers" className="inline-flex items-center gap-2 rounded-full border border-green-700 px-6 py-3 text-xs font-black uppercase tracking-wider text-white transition-all hover:-translate-y-1 hover:border-green-500">

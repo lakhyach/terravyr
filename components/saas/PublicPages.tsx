@@ -969,13 +969,12 @@ export function PublicShell({
   title: string;
   copy: string;
   children: React.ReactNode;
-  /** Accepted for backwards compatibility; commercial scenario panel is suppressed for the prototype. */
+  /** Accepted for backwards compatibility; the commercial scenario panel is not rendered. */
   hideDepth?: boolean;
 }) {
   const heroImage = heroImageFor(eyebrow);
   const depth = depthFor(eyebrow);
-  // Deep narrative panels were authored as commercial scenarios. Keep them out
-  // of the portfolio prototype until customer workflows and outcomes are validated.
+  // Deep narrative panels are not part of the current workspace experience.
   const showDepth = false;
 
   return (
@@ -1000,10 +999,10 @@ export function PublicShell({
           </a>
         </nav>
         <Link
-          href="/demo"
+          href="/dashboard"
           className="rounded-full bg-white px-5 py-3 text-xs font-black uppercase tracking-wider text-green-950 transition-all hover:-translate-y-0.5"
         >
-          Explore Prototype
+          Open Workspace
         </Link>
       </header>
       <section className="relative min-h-[78vh] overflow-hidden bg-green-950 text-white">
@@ -1014,7 +1013,7 @@ export function PublicShell({
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,27,13,0.72),rgba(2,27,13,0.5)_44%,rgba(2,27,13,0.94)),radial-gradient(circle_at_72%_26%,rgba(197,255,132,0.12),transparent_30%)]" />
         <div className="container relative z-10 mx-auto flex min-h-[78vh] flex-col justify-end px-6 pb-12 pt-36 md:px-12 md:pb-16">
           <p className="mb-5 w-fit rounded-full border border-white/20 bg-white/10 px-4 py-2 text-[10px] font-black uppercase tracking-[0.16em] text-green-50/80">
-            Portfolio prototype · illustrative data · no production service
+            Terravyr · supplier evidence workspace
           </p>
           <p className="text-sm text-green-100/60">{eyebrow}</p>
           <h1 className="mt-6 max-w-5xl wrap-break-word text-5xl font-medium leading-[0.92] tracking-tighter md:text-8xl md:leading-[0.9]">
@@ -1052,8 +1051,8 @@ export function PublicShell({
             Cookie preferences
           </Link>
         </nav>
-        <Link href="/demo" className="center-item justify-start gap-2 text-green-900 md:col-span-3 md:justify-end">
-          Explore Walkthrough <ArrowUpRight className="size-4" />
+        <Link href="/dashboard" className="center-item justify-start gap-2 text-green-900 md:col-span-3 md:justify-end">
+          Open Workspace <ArrowUpRight className="size-4" />
         </Link>
       </footer>
       <GreenCardChromeLayer scope="public" />
@@ -1074,10 +1073,10 @@ function PublicDepthPanel({ depth, eyebrow }: { depth: PublicDepth; eyebrow: str
             {depth.scenario}
           </p>
           <Link
-            href="/demo"
+            href="/signup"
             className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-black uppercase tracking-wider text-green-950"
           >
-            Book a walkthrough <ArrowUpRight className="size-4" />
+            Create a workspace <ArrowUpRight className="size-4" />
           </Link>
         </article>
         <section className="rounded-sm bg-white p-7 lg:col-span-5">

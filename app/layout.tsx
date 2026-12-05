@@ -7,11 +7,11 @@ import "./globals.css";
 export const metadata: Metadata = {
   applicationName: "Terravyr",
   title: {
-    default: "Terravyr | Supplier Evidence Workflow Prototype",
+    default: "Terravyr | Supplier Evidence Workspace",
     template: "%s | Terravyr",
   },
   description:
-    "A portfolio prototype exploring supplier evidence workflows for agri-food teams. Demo records are illustrative; this is not a live compliance service.",
+    "Manage suppliers, plots, evidence, reviews, and reports in the Terravyr workspace.",
   metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   category: "Climate technology",
   referrer: "origin-when-cross-origin",
   openGraph: {
-    title: "Terravyr | Supplier Evidence Workflow Prototype",
+    title: "Terravyr | Supplier Evidence Workspace",
     description:
-      "A portfolio prototype exploring supplier evidence workflows. Demo records are illustrative; this is not a live compliance service.",
+      "Manage suppliers, plots, evidence, reviews, and reports in the Terravyr workspace.",
     url: siteUrl,
     siteName: "Terravyr",
     images: [
@@ -40,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Terravyr | Supplier Evidence Workflow Prototype",
+    title: "Terravyr | Supplier Evidence Workspace",
     description:
-      "A portfolio prototype exploring supplier evidence workflows. Demo records are illustrative; this is not a live compliance service.",
+      "Manage suppliers, plots, evidence, reviews, and reports in the Terravyr workspace.",
     images: ["/images/webp/terravyr-hero-custom-1.webp"],
   },
   robots: {

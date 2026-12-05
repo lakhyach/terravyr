@@ -118,7 +118,7 @@ export default function CustomersPage() {
               Start with the corridor your buyers are asking about first.
             </h2>
           </div>
-          <Link href="/demo" className="inline-flex items-center gap-2 rounded-full bg-green-900 px-6 py-4 text-xs font-black uppercase tracking-wider text-white transition-all hover:-translate-y-1 hover:bg-green-800">
+          <Link href="/signup" className="inline-flex items-center gap-2 rounded-full bg-green-900 px-6 py-4 text-xs font-black uppercase tracking-wider text-white transition-all hover:-translate-y-1 hover:bg-green-800">
             See a corridor walkthrough <ArrowUpRight className="size-4" />
           </Link>
         </div>

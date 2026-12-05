@@ -248,7 +248,7 @@ const Navigation = () => {
           Terravyr <sup>&copy;</sup>
         </a>
         <a
-          href="/demo"
+          href="/signup"
           className="hidden md:block bg-white text-black px-6 py-2 rounded-full text-sm uppercase fontbold tracking-wide cursor-pointer hover:bg-zinc-900/80 hover:backdrop-blur-2m hover:text-zinc-50 transition-all duration-150 ease-in hover:-translate-y-1 hover:animate-border border border-transparent active:scale-95"
         >
           Explore Demo
@@ -776,7 +776,7 @@ const Events = () => {
               {activeEventTitle}
             </Motion.h3>
             <Motion.a
-              href="/demo"
+              href="/signup"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="mt-12 bg-white text-zinc-950 px-8 py-3 hover:bg-green-700 hover:rounded-full hover:text-zinc-50 transition-all duration-200 ease-in border border-transparent hover:animate-border rounded-sm text-lg capitalize cursor-pointer tracking-wider w-fit"
@@ -928,7 +928,7 @@ const Benefits = () => (
           <p className="text-xs md:text-sm text-zinc-400 font-medium tracking-tight">
             Build trusted evidence once, then reuse it across buyers, auditors, and reports.
           </p>
-          <PrimaryButton title="Explore the Demo" href="/demo" />
+          <PrimaryButton title="Explore the Demo" href="/signup" />
         </div>
       </div>
 
@@ -1039,7 +1039,7 @@ const Cta = () => {
           Explore the Supplier Evidence <br /> Workflow Prototype
         </Motion.h2>
         <div className="flex flex-col items-center">
-          <a href="/demo" className="inline-flex rounded-full bg-white px-8 py-4 text-xs font-black uppercase tracking-widest text-green-950 transition-colors hover:bg-green-100">
+          <a href="/signup" className="inline-flex rounded-full bg-white px-8 py-4 text-xs font-black uppercase tracking-widest text-green-950 transition-colors hover:bg-green-100">
             Explore the demo
           </a>
           <p className="mt-4 max-w-lg text-sm text-white/70">Demo records are illustrative. Do not submit real supplier, customer, or personal data.</p>

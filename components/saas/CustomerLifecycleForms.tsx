@@ -217,7 +217,7 @@ export function DemoSchedulerForm() {
       submitLabel="Request demo"
       successMessage="Demo request received. The team will confirm a time against your preferred date."
       icon="demo"
-      hiddenValues={{ source: "demo_page", page: "/demo" }}
+      hiddenValues={{ source: "public_site", page: "/contact" }}
       fields={[
         { name: "name", label: "Name", placeholder: "Asha Raman", required: true, autoComplete: "name" },
         { name: "email", label: "Work email", placeholder: "asha@company.com", type: "email", required: true, autoComplete: "email" },

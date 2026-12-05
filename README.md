@@ -1,22 +1,16 @@
 # Terravyr
 
-![Terravyr portfolio preview cover](public/showcase/portfolio-cover.png)
+**Terravyr is a supplier evidence workspace for agri-food supply chains.**
 
-**A portfolio-stage prototype exploring supplier traceability and evidence review workflows for agri-food supply chains.**
+[Open the app](https://terravyr-showcase.vercel.app) · [GitHub repository](https://github.com/lakhyach/terravyr) · [Deployment status](docs/deployment/VERCEL_RUNBOOK.md)
 
-[Live portfolio preview](https://terravyr-showcase.vercel.app/demo) · [GitHub repository](https://github.com/lakhyach/terravyr) · [Validation plan](docs/venture/PILOT_PLAYBOOK.md) · [Deployment status](docs/deployment/VERCEL_RUNBOOK.md)
-
-> **Prototype only.** The public preview is a read-only walkthrough with illustrative screens and synthetic examples. Terravyr has no production customer deployments or regulatory certifications. It is not a live compliance service and must not be used for compliance filings or sensitive data. Signup and authenticated workflows are not available to real users.
+> **Deployment readiness:** the live domain now opens the application sign-in. Production account creation still depends on a reachable rate-limit store and a verified email sender. Terravyr is not a certified compliance service; customers must validate records and outputs before regulatory use.
 
 ## What it explores
 
-Terravyr brings together product concepts for supplier records, production plots, evidence documents, review workflows, risk/readiness views, and draft exports. It includes a 3D industrial twin and AI-assisted workflow code paths.
+Terravyr includes supplier records, production plots, evidence documents, review workflows, risk/readiness views, reporting, and AI-assisted extraction.
 
-The purpose of the project is to show how these workflows could fit together and to support customer discovery. The product hypothesis and willingness to pay remain unvalidated; see the [pilot playbook](docs/venture/PILOT_PLAYBOOK.md). Integrations in the codebase are not evidence that a provider is connected or production-ready.
-
-### Showcase screens
-
-The [public walkthrough](https://terravyr-showcase.vercel.app/demo) and [`public/showcase`](public/showcase) folder contain static demo screens that can be reviewed without signing in. Other images and workflow notes are in [`docs/images`](docs/images).
+The deployment uses the full application routes. Service health and configuration are tracked in the [deployment runbook](docs/deployment/VERCEL_RUNBOOK.md); code for a provider integration does not by itself mean that the provider is configured.
 
 ## Stack
 
@@ -62,8 +56,8 @@ npm run security:secrets
 
 ## Deployment status
 
-A public Vercel portfolio preview is live. The production database migration history is unresolved; Redis, background workers, email, billing, and end-to-end production checks also need to be completed before real users can use authenticated workflows. See the [deployment runbook](docs/deployment/VERCEL_RUNBOOK.md) for verified status and release gates.
+The Vercel domain now opens the application. Authenticated workflows still require a reachable Redis service and a verified email sender; the configured database currently has no user or workspace records. See the [deployment runbook](docs/deployment/VERCEL_RUNBOOK.md) for verified status and release gates.
 
 ## License
 
-This repository is proprietary and all rights are reserved. It is provided for portfolio review; cloning the code does not grant permission to reuse or deploy it.
+This repository is proprietary and all rights are reserved. Cloning the code does not grant permission to reuse or deploy it.
