@@ -229,9 +229,15 @@ function validateFile(filePath) {
   if (parsed.STRIPE_SECRET_KEY && !/^sk_(test|live)_[A-Za-z0-9]+/.test(parsed.STRIPE_SECRET_KEY)) {
     issues.push("STRIPE_SECRET_KEY must start with sk_test_ or sk_live_.");
   }
+  if (parsed.STRIPE_SECRET_KEY && hasPlaceholder(parsed.STRIPE_SECRET_KEY)) {
+    issues.push("STRIPE_SECRET_KEY looks like a placeholder.");
+  }
   if (profile === "production" && parsed.STRIPE_SECRET_KEY?.startsWith("sk_test_")) issues.push("Production Stripe key must be live mode.");
   if (parsed.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && !/^pk_(test|live)_[A-Za-z0-9]+/.test(parsed.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)) {
     issues.push("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY must start with pk_test_ or pk_live_.");
+  }
+  if (parsed.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY && hasPlaceholder(parsed.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY)) {
+    issues.push("NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY looks like a placeholder.");
   }
   if (profile === "production" && parsed.NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY?.startsWith("pk_test_")) {
     issues.push("Production Stripe publishable key must be live mode.");
@@ -241,11 +247,16 @@ function validateFile(filePath) {
   }
   for (const key of ["STRIPE_PRICE_STARTER_MONTHLY", "STRIPE_PRICE_GROWTH_MONTHLY", "STRIPE_PRICE_SCALE_MONTHLY"]) {
     if (parsed[key] && !/^price_[A-Za-z0-9]+/.test(parsed[key])) issues.push(`${key} must be a Stripe price id.`);
+    if (parsed[key] && hasPlaceholder(parsed[key])) issues.push(`${key} looks like a placeholder.`);
+  }
+  if (parsed.STRIPE_WEBHOOK_SECRET && hasPlaceholder(parsed.STRIPE_WEBHOOK_SECRET)) {
+    issues.push("STRIPE_WEBHOOK_SECRET looks like a placeholder.");
   }
 
   if (parsed.RAZORPAY_KEY_ID && !/^rzp_(test|live)_[A-Za-z0-9]+$/.test(parsed.RAZORPAY_KEY_ID)) {
     issues.push("RAZORPAY_KEY_ID must start with rzp_test_ or rzp_live_.");
   }
+  if (parsed.RAZORPAY_KEY_ID && hasPlaceholder(parsed.RAZORPAY_KEY_ID)) issues.push("RAZORPAY_KEY_ID looks like a placeholder.");
   if (profile === "production" && parsed.RAZORPAY_KEY_ID?.startsWith("rzp_test_")) {
     issues.push("Production Razorpay key must be live mode.");
   }
@@ -257,6 +268,10 @@ function validateFile(filePath) {
   }
   for (const key of ["RAZORPAY_PLAN_STARTER_MONTHLY", "RAZORPAY_PLAN_GROWTH_MONTHLY", "RAZORPAY_PLAN_SCALE_MONTHLY"]) {
     if (parsed[key] && !/^plan_[A-Za-z0-9]+$/.test(parsed[key])) issues.push(`${key} must be a Razorpay plan id.`);
+    if (parsed[key] && hasPlaceholder(parsed[key])) issues.push(`${key} looks like a placeholder.`);
+  }
+  if (parsed.RAZORPAY_WEBHOOK_SECRET && hasPlaceholder(parsed.RAZORPAY_WEBHOOK_SECRET)) {
+    issues.push("RAZORPAY_WEBHOOK_SECRET looks like a placeholder.");
   }
 
   if (parsed.PAYPAL_ENV && !["sandbox", "live"].includes(parsed.PAYPAL_ENV)) {
@@ -268,6 +283,7 @@ function validateFile(filePath) {
   }
   for (const key of ["PAYPAL_PLAN_STARTER_MONTHLY", "PAYPAL_PLAN_GROWTH_MONTHLY", "PAYPAL_PLAN_SCALE_MONTHLY"]) {
     if (parsed[key] && !/^P-[A-Za-z0-9_-]+$/.test(parsed[key])) issues.push(`${key} must be a PayPal billing plan id.`);
+    if (parsed[key] && hasPlaceholder(parsed[key])) issues.push(`${key} looks like a placeholder.`);
   }
 
   if (parsed.S3_ENDPOINT) parseUrl(parsed.S3_ENDPOINT, "S3_ENDPOINT", issues);
