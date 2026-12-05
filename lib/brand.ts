@@ -1,7 +1,7 @@
 export const brand = {
   name: "Terravyr",
   domain: "terravyr.com",
-  email: "support@terravyr.com",
+  email: "lakhya.support@gmail.com",
   tagline: "Evidence infrastructure for regenerative trade.",
   positioning:
     "AI-powered evidence infrastructure for deforestation-free sourcing, Scope 3 reporting, and regenerative agri-food supply chains.",

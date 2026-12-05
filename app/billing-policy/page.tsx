@@ -48,7 +48,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
       <p>
         Subscription charges are generally non-refundable, including for partial periods, except where a refund is
         required by applicable law. If you believe you were charged in error, contact{" "}
-        <a className="underline" href="mailto:support@terravyr.com">support@terravyr.com</a> and we will review the
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a> and we will review the
         request.
       </p>
     ),
@@ -68,7 +68,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
     body: (
       <p>
         Invoices and payment history are available through your payment provider&apos;s billing records, accessible from
-        your workspace billing settings. Contact <a className="underline" href="mailto:support@terravyr.com">support@terravyr.com</a> if
+        your workspace billing settings. Contact <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a> if
         you need a specific invoice.
       </p>
     ),
@@ -97,7 +97,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
       <p>
         Enterprise customers may purchase under a separate order form or agreement with custom limits, invoicing terms,
         and, where agreed, availability commitments. Contact{" "}
-        <a className="underline" href="mailto:sales@terravyr.com">sales@terravyr.com</a> to discuss enterprise terms.
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a> to discuss enterprise terms.
       </p>
     ),
   },

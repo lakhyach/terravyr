@@ -27,7 +27,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
       <p>
         You must provide accurate registration information and keep your credentials secure. You are responsible for
         activity under your account and for the members you invite to your workspace. Notify us promptly of any
-        unauthorized access at <a className="underline" href="mailto:security@terravyr.com">security@terravyr.com</a>.
+        unauthorized access at <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a>.
       </p>
     ),
   },
@@ -69,7 +69,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
         You can cancel at any time from your billing settings. Cancellation stops future renewals; access continues
         until the end of the current paid period, after which the workspace reverts to limited access. Charges are
         generally non-refundable except where required by law. For billing questions or to request a review, contact{" "}
-        <a className="underline" href="mailto:support@terravyr.com">support@terravyr.com</a>. Full details are in our{" "}
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a>. Full details are in our{" "}
         <Link className="underline" href="/billing-policy">Billing &amp; Refund Policy</Link>.
       </p>
     ),
@@ -161,7 +161,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
       <p>
         We may update these Terms; material changes will be communicated through the product or by email and take effect
         on the date posted. Questions about these Terms:{" "}
-        <a className="underline" href="mailto:legal@terravyr.com">legal@terravyr.com</a>.
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a>. Mailing address: Dibrugarh, Assam, India.
       </p>
     ),
   },

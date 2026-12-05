@@ -39,7 +39,7 @@ const Footer = () => {
               Terravyr <sup>©</sup>
             </p>
             <p className="text-xs text-zinc-400 font-medium tracking-tight">
-              Bengaluru / San Francisco
+              Dibrugarh, Assam, India
             </p>
           </div>
 
@@ -72,10 +72,10 @@ const Footer = () => {
           {/* Contact Email */}
           <div className="md:col-span-2 flex flex-col gap-3">
             <a
-              href="mailto:support@terravyr.com"
+              href="mailto:lakhya.support@gmail.com"
               className="text-xs font-medium text-zinc-400 hover:text-zinc-950 transition-colors"
             >
-              support@terravyr.com
+              lakhya.support@gmail.com
             </a>
             <a
               href="/cookies"

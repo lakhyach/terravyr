@@ -315,7 +315,7 @@ const Navigation = () => {
                 <p className="text-[10px] fontblack uppercase text-zinc-500 tracking-widest mb-4">
                   Location
                 </p>
-                <p className="text-sm">Bengaluru / San Francisco</p>
+                <p className="text-sm">Dibrugarh, Assam, India</p>
               </div>
               <div>
                 <p className="text-[10px] fontblack uppercase text-zinc-500 tracking-widest mb-4">

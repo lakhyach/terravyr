@@ -31,7 +31,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
         controller. For supplier, plot, evidence, and other records that a customer uploads into their workspace,
         Terravyr acts as a data processor and handles that data under the customer&apos;s documented instructions and the
         applicable Data Processing Addendum. Privacy questions can be sent to{" "}
-        <a className="underline" href="mailto:privacy@terravyr.com">privacy@terravyr.com</a>.
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a>.
       </p>
     ),
   },
@@ -123,7 +123,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
         Depending on your location, you may have rights to access, correct, export, delete, or restrict the processing
         of your personal data, and to object to certain processing. Workspace owners can export and delete workspace
         data from account settings. To exercise any right, contact{" "}
-        <a className="underline" href="mailto:privacy@terravyr.com">privacy@terravyr.com</a>. You also have the right to
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a>. You also have the right to
         lodge a complaint with your local data protection authority.
       </p>
     ),
@@ -145,7 +145,7 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
         If you are a California resident, you may request disclosure of the categories of personal information we
         collect, request deletion, and opt out of any sale or sharing of personal information. Terravyr does not sell
         personal information. To make a request, contact{" "}
-        <a className="underline" href="mailto:privacy@terravyr.com">privacy@terravyr.com</a>.
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a>.
       </p>
     ),
   },
@@ -173,8 +173,8 @@ const sections: Array<{ heading: string; body: React.ReactNode }> = [
     body: (
       <p>
         Privacy questions and requests:{" "}
-        <a className="underline" href="mailto:privacy@terravyr.com">privacy@terravyr.com</a>. General support:{" "}
-        <a className="underline" href="mailto:support@terravyr.com">support@terravyr.com</a>.
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a>. General support:{" "}
+        <a className="underline" href="mailto:lakhya.support@gmail.com">lakhya.support@gmail.com</a>. Mailing address: Dibrugarh, Assam, India.
       </p>
     ),
   },

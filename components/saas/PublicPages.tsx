@@ -1035,7 +1035,11 @@ export function PublicShell({
         {showDepth && <PublicDepthPanel depth={depth} eyebrow={eyebrow} />}
       </section>
       <footer className="container mx-auto grid gap-8 border-t border-zinc-100 px-6 py-10 text-sm text-zinc-400 md:grid-cols-12 md:px-12">
-        <span className="md:col-span-3">©{new Date().getFullYear()} {brand.name}</span>
+        <div className="grid gap-2 text-xs md:col-span-3">
+          <span>©{new Date().getFullYear()} {brand.name}</span>
+          <span>Mailing address: Dibrugarh, Assam, India</span>
+          <a className="w-fit transition hover:text-green-900" href={`mailto:${brand.email}`}>{brand.email}</a>
+        </div>
         <nav className="grid gap-2 md:col-span-6 md:grid-cols-3">
           {footerLinks.map((link) => (
             <Link key={link.href} href={link.href} className="transition hover:text-green-900">
