@@ -12,6 +12,7 @@
 - A production build from the current app commit completed with Vercel state `READY`.
 - A read-only browser crawl checked 30 public routes and 26 protected routes. Public routes loaded; protected routes redirected anonymous visitors to sign-in; no uncaught browser page errors were found.
 - The maintained local E2E suite passed 84 desktop/mobile checks against isolated PostgreSQL with synthetic accounts. It covers signup/sign-in, navigation, health, SEO, and plan entitlements; it does not write to production.
+- A two-session desktop/mobile customer workflow confirms a created supplier reaches the second session over SSE and its dashboard KPI updates in place without a page reload.
 - `/api/health` returned HTTP 200. The application, PostgreSQL, migrations, Groq, object storage, SendGrid email, and observability checks were healthy.
 
 ## Configured services and limits
@@ -29,7 +30,7 @@
 
 Health checks do not prove successful delivery to every recipient, restore from backup, or scheduled job execution. Verify those operational paths before a commercial launch.
 
-The production browser crawl is anonymous and read-only. A cross-session local test confirms that SSE events reach the other session, but the dashboard KPI did not reliably update until a full page refresh. Do not describe live dashboard synchronization as verified until this is corrected and retested.
+The production browser crawl is anonymous and read-only. Authenticated cross-session workflows run only against disposable local E2E databases with synthetic records.
 
 ## Tester guidance
 

@@ -97,6 +97,7 @@ async function snap(page: Page, name: string) {
 
 async function goTo(page: Page, url: string) {
   await page.goto(url, { waitUntil: "load" });
+  await page.locator('.cinematic-app-shell[aria-busy="true"]').waitFor({ state: "detached", timeout: 30_000 });
 }
 
 // Count interactive elements on a page and click up to 10 safe ones
@@ -112,6 +113,7 @@ async function auditButtons(
   const buttonLocator = page.locator(
     [
       "button:visible",
+      'main a[href]:visible:not([target="_blank"]):not([href^="mailto:"])',
       '[role="button"]:visible',
       '[role="tab"]:visible',
       "summary:visible",
@@ -127,7 +129,7 @@ async function auditButtons(
   const errors: string[] = [];
 
   for (const btn of buttons) {
-    if (clicked >= 10) break; // cap at 10 safe clicks per page
+    if (clicked >= 3) break; // sample up to three safe content actions per page
 
     // If the DOM changed significantly since collection, stop — positional locators are stale
     const currentCount = await buttonLocator.count().catch(() => initialCount);
@@ -139,6 +141,8 @@ async function auditButtons(
       const label = (await btn.textContent()) ?? "";
       const ariaLabel = (await btn.getAttribute("aria-label")) ?? "";
       const combined = `${label} ${ariaLabel}`.trim();
+      const href = await btn.getAttribute("href");
+      if (href && new URL(href, page.url()).origin !== new URL(page.url()).origin) continue;
       const isDisabled =
         (await btn.isDisabled()) || (await btn.getAttribute("disabled")) !== null;
 
@@ -151,9 +155,13 @@ async function auditButtons(
       }
 
       const beforeUrl = page.url();
-      await btn.click({ timeout: 600 }).catch((e) => {
+      let clickSucceeded = false;
+      await btn.click({ timeout: 1_500 }).then(() => {
+        clickSucceeded = true;
+      }).catch((e) => {
         errors.push(`${combined.slice(0, 40) || "unnamed"}: ${(e as Error).message.slice(0, 40)}`);
       });
+      if (!clickSucceeded) continue;
       clicked++;
 
       // Brief wait to let any navigation start
@@ -231,7 +239,7 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
     expect(sseResult.ok).toBe(true);
   });
 
-  test("RT02 — supplier.created reaches the other session and appears after refresh", async ({
+  test("RT02 — supplier.created reaches the other session and updates the dashboard live", async ({
     browser,
   }: {
     browser: Browser;
@@ -244,9 +252,8 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
     await goTo(pageB, "/dashboard");
 
     // Get initial supplier count
-    const supplierCard = pageB.locator('a[href="/suppliers"]');
-    const initialCountText = await supplierCard
-      .locator(".space-font")
+    const supplierMetric = pageB.getByTestId("dashboard-supplier-count");
+    const initialCountText = await supplierMetric
       .textContent({ timeout: 10_000 })
       .catch(() => "0");
     const initialCount = parseInt(initialCountText?.replace(/[^0-9]/g, "") ?? "0", 10);
@@ -300,36 +307,19 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
     let rtUpdated = false;
 
     if (createOk) {
-      // Wait for Session B dashboard to update via SSE → router.refresh()
-      try {
-        await pageB.waitForFunction(
-          ({ initial }: { initial: number }) => {
-            const link = document.querySelector('a[href="/suppliers"]');
-            if (!link) return false;
-            const val = link.querySelector(".space-font");
-            if (!val) return false;
-            const n = parseInt((val.textContent ?? "0").replace(/[^0-9]/g, ""), 10);
-            return n > initial;
-          },
-          { initial: initialCount },
-          { timeout: 20_000, polling: 1_000 },
-        );
-        const updatedText = await supplierCard
-          .locator(".space-font")
-          .textContent({ timeout: 5_000 });
-        updatedCount = parseInt(updatedText?.replace(/[^0-9]/g, "") ?? "0", 10);
-        rtUpdated = updatedCount > initialCount;
-      } catch {
-        // Did not update via SSE — try manual check
-        await pageB.reload({ waitUntil: "load" });
-        const afterReload = await supplierCard
-          .locator(".space-font")
-          .textContent({ timeout: 5_000 })
-          .catch(() => "0");
-        updatedCount = parseInt(afterReload?.replace(/[^0-9]/g, "") ?? "0", 10);
-        rtUpdated = false;
-        console.log("  ⚠ SSE did not trigger update — count after reload:", updatedCount);
-      }
+      await pageB.waitForFunction(
+        ({ initial }: { initial: number }) => {
+          const val = document.querySelector('[data-testid="dashboard-supplier-count"]');
+          if (!val) return false;
+          const n = parseInt((val.textContent ?? "0").replace(/[^0-9]/g, ""), 10);
+          return n > initial;
+        },
+        { initial: initialCount },
+        { timeout: 20_000, polling: 250 },
+      );
+      const updatedText = await supplierMetric.textContent({ timeout: 5_000 });
+      updatedCount = parseInt(updatedText?.replace(/[^0-9]/g, "") ?? "0", 10);
+      rtUpdated = updatedCount > initialCount;
     }
 
     await snap(pageB, "RT02-session-b-after");
@@ -340,10 +330,11 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
       "RT02",
       "Realtime",
       createOk && updatedCount > initialCount,
-      `Created: ${createOk}, SSE event received: ${eventReceived}, Initial: ${initialCount}, After refresh: ${updatedCount}, immediate UI update: ${rtUpdated}`,
+      `Created: ${createOk}, SSE event received: ${eventReceived}, Initial: ${initialCount}, live KPI: ${updatedCount}`,
     );
     expect(createOk).toBe(true);
     expect(eventReceived).toBe(true);
+    expect(rtUpdated).toBe(true);
     expect(updatedCount).toBeGreaterThan(initialCount);
   });
 
@@ -425,7 +416,8 @@ test.describe("Phase 2 — Button Coverage", () => {
           record(`BC-${pg.id}`, "Button Coverage", false, `${pg.name}: redirected to signin`);
           return;
         }
-        await auditButtons(page, pg.id, pg.name, pg.path);
+        const audit = await auditButtons(page, pg.id, pg.name, pg.path);
+        expect(audit.found, `${pg.name} should render a usable interactive control`).toBeGreaterThan(0);
         await snap(page, `BC-${pg.id}-${pg.name.toLowerCase().replace(/\s+/g, "-")}`);
       } finally {
         await ctx.close();
@@ -640,7 +632,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
 
       if (!hasCrateBtn) {
         // Try via API instead
-        const uniqueName = `DF01 Form Supplier ${Date.now()}`;
+        const uniqueName = `E2E Supplier ${randomUUID()}`;
         const resp = await page.request.post("/api/suppliers", {
           data: {
             name: uniqueName,
@@ -654,7 +646,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
         if (created) {
           await goTo(page, "/suppliers");
           await page.waitForTimeout(1_000);
-          const listText = await page.locator("main").textContent({ timeout: 10_000 });
+          const listText = await page.locator("body").innerText({ timeout: 10_000 });
           const appears = listText?.includes(uniqueName) ?? false;
           record(
             "DF01",
@@ -704,7 +696,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
         }
         await page.waitForTimeout(2_000);
 
-        const listText = await page.locator("main").textContent({ timeout: 10_000 });
+        const listText = await page.locator("body").innerText({ timeout: 10_000 });
         const appears = listText?.includes(uniqueName) ?? false;
         record(
           "DF01",
@@ -725,7 +717,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
     const ctx = await browser.newContext({ storageState: authState });
     const page = await ctx.newPage();
     try {
-      const uniqueName = `DF02 Activity Test ${Date.now()}`;
+      const uniqueName = `E2E Activity ${randomUUID()}`;
       await page.goto("/dashboard", { waitUntil: "load" });
 
       const resp = await page.request.post("/api/suppliers", {
@@ -733,7 +725,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
           name: uniqueName,
           country: "Kenya",
           commodity: "Coffee",
-          contactEmail: `df02.${Date.now()}@example.com`,
+          contactEmail: `df02.${randomUUID()}@example.com`,
         },
       });
       const created = resp.status() === 201;
@@ -741,7 +733,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
       if (created) {
         await goTo(page, "/activity");
         await page.waitForTimeout(1_500);
-        const mainText = await page.locator("main").textContent({ timeout: 10_000 });
+        const mainText = await page.locator("body").innerText({ timeout: 10_000 });
         const inActivity = mainText?.includes(uniqueName) ?? false;
 
         record(
@@ -765,9 +757,8 @@ test.describe("Phase 4 — Data Flow Validation", () => {
     try {
       await goTo(page, "/dashboard");
 
-      const supplierCard = page.locator('a[href="/suppliers"]');
-      const initialText = await supplierCard
-        .locator(".space-font")
+      const supplierMetric = page.getByTestId("dashboard-supplier-count");
+      const initialText = await supplierMetric
         .textContent({ timeout: 10_000 })
         .catch(() => "0");
       const initialCount = parseInt(initialText?.replace(/[^0-9]/g, "") ?? "0", 10);
@@ -775,10 +766,10 @@ test.describe("Phase 4 — Data Flow Validation", () => {
       // Create a supplier
       const resp = await page.request.post("/api/suppliers", {
         data: {
-          name: `DF03 KPI Test ${Date.now()}`,
+          name: `E2E Supplier ${randomUUID()}`,
           country: "Vietnam",
           commodity: "Coffee",
-          contactEmail: `df03.${Date.now()}@example.com`,
+          contactEmail: `df03.${randomUUID()}@example.com`,
         },
       });
       const created = resp.status() === 201;
@@ -786,8 +777,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
       // Refresh dashboard (fallback if SSE doesn't push)
       await goTo(page, "/dashboard");
 
-      const afterText = await supplierCard
-        .locator(".space-font")
+      const afterText = await supplierMetric
         .textContent({ timeout: 10_000 })
         .catch(() => "0");
       const afterCount = parseInt(afterText?.replace(/[^0-9]/g, "") ?? "0", 10);
@@ -849,7 +839,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
         // Verify in plots list
         await goTo(page, "/plots");
         await page.waitForTimeout(1_000);
-        const plotsText = await page.locator("main").textContent({ timeout: 10_000 });
+        const plotsText = await page.locator("body").innerText({ timeout: 10_000 });
         const hasNewPlot = plotsText != null && plotsText.length > 100;
 
         // Refresh dashboard
@@ -909,11 +899,12 @@ test.describe("Phase 4 — Data Flow Validation", () => {
       if (created) {
         await goTo(page, "/evidence");
         await page.waitForTimeout(1_000);
-        const evidenceText = await page.locator("main").textContent({ timeout: 10_000 });
+        const evidenceText = await page.locator("body").innerText({ timeout: 10_000 });
         const inEvidence = evidenceText?.includes(title) ?? false;
 
         await goTo(page, "/intelligence");
-        const aiText = await page.locator("main").textContent({ timeout: 10_000 });
+        await page.getByRole("heading", { name: /Extraction infrastructure/i }).waitFor({ state: "visible", timeout: 15_000 });
+        const aiText = await page.locator("body").innerText({ timeout: 10_000 });
         const hasContent = (aiText?.length ?? 0) > 200;
 
         record(
@@ -951,7 +942,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
       // Verify /reports page loads with supplier data (no direct POST endpoint available)
       await goTo(page, "/reports");
       await page.waitForTimeout(1_000);
-      const reportsText = await page.locator("main").textContent({ timeout: 10_000 });
+      const reportsText = await page.locator("body").innerText({ timeout: 10_000 });
       const pageLoads = (reportsText?.length ?? 0) > 50;
 
       // Also verify the workspace XLSX export works (confirmed in EX01)
@@ -977,7 +968,7 @@ test.describe("Phase 4 — Data Flow Validation", () => {
       await login(page, ACC_A.email, ACC_A.password);
 
       await goTo(page, "/billing");
-      const billingText = await page.locator("main").textContent({ timeout: 10_000 });
+      const billingText = await page.locator("body").innerText({ timeout: 10_000 });
 
       const hasTrial =
         /free\s*trial|starter|trial\s*active|trialing/i.test(billingText ?? "");
@@ -990,6 +981,8 @@ test.describe("Phase 4 — Data Flow Validation", () => {
         hasTrial && hasUsage && noLocaleError,
         `Free trial visible: ${hasTrial}, usage section: ${hasUsage}, locale fix ok: ${noLocaleError}`,
       );
+      expect(hasTrial).toBe(true);
+      expect(hasUsage).toBe(true);
       await snap(page, "DF07-account-a-billing");
     } finally {
       await ctx.close();

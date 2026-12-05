@@ -20,6 +20,7 @@ import { getWorkspaceData } from "@/lib/workspace-data";
 import { analyseWorkspaceRisk, assessWorkspaceDdsReadiness, getEudrDeadlineStatus } from "@/lib/ai-risk";
 import { generateNextBestActions } from "@/lib/workflow-assistant";
 import { NextBestActions } from "@/components/saas/NextBestActions";
+import { LiveSupplierMetric } from "@/components/saas/LiveSupplierMetric";
 
 export const metadata: Metadata = {
   title: "Workspace Dashboard",
@@ -194,12 +195,7 @@ export default async function DashboardPage() {
           detail="Sourcing land under active geolocation review."
           href="/plots"
         />
-        <MetricCard
-          label="Supplier records"
-          value={data.metrics.supplierCount.toLocaleString("en")}
-          detail="Active suppliers tracked across your supply chain."
-          href="/suppliers"
-        />
+        <LiveSupplierMetric initialCount={data.metrics.supplierCount} />
         <MetricCard
           label="Audit packs"
           value={data.metrics.auditPackCount.toLocaleString("en")}

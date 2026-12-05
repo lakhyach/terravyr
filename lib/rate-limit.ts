@@ -21,6 +21,17 @@ export async function enforceRateLimit(key: string, points: number, durationSeco
     throw new Error("Rate limit points and duration must be positive integers.");
   }
 
+  // Broad E2E journeys repeatedly authenticate the same synthetic accounts.
+  // Relax only the sign-in bucket in the explicitly marked loopback test app;
+  // production and public signup rate limits remain unchanged.
+  if (
+    process.env.TERRAVYR_E2E_RELAX_SIGNIN_LIMIT === "1" &&
+    key.startsWith("signin:") &&
+    isLoopbackRuntime()
+  ) {
+    return;
+  }
+
   const now = Date.now();
   const durationMs = durationSeconds * 1000;
   const windowStart = new Date(Math.floor(now / durationMs) * durationMs);

@@ -14,23 +14,6 @@ if (!existsSync(envFile)) {
 
 const e2eEnv = parse(readFileSync(envFile));
 
-function parseLocalUrl(key, protocols) {
-  let url;
-  try {
-    url = new URL(e2eEnv[key] ?? "");
-  } catch {
-    console.error(`${key} must be a valid local service URL in .env.e2e.local.`);
-    process.exit(1);
-  }
-
-  if (!protocols.includes(url.protocol) || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(url.hostname)) {
-    console.error(`${key} must point to a loopback service; E2E tests never use a hosted database or queue.`);
-    process.exit(1);
-  }
-
-  return url;
-}
-
 function requireLoopbackHttpUrl(key) {
   let url;
   try {
@@ -85,7 +68,21 @@ function run(label, args, env = process.env) {
   if (result.status !== 0) process.exit(result.status ?? 1);
 }
 
-const dbUrl = parseLocalUrl("DATABASE_URL", ["postgres:", "postgresql:"]);
+let dbUrl;
+try {
+  dbUrl = new URL(process.env.TERRAVYR_E2E_DATABASE_URL ?? e2eEnv.DATABASE_URL ?? "");
+} catch {
+  console.error("TERRAVYR_E2E_DATABASE_URL / DATABASE_URL must be a valid loopback PostgreSQL URL.");
+  process.exit(1);
+}
+if (!["postgres:", "postgresql:"].includes(dbUrl.protocol) || !["localhost", "127.0.0.1", "::1", "[::1]"].includes(dbUrl.hostname)) {
+  console.error("TERRAVYR_E2E_DATABASE_URL / DATABASE_URL must point to a loopback PostgreSQL service.");
+  process.exit(1);
+}
+if (!/^\/terravyr_e2e(?:_[a-z0-9_]+)?$/i.test(dbUrl.pathname)) {
+  console.error("E2E database must be named terravyr_e2e or use the terravyr_e2e_ prefix.");
+  process.exit(1);
+}
 requireLoopbackHttpUrl("APP_URL");
 requireLoopbackHttpUrl("NEXT_PUBLIC_APP_URL");
 const baseUrl = new URL(process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3002");
@@ -102,13 +99,17 @@ if (!servicesReady.every(Boolean)) process.exit(1);
 const childEnv = {
   ...process.env,
   ...e2eEnv,
+  DATABASE_URL: dbUrl.toString(),
   // Exercise the PostgreSQL-backed free deployment path; Redis is optional.
   REDIS_URL: "",
+  TERRAVYR_E2E_RELAX_SIGNIN_LIMIT: "1",
   NODE_ENV: process.env.PLAYWRIGHT_DEV_SERVER === "true" ? "development" : "production",
   EMAIL_SENDER_VERIFIED: "true",
   ENV_FILE: ".env.e2e.local",
   DOTENV_CONFIG_PATH: ".env.e2e.local",
   PLAYWRIGHT_BASE_URL: baseUrl.origin,
+  APP_URL: baseUrl.origin,
+  NEXT_PUBLIC_APP_URL: baseUrl.origin,
 };
 
 const privateRuntimeKeys = /^(?:DATABASE_|REDIS_|OPENAI_|GROQ_|STRIPE_|RAZORPAY_|PAYPAL_|S3_|AWS_|SENDGRID_|SMTP_|SENTRY_|POSTHOG_|AUTH_SECRET$|SECRET_VAULT_KEY$|CRON_SECRET$|APP_URL$|NEXT_PUBLIC_APP_URL$|NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY$|AI_PROVIDER_ORDER$|EMAIL_PROVIDER$)/;

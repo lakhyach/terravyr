@@ -18,10 +18,15 @@ export default defineConfig({
   },
   webServer: {
     command: process.env.PLAYWRIGHT_DEV_SERVER === "true"
-      ? "npm run dev -- --hostname 127.0.0.1 --port 3002"
+      ? `npm run dev -- --hostname 127.0.0.1 --port ${new URL(baseURL).port || "3000"}`
       : "npm run preview",
     url: baseURL,
-    env: { ...process.env, ENV_FILE: ".env.e2e.local", PORT: "3002", HOST: "127.0.0.1" },
+    env: {
+      ...process.env,
+      ENV_FILE: ".env.e2e.local",
+      PORT: new URL(baseURL).port || "3000",
+      HOST: "127.0.0.1",
+    },
     reuseExistingServer: false,
     timeout: 120_000,
   },
