@@ -31,6 +31,9 @@ export async function POST(request: NextRequest) {
     if (!parsed.success) {
       return jsonError("Enter a valid name, work email, company, commodity, and 10+ character password.", 422);
     }
+    if (process.env.NODE_ENV === "production" && process.env.EMAIL_SENDER_VERIFIED !== "true") {
+      return jsonError("Workspace registration is temporarily unavailable. Please try again later.", 503);
+    }
     const ip = request.headers.get("x-real-ip")?.trim() || "edge-unknown";
     await enforceRateLimit(`signup:account:${parsed.data.email}`, 5, 3600);
     await enforceRateLimit(`signup:client:${ip}`, 20, 3600);

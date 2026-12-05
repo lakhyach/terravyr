@@ -1,4 +1,7 @@
 import { getRedisConnection } from "@/lib/queue";
+import { isConfigured } from "@/lib/env";
+import { publishLocalRealtime } from "@/lib/realtime-hub";
+import { formatSseEvent } from "@/lib/sse-format";
 
 const REALTIME_CHANNEL_PREFIX = "terravyr:realtime:";
 
@@ -10,6 +13,11 @@ export type RealtimeEvent = {
 };
 
 export async function publishRealtime(event: RealtimeEvent) {
+  if (!isConfigured("REDIS_URL")) {
+    publishLocalRealtime(event.workspaceId, formatSseEvent(event));
+    return;
+  }
+
   try {
     const redis = getRedisConnection();
     // Bump the workspace snapshot-cache generation FIRST so any read triggered by
@@ -22,5 +30,6 @@ export async function publishRealtime(event: RealtimeEvent) {
     await redis.publish(channel, JSON.stringify(event));
   } catch {
     // Pub/sub is best-effort; live UI falls back to router.refresh()
+    publishLocalRealtime(event.workspaceId, formatSseEvent(event));
   }
 }

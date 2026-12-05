@@ -133,7 +133,8 @@ async function main() {
   }));
 
   results.push(await check("redis_connectivity", async () => {
-    const redisUrl = required(env, "REDIS_URL");
+    if (!env.REDIS_URL?.trim()) return "disabled; PostgreSQL-backed rate limits and AI job processing are active";
+    const redisUrl = env.REDIS_URL.trim();
     const parsed = new URL(redisUrl);
     if (!["redis:", "rediss:"].includes(parsed.protocol)) throw new Error("REDIS_URL must start with redis:// or rediss://.");
     const redis = new IORedis(redisUrl, {

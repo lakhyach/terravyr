@@ -98,6 +98,10 @@ async function checkDatabase(env) {
 }
 
 async function checkRedis(env) {
+  if (!o(env, "REDIS_URL")) {
+    record(CHECK_PASS, "redis", "Optional Redis disabled; PostgreSQL rate limits and Vercel AI job processing are active");
+    return;
+  }
   try {
     const url = r(env, "REDIS_URL");
     const redis = new IORedis(url, {
@@ -140,6 +144,10 @@ async function checkStorage(env) {
 }
 
 async function checkStripe(env) {
+  if (o(env, "BILLING_ENABLED") === "false") {
+    record(CHECK_SKIP, "stripe", "Billing disabled until provider credentials and plan IDs are verified");
+    return;
+  }
   try {
     const key = r(env, "STRIPE_SECRET_KEY");
     const mode = key.startsWith("sk_live_") ? "live" : "test";
@@ -172,6 +180,10 @@ async function checkStripe(env) {
 }
 
 async function checkRazorpay(env) {
+  if (o(env, "BILLING_ENABLED") === "false") {
+    record(CHECK_SKIP, "razorpay", "Billing disabled until provider credentials and plan IDs are verified");
+    return;
+  }
   try {
     const keyId = o(env, "RAZORPAY_KEY_ID");
     if (!keyId) { record(CHECK_SKIP, "razorpay", "RAZORPAY_KEY_ID not configured"); return; }
@@ -202,6 +214,10 @@ async function checkRazorpay(env) {
 }
 
 async function checkPayPal(env) {
+  if (o(env, "BILLING_ENABLED") === "false") {
+    record(CHECK_SKIP, "paypal", "Billing disabled until provider credentials and plan IDs are verified");
+    return;
+  }
   try {
     const clientId = o(env, "PAYPAL_CLIENT_ID");
     if (!clientId || clientId === "replace") {
@@ -228,8 +244,32 @@ async function checkEmail(env) {
     if (!apiKey) throw new Error("SENDGRID_API_KEY not set");
 
     const fromEnv = o(env, "SMTP_FROM") || o(env, "EMAIL_FROM");
+    const fromEmail = (fromEnv.match(/<([^>]+)>$/)?.[1] || fromEnv).trim().toLowerCase();
     const domain = fromEnv.match(/@([a-zA-Z0-9.-]+)/)?.[1]?.toLowerCase();
     if (!domain) throw new Error("Cannot parse sender domain from SMTP_FROM");
+
+    let singleSenderVerified = false;
+    try {
+      const response = await withTimeout(fetch("https://api.sendgrid.com/v3/verified_senders", {
+        headers: { Authorization: `Bearer ${apiKey}` },
+      }), "SendGrid verified sender check");
+      if (response.ok) {
+        const payload = await response.json();
+        const senders = Array.isArray(payload) ? payload : (payload.results || payload.verified_senders || []);
+        singleSenderVerified = senders.some((sender) =>
+          String(sender.from_email || sender.email || "").toLowerCase() === fromEmail &&
+          (sender.verified === true || Boolean(sender.verified_at || sender.verified_date)),
+        );
+      }
+    } catch { /* verification failure is reported below */ }
+
+    record(
+      singleSenderVerified ? CHECK_PASS : CHECK_FAIL,
+      "email_sender",
+      singleSenderVerified
+        ? `${fromEmail} is verified as a SendGrid sender`
+        : `${fromEmail} is not verified in SendGrid; complete sender verification before enabling account emails`,
+    );
 
     // Check DNS records
     let spfOk = false;
@@ -270,7 +310,9 @@ async function checkEmail(env) {
     if (!dmarcOk) issues.push("DMARC record missing");
     if (!dkimOk) issues.push("SendGrid DKIM not validated");
 
-    if (issues.length === 0) {
+    if (domain === "gmail.com") {
+      record(CHECK_WARN, "email_dns", "Gmail single-sender mail uses Google-managed DNS; check sender verification in SendGrid");
+    } else if (issues.length === 0) {
       record(CHECK_PASS, "email_dns", `${domain}: SPF ✓ DKIM ✓ DMARC ✓`);
     } else if (issues.length === 3) {
       record(CHECK_FAIL, "email_dns", `${domain}: ${issues.join("; ")}. Add DNS records before go-live.`);
@@ -412,6 +454,10 @@ async function auditDemoData(env) {
 // ─── PHASE 3 — PROVIDER AUDIT ─────────────────────────────────────────────────
 
 async function auditProviders(env) {
+  if (o(env, "BILLING_ENABLED") === "false") {
+    record(CHECK_SKIP, "billing_providers", "Checkout disabled until provider credentials and plan IDs are verified");
+    return;
+  }
   // Annual plans
   const stripeKey = o(env, "STRIPE_SECRET_KEY");
   const annualKeys = ["STRIPE_PRICE_STARTER_ANNUAL", "STRIPE_PRICE_GROWTH_ANNUAL", "STRIPE_PRICE_SCALE_ANNUAL"];
@@ -474,13 +520,18 @@ async function auditProviders(env) {
 function auditEnvCompleteness(env) {
   const required = [
     "APP_URL", "NEXT_PUBLIC_APP_URL", "AUTH_SECRET", "SECRET_VAULT_KEY",
-    "DATABASE_URL", "REDIS_URL",
-    "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET",
-    "STRIPE_PRICE_STARTER_MONTHLY", "STRIPE_PRICE_GROWTH_MONTHLY", "STRIPE_PRICE_SCALE_MONTHLY",
+    "DATABASE_URL",
     "S3_BUCKET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY",
     "SENTRY_DSN", "SENDGRID_API_KEY", "SMTP_FROM",
     "POSTHOG_API_KEY",
   ];
+  const billingEnabled = o(env, "BILLING_ENABLED") !== "false";
+  if (billingEnabled) {
+    required.push(
+      "STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET",
+      "STRIPE_PRICE_STARTER_MONTHLY", "STRIPE_PRICE_GROWTH_MONTHLY", "STRIPE_PRICE_SCALE_MONTHLY",
+    );
+  }
   const selectedAiProviders = (o(env, "AI_PROVIDER_ORDER") || "groq").split(",").map((provider) => provider.trim());
   if (selectedAiProviders.includes("openai") || o(env, "ENABLE_OPENAI_EMBEDDINGS") === "true") {
     required.push("OPENAI_API_KEY");
@@ -498,7 +549,7 @@ function auditEnvCompleteness(env) {
   const productionGaps = [];
   if (!o(env, "ALERT_EMAIL")) productionGaps.push("ALERT_EMAIL");
   if (!o(env, "SMTP_REPLY_TO")) productionGaps.push("SMTP_REPLY_TO");
-  if (!o(env, "SENDGRID_EVENT_WEBHOOK_PUBLIC_KEY")) productionGaps.push("SENDGRID_EVENT_WEBHOOK_PUBLIC_KEY");
+  if (!o(env, "SENDGRID_EVENT_WEBHOOK_PUBLIC_KEY")) productionGaps.push("SENDGRID_EVENT_WEBHOOK_PUBLIC_KEY (only required when Event Webhook is enabled)");
   if (productionGaps.length) {
     record(CHECK_WARN, "env_production_extras", `Recommended production vars not set: ${productionGaps.join(", ")}`);
   } else {

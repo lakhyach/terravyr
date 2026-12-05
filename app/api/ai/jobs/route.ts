@@ -1,12 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
+import { after } from "next/server";
 import { extractionModel, extractionPromptVersion } from "@/lib/ai";
 import { getPrisma, isTransientDatabaseError, withDatabaseRetry } from "@/lib/db";
 import { assertEntitlements, EntitlementError, meterUsage } from "@/lib/entitlements";
-import { InfrastructureError } from "@/lib/env";
+import { InfrastructureError, isConfigured } from "@/lib/env";
 import { entitlementJson, infrastructureJson, jsonError } from "@/lib/http";
 import { getAiQueue } from "@/lib/queue";
 import { enforceRateLimit, RateLimitError } from "@/lib/rate-limit";
 import { requireUser } from "@/lib/session";
+import { processAiJob, type AiJobPayload } from "@/lib/process-ai-job";
+
+export const maxDuration = 60;
 
 export async function POST(request: NextRequest) {
   try {
@@ -36,6 +40,9 @@ export async function POST(request: NextRequest) {
     );
 
     if (existingJob?.status && existingJob.status !== "queue_failed") {
+      if (["queued", "retrying"].includes(existingJob.status) && !isConfigured("REDIS_URL")) {
+        schedulePostgresJob({ aiJobId: existingJob.id, workspaceId: user.workspaceId, userId: user.id, text: input });
+      }
       return NextResponse.json({
         job: jobResponse(existingJob),
         deduped: true,
@@ -76,41 +83,16 @@ export async function POST(request: NextRequest) {
     );
 
     try {
-      const queue = getAiQueue();
-      await withQueueRetry(() =>
-        queue.add(
-          "evidence-extraction",
-          {
-            aiJobId: aiJob.id,
-            workspaceId: user.workspaceId,
-            userId: user.id,
-            text: input,
-          },
-          { jobId: aiJob.id },
-        ),
-      );
+      const payload = { aiJobId: aiJob.id, workspaceId: user.workspaceId, userId: user.id, text: input };
+      if (isConfigured("REDIS_URL")) {
+        const queue = getAiQueue();
+        await withQueueRetry(() => queue.add("evidence-extraction", payload, { jobId: aiJob.id }));
+      } else {
+        schedulePostgresJob(payload);
+      }
     } catch (error) {
-      await withDatabaseRetry(
-        () =>
-          prisma.aiJob.update({
-            where: { id: aiJob.id },
-            data: {
-              status: "queue_failed",
-              result: {
-                error: error instanceof Error ? error.message : "Redis queue unavailable",
-              },
-            },
-          }),
-        { attempts: 3 },
-      ).catch((updateError) => console.error("AI queue failure status update failed", updateError));
-      console.error(error);
-      return NextResponse.json(
-        {
-          error: "AI job queue is temporarily unavailable.",
-          providerCode: "redis_unavailable",
-        },
-        { status: 503 },
-      );
+      console.warn("Redis queue unavailable; processing the durable database job after the response.", error);
+      schedulePostgresJob({ aiJobId: aiJob.id, workspaceId: user.workspaceId, userId: user.id, text: input });
     }
 
     await meterUsage(user.workspaceId, "ai_credit", aiCredits, {
@@ -153,6 +135,16 @@ export async function POST(request: NextRequest) {
     console.error(error);
     return NextResponse.json({ error: "AI job queueing failed." }, { status: 500 });
   }
+}
+
+function schedulePostgresJob(payload: AiJobPayload) {
+  after(async () => {
+    try {
+      await processAiJob(payload, { markFailed: true });
+    } catch (error) {
+      console.error("PostgreSQL-backed AI job failed", error);
+    }
+  });
 }
 
 function jobResponse(aiJob: {

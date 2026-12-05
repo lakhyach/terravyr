@@ -507,6 +507,15 @@ model AiJob {
   @@index([workspaceId, status])
 }
 
+model RateLimitWindow {
+  key         String   @id
+  windowStart DateTime
+  expiresAt   DateTime
+  points      Int      @default(0)
+
+  @@index([expiresAt])
+}
+
 model UsageEvent {
   id          String    @id @default(cuid())
   workspaceId String

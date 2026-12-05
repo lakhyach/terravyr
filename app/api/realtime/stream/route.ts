@@ -2,6 +2,7 @@ import { getSessionUser, peekSessionSid } from "@/lib/session";
 import { getPrisma } from "@/lib/db";
 import { attachSseClient } from "@/lib/realtime-hub";
 import { formatSseEvent, type UsageChannelEvent } from "@/lib/sse-format";
+import { isConfigured } from "@/lib/env";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -42,8 +43,17 @@ export async function GET() {
       send(formatSseEvent(hello));
 
       const heartbeat = setInterval(() => {
-        send(`: heartbeat ${Date.now()}\n\n`);
-      }, 25_000);
+        if (!isConfigured("REDIS_URL")) {
+          send(formatSseEvent({
+            type: "workspace.refresh",
+            workspaceId,
+            payload: {},
+            occurredAt: new Date().toISOString(),
+          }));
+        } else {
+          send(`: heartbeat ${Date.now()}\n\n`);
+        }
+      }, 20_000);
 
       // Periodically re-validate the session; terminate immediately if revoked.
       const authCheck = setInterval(async () => {

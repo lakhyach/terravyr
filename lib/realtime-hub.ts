@@ -1,4 +1,5 @@
 import { getRedisConnection } from "@/lib/queue";
+import { isConfigured } from "@/lib/env";
 
 const CHANNEL_PREFIX = "terravyr:realtime:";
 
@@ -52,14 +53,14 @@ function ensureSubscriber() {
 }
 
 export function attachSseClient(workspaceId: string, client: SseClient) {
-  const channel = `${CHANNEL_PREFIX}${workspaceId}`;
   let set = clients.get(workspaceId);
   if (!set) {
     set = new Set();
     clients.set(workspaceId, set);
   }
   set.add(client);
-  if (!subscribedChannels.has(channel)) {
+  const channel = `${CHANNEL_PREFIX}${workspaceId}`;
+  if (isConfigured("REDIS_URL") && !subscribedChannels.has(channel)) {
     subscribedChannels.add(channel);
     ensureSubscriber().subscribe(channel).catch(() => {
       subscribedChannels.delete(channel);
@@ -72,4 +73,16 @@ export function attachSseClient(workspaceId: string, client: SseClient) {
       clients.delete(workspaceId);
     }
   };
+}
+
+export function publishLocalRealtime(workspaceId: string, message: string) {
+  const set = clients.get(workspaceId);
+  if (!set) return;
+  for (const client of set) {
+    try {
+      client.send(message);
+    } catch {
+      // Ignore a client that disconnected during delivery.
+    }
+  }
 }

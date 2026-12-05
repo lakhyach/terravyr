@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "@/lib/db";
-import { providerStatus } from "@/lib/env";
+import { isConfigured, providerStatus } from "@/lib/env";
 import { getRedisConnection } from "@/lib/queue";
 
 const DATABASE_HEALTH_TIMEOUT_MS = 8000;
@@ -13,17 +13,21 @@ export async function GET() {
       : unhealthy("Application runtime is not fully configured.", "APP_URL, AUTH_SECRET, or SECRET_VAULT_KEY missing"),
     database: { ok: false },
     migrations: { ok: false },
-    redis: providerStatus(["REDIS_URL"]).configured ? { ok: true } : unhealthy("Queue runtime is not fully configured.", "REDIS_URL missing"),
+    redis: isConfigured("REDIS_URL")
+      ? { ok: true }
+      : { ok: true, detail: "Optional Redis disabled; rate limits and AI jobs use PostgreSQL." },
     groq: providerStatus(["GROQ_API_KEY"]).configured ? { ok: true } : unhealthy("AI runtime is not fully configured.", "GROQ_API_KEY missing"),
-    stripe: providerStatus(["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]).configured
+    stripe: process.env.BILLING_ENABLED === "false"
+      ? { ok: true, detail: "Checkout disabled until verified payment plans are configured." }
+      : providerStatus(["STRIPE_SECRET_KEY", "STRIPE_WEBHOOK_SECRET"]).configured
       ? { ok: true }
       : unhealthy("Billing runtime is not fully configured.", "Stripe secrets missing"),
     storage: providerStatus(["S3_BUCKET", "S3_REGION", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"]).configured
       ? { ok: true }
       : unhealthy("Storage runtime is not fully configured.", "S3/R2 env missing"),
-    email: providerStatus(["SENDGRID_API_KEY", "SMTP_FROM"]).configured
+    email: providerStatus(["SENDGRID_API_KEY", "SMTP_FROM"]).configured && process.env.EMAIL_SENDER_VERIFIED === "true"
       ? { ok: true }
-      : unhealthy("Email runtime is not fully configured.", "SendGrid env missing"),
+      : unhealthy("Email sender is not verified.", "Verify SMTP_FROM in SendGrid and set EMAIL_SENDER_VERIFIED=true."),
     observability: providerStatus(["SENTRY_DSN", "POSTHOG_API_KEY"]).configured
       ? { ok: true }
       : unhealthy("Observability runtime is not fully configured.", "Sentry/PostHog env missing"),
@@ -56,7 +60,7 @@ export async function GET() {
     };
   }
 
-  if (checks.redis.ok) {
+  if (checks.redis.ok && isConfigured("REDIS_URL")) {
     try {
       const pong = await withTimeout(getRedisConnection().ping(), REDIS_HEALTH_TIMEOUT_MS, "Redis ping timed out");
       checks.redis = pong === "PONG" ? { ok: true } : { ok: false, detail: `Unexpected Redis response: ${pong}` };

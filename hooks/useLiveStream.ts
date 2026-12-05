@@ -42,6 +42,7 @@ export function LiveStream({ enabled = true }: { enabled?: boolean }) {
             window.dispatchEvent(new CustomEvent("terravyr:realtime", { detail: parsed }));
           }
           const refreshable = new Set([
+            "workspace.refresh",
             "supplier.created",
             "supplier.updated",
             "supplier.bulk_imported",

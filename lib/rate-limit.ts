@@ -1,6 +1,6 @@
-import { RateLimiterRedis } from "rate-limiter-flexible";
-import { InfrastructureError } from "@/lib/env";
-import { getRedisConnection } from "@/lib/queue";
+import { createHmac } from "node:crypto";
+import { getPrisma } from "@/lib/db";
+import { InfrastructureError, requireAuthSecret } from "@/lib/env";
 
 export class RateLimitError extends Error {
   statusCode = 429;
@@ -11,26 +11,56 @@ export class RateLimitError extends Error {
   }
 }
 
+/**
+ * A shared, atomic fixed-window limiter backed by PostgreSQL. This keeps
+ * authentication and API limits consistent across serverless instances without
+ * requiring a separate Redis service.
+ */
 export async function enforceRateLimit(key: string, points: number, durationSeconds: number) {
-  const limiter = new RateLimiterRedis({
-    storeClient: getRedisConnection(),
-    keyPrefix: "terravyr",
-    points,
-    duration: durationSeconds,
-  });
+  if (!Number.isInteger(points) || points < 1 || !Number.isInteger(durationSeconds) || durationSeconds < 1) {
+    throw new Error("Rate limit points and duration must be positive integers.");
+  }
+
+  const now = Date.now();
+  const durationMs = durationSeconds * 1000;
+  const windowStart = new Date(Math.floor(now / durationMs) * durationMs);
+  const windowEnd = new Date(windowStart.getTime() + durationMs);
+  const secret = requireAuthSecret();
+  const keyHash = createHmac("sha256", secret).update(key).digest("hex");
 
   try {
-    await withTimeout(limiter.consume(key), 1500, "Rate limit store timed out.");
-  } catch (error) {
-    if (typeof error === "object" && error && "msBeforeNext" in error) {
-      const retryAfterSeconds = Math.max(1, Math.ceil(Number(error.msBeforeNext) / 1000));
-      throw new RateLimitError(retryAfterSeconds);
+    const prisma = getPrisma();
+    const rows = await prisma.$queryRaw<Array<{ points: number }>>`
+      INSERT INTO "RateLimitWindow" ("key", "windowStart", "expiresAt", "points")
+      VALUES (${keyHash}, ${windowStart}, ${windowEnd}, 1)
+      ON CONFLICT ("key") DO UPDATE SET
+        "points" = CASE
+          WHEN "RateLimitWindow"."windowStart" = EXCLUDED."windowStart"
+            THEN "RateLimitWindow"."points" + 1
+          ELSE 1
+        END,
+        "windowStart" = EXCLUDED."windowStart",
+        "expiresAt" = EXCLUDED."expiresAt"
+      RETURNING "points"
+    `;
+    const consumed = Number(rows[0]?.points ?? 0);
+
+    if (consumed > points) {
+      throw new RateLimitError(Math.max(1, Math.ceil((windowEnd.getTime() - now) / 1000)));
     }
+
+    // Expired keys are harmless but should not accumulate indefinitely.
+    if (Math.random() < 0.01) {
+      void prisma.$executeRaw`DELETE FROM "RateLimitWindow" WHERE "expiresAt" < NOW() - INTERVAL '1 day'`
+        .catch(() => undefined);
+    }
+  } catch (error) {
+    if (error instanceof RateLimitError) throw error;
     if (isLoopbackRuntime()) {
       console.warn(`Rate limiter bypassed in local runtime: ${error instanceof Error ? error.message : String(error)}`);
       return;
     }
-    throw new InfrastructureError("Redis rate limit store", ["REDIS_URL"]);
+    throw new InfrastructureError("PostgreSQL rate limit store", ["DATABASE_URL"]);
   }
 }
 
@@ -42,19 +72,5 @@ function isLoopbackRuntime() {
     return ["localhost", "127.0.0.1", "::1", "0.0.0.0"].includes(hostname);
   } catch {
     return process.env.NODE_ENV !== "production";
-  }
-}
-
-async function withTimeout<T>(promise: Promise<T>, ms: number, message: string) {
-  let timeout: ReturnType<typeof setTimeout> | undefined;
-  try {
-    return await Promise.race<T>([
-      promise,
-      new Promise<T>((_, reject) => {
-        timeout = setTimeout(() => reject(new Error(message)), ms);
-      }),
-    ]);
-  } finally {
-    if (timeout) clearTimeout(timeout);
   }
 }
