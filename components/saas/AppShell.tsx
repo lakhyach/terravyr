@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import {
   AlertTriangle,
   BarChart3,
@@ -95,8 +96,9 @@ export async function AppShell({
       <DashboardLiveRefresh />
       <aside className="cinematic-side-rail absolute inset-y-0 left-0 z-40 hidden w-70 border-r border-zinc-200 text-zinc-950 lg:block">
         <div className="cinematic-side-rail-inner flex h-dvh min-h-0 flex-col px-6 py-5 relative z-10">
-          <Link href="/" className="text-3xl font-medium tracking-tighter text-green-950">
-            {brand.name}
+          <Link href="/" className="inline-flex items-center gap-2 text-3xl font-medium tracking-tighter text-green-950">
+            <Image src="/showcase/brand-symbol.svg" alt="" width={36} height={36} priority />
+            <span>{brand.name}</span>
           </Link>
           <p className="mt-2 max-w-47.5 text-[11px] font-medium leading-relaxed text-zinc-500">
             Evidence infrastructure for regenerative trade.

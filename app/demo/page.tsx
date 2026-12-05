@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Image from "next/image";
 import { DemoSandbox } from "@/components/saas/DemoSandbox";
 import { ArrowUpRight } from "lucide-react";
 import { PublicShell } from "@/components/saas/PublicPages";
@@ -38,18 +37,6 @@ export default function DemoPage() {
         ))}
       </div>
       <DemoSandbox />
-      <section className="mt-8 grid gap-6">
-        {[
-          ["Workspace overview", "/showcase/dashboard.svg"],
-          ["Evidence review", "/showcase/evidence-workflow.svg"],
-          ["Draft report export", "/showcase/export-reports.svg"],
-        ].map(([title, src]) => (
-          <figure key={src} className="overflow-hidden rounded-sm bg-white p-4 md:p-6">
-            <figcaption className="mb-4 text-sm font-semibold text-zinc-800">{title} · illustrative prototype screen</figcaption>
-            <Image src={src} alt={`${title}, an illustrative Terravyr prototype screen`} width={1280} height={800} loading="eager" unoptimized className="h-auto w-full rounded-sm" />
-          </figure>
-        ))}
-      </section>
       <section className="mt-8 rounded-sm bg-green-950 p-7 text-white">
         <p className="text-sm text-green-100/60">Safe evaluation</p>
         <h2 className="mt-4 text-3xl font-medium tracking-tighter">No live-data pilot is available yet.</h2>

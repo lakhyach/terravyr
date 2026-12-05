@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" fill="none">
+  <defs>
+    <linearGradient id="leaf" x1="177" y1="212" x2="340" y2="331" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d9f99d"/>
+      <stop offset="1" stop-color="#86efac"/>
+    </linearGradient>
+  </defs>
+  <path d="M250 303c-3-72 25-127 90-160-1 69-28 126-90 160Z" fill="url(#leaf)"/>
+  <path d="M250 303c3-58-19-99-73-125 2 55 23 100 73 125Z" fill="#bbf7d0"/>
+  <path d="M250 307V174M250 246l55-75M249 269l-48-70" stroke="#0b3b25" stroke-linecap="round" stroke-width="7"/>
+</svg>

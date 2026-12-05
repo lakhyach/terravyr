@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import Image from "next/image";
 import { brand } from "@/lib/brand";
 import { PageViewTracker } from "@/components/saas/PageViewTracker";
 import { GreenCardChromeLayer } from "@/components/visuals/GreenCardChromeLayer";
@@ -984,8 +985,9 @@ export function PublicShell({
     >
       <PageViewTracker surface={eyebrow} />
       <header className="fixed left-0 top-0 z-50 flex w-full items-center justify-between border-b border-white/10 bg-green-950/20 px-6 py-5 text-white backdrop-blur-md md:px-12">
-        <Link href="/" className="text-xl font-medium tracking-tighter">
-          {brand.name}
+        <Link href="/" className="inline-flex items-center gap-2 text-xl font-medium tracking-tighter">
+          <Image src="/showcase/brand-symbol.svg" alt="" width={28} height={28} priority />
+          <span>{brand.name}</span>
         </Link>
         <nav className="hidden items-center gap-7 text-xs font-bold uppercase tracking-[0.18em] text-white/65 lg:flex">
           {publicNav.map((item) => (
