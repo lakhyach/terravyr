@@ -17,14 +17,14 @@ test.describe("SEO and AI discovery surfaces", () => {
     const sitemap = await request.get("/sitemap.xml");
     expect(sitemap.status()).toBe(200);
     const sitemapText = await sitemap.text();
-    expect(sitemapText).toContain("https://terravyr.com/solutions/eudr-compliance-software");
-    expect(sitemapText).toContain("https://terravyr.com/llms.txt");
-    expect(sitemapText).toContain("https://terravyr.com/ai.txt");
+    expect(sitemapText).toContain("https://terravyr-showcase.vercel.app/solutions/eudr-compliance-software");
+    expect(sitemapText).toContain("https://terravyr-showcase.vercel.app/llms.txt");
+    expect(sitemapText).toContain("https://terravyr-showcase.vercel.app/ai.txt");
 
     const robots = await request.get("/robots.txt");
     expect(robots.status()).toBe(200);
     const robotsText = await robots.text();
-    expect(robotsText).toContain("Sitemap: https://terravyr.com/sitemap.xml");
+    expect(robotsText).toContain("Sitemap: https://terravyr-showcase.vercel.app/sitemap.xml");
     expect(robotsText).toContain("Disallow: /api");
 
     const manifest = await request.get("/manifest.webmanifest");

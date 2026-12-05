@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   title: "Terravyr — Supplier Evidence Workflow Prototype",
   description:
     "Explore illustrative supplier evidence screens for a portfolio prototype. The sample records are synthetic; no live compliance service or customer-data pilot is available.",
-  images: ["/showcase/dashboard.svg"],
+  images: ["/showcase/portfolio-cover.png"],
 });
 
 const walkthrough = [
