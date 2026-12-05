@@ -326,6 +326,7 @@ export default async function DDSHubPage() {
                         year: "numeric",
                         hour: "2-digit",
                         minute: "2-digit",
+                        timeZone: "UTC",
                       })}
                     </p>
                     {meta?.referenceNumber != null && (

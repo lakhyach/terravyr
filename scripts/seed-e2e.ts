@@ -23,6 +23,11 @@ async function main() {
     throw new Error(`Refusing to seed a non-local database: ${url.replace(/:[^:@]+@/, ":***@")}`);
   }
 
+  // E2E signup tests exercise the actual limiter. Reset only the isolated
+  // local test database between runs so repeated crawls do not throttle one
+  // another before the browser coverage starts.
+  await prisma.rateLimitWindow.deleteMany();
+
   let workspace = await prisma.workspace.findFirst({ where: { name: "Terravyr Audit" } });
   if (!workspace) {
     workspace = await prisma.workspace.create({

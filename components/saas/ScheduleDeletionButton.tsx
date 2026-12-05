@@ -24,7 +24,7 @@ export function ScheduleDeletionButton({
         className="rounded-sm border border-amber-300 bg-amber-50 px-4 py-3 text-xs font-bold uppercase tracking-wider text-amber-800"
       >
         Deletion scheduled for{" "}
-        {date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+        {date.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })}
       </div>
     );
   }

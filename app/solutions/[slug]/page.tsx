@@ -119,10 +119,10 @@ export default async function SolutionPage({
               Start workspace <ArrowUpRight className="size-4" />
             </Link>
             <Link
-              href="/signup"
+              href={`/contact?intent=${solution.slug}`}
               className="inline-flex items-center gap-2 rounded-full border border-green-700 px-5 py-3 text-xs font-black uppercase tracking-wider text-white transition-all hover:-translate-y-0.5"
             >
-              Book demo
+              Talk to our team
             </Link>
           </div>
         </div>

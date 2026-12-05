@@ -43,7 +43,7 @@ const WORKFLOW_DESCRIPTIONS: Record<WorkflowType, string> = {
 
 function formatDate(d: Date | null) {
   if (!d) return "—";
-  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
 }
 
 export default async function WorkflowsPage() {

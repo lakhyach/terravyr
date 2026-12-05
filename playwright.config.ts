@@ -17,9 +17,11 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: "npm run preview",
+    command: process.env.PLAYWRIGHT_DEV_SERVER === "true"
+      ? "npm run dev -- --hostname 127.0.0.1 --port 3002"
+      : "npm run preview",
     url: baseURL,
-    env: { ENV_FILE: ".env.e2e.local", PORT: "3002", HOST: "127.0.0.1" },
+    env: { ...process.env, ENV_FILE: ".env.e2e.local", PORT: "3002", HOST: "127.0.0.1" },
     reuseExistingServer: false,
     timeout: 120_000,
   },

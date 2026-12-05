@@ -460,7 +460,7 @@ export default async function DashboardPage() {
             {data.activity.slice(0, 8).map((event, index) => (
               <div key={`${event.action}-${index}`} className="flex justify-between border-t border-zinc-100 pt-4 text-sm font-medium">
                 <span>{humanizeAction(event.action)}</span>
-                <span className="text-zinc-300">{new Date(event.time).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}</span>
+                <span className="text-zinc-300">{new Date(event.time).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })}</span>
               </div>
             ))}
             {!data.activity.length && (

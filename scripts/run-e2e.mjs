@@ -68,7 +68,7 @@ function checkPort(url, label) {
     socket.once("close", () => undefined);
   }).then((ok) => {
     if (!ok) {
-      console.error(`${label} is not reachable. Start the isolated E2E services with: docker compose up -d postgres redis`);
+      console.error(`${label} is not reachable. Start the isolated E2E PostgreSQL service before running browser tests.`);
       process.exitCode = 1;
     }
     return ok;
@@ -86,7 +86,6 @@ function run(label, args, env = process.env) {
 }
 
 const dbUrl = parseLocalUrl("DATABASE_URL", ["postgres:", "postgresql:"]);
-const redisUrl = parseLocalUrl("REDIS_URL", ["redis:", "rediss:"]);
 requireLoopbackHttpUrl("APP_URL");
 requireLoopbackHttpUrl("NEXT_PUBLIC_APP_URL");
 const baseUrl = new URL(process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3002");
@@ -97,13 +96,16 @@ if (!["localhost", "127.0.0.1", "::1", "[::1]"].includes(baseUrl.hostname)) {
 
 run("Validate isolated E2E environment", ["scripts/validate-env.mjs", "--file", ".env.e2e.local", "--profile", "e2e"]);
 
-const servicesReady = await Promise.all([checkPort(dbUrl, "E2E PostgreSQL"), checkPort(redisUrl, "E2E Redis")]);
+const servicesReady = await Promise.all([checkPort(dbUrl, "E2E PostgreSQL")]);
 if (!servicesReady.every(Boolean)) process.exit(1);
 
 const childEnv = {
   ...process.env,
   ...e2eEnv,
-  NODE_ENV: "production",
+  // Exercise the PostgreSQL-backed free deployment path; Redis is optional.
+  REDIS_URL: "",
+  NODE_ENV: process.env.PLAYWRIGHT_DEV_SERVER === "true" ? "development" : "production",
+  EMAIL_SENDER_VERIFIED: "true",
   ENV_FILE: ".env.e2e.local",
   DOTENV_CONFIG_PATH: ".env.e2e.local",
   PLAYWRIGHT_BASE_URL: baseUrl.origin,
@@ -116,4 +118,4 @@ for (const key of Object.keys(childEnv)) {
 
 run("Apply local E2E database migrations", ["node_modules/prisma/build/index.js", "migrate", "deploy"], childEnv);
 run("Seed the local E2E workspace", ["node_modules/tsx/dist/cli.mjs", "scripts/seed-e2e.ts"], childEnv);
-run("Run Playwright E2E flows", ["node_modules/@playwright/test/cli.js", "test"], childEnv);
+run("Run Playwright E2E flows", ["node_modules/@playwright/test/cli.js", "test", ...process.argv.slice(2)], childEnv);

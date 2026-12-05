@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { GreenCardChromeLayer } from "@/components/visuals/GreenCardChromeLayer";
 import { CookieConsent } from "@/components/saas/CookieConsent";
 import { jsonLdMarkup, organizationJsonLd, seoKeywords, siteUrl, softwareApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
 import "./globals.css";
@@ -96,7 +95,6 @@ export default function RootLayout({
         />
         {children}
         <CookieConsent />
-        <GreenCardChromeLayer scope="app" />
       </body>
     </html>
   );

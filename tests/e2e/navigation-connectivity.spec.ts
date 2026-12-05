@@ -30,9 +30,12 @@ async function dismissCookieBanner(page: import("@playwright/test").Page) {
 }
 
 test.describe("navigation connectivity", () => {
-  test("landing page clickable surfaces route to real destinations", async ({ page }) => {
+  test("public page clickable surfaces route to real destinations", async ({ page }) => {
     test.setTimeout(120_000);
-    await page.goto("/", { waitUntil: "networkidle" });
+    // `/` is intentionally reserved for workspace sign-in; use the public
+    // overview page to audit the marketing navigation and its destinations.
+    await page.goto("/about", { waitUntil: "domcontentloaded" });
+    await expect(page.getByRole("heading", { level: 1 }).first()).toBeVisible();
     for (let y = 0; y <= 9000; y += 900) {
       await page.evaluate((scrollY) => window.scrollTo(0, scrollY), y);
       await page.waitForTimeout(60);
@@ -72,27 +75,27 @@ test.describe("navigation connectivity", () => {
     expect(audit.orphanPointerSurfaces).toEqual([]);
 
     const uniqueAnchors = [...new Map(audit.anchors.map((anchor) => [anchor.href, anchor])).values()];
-    for (const anchor of uniqueAnchors) {
+    const destinationFailures: string[] = [];
+    await Promise.all(uniqueAnchors.map(async (anchor) => {
       const href = anchor.href!;
-      if (href.startsWith("mailto:")) continue;
+      if (href.startsWith("mailto:")) return;
       if (href.startsWith("#")) {
         await expect(page.locator(href), `hash target ${href}`).toHaveCount(1);
-        continue;
+        return;
       }
-      if (/^https?:\/\//.test(href)) continue;
-      if (protectedRoutes.has(href.split("?")[0])) continue;
-      const response = await page.request.get(href, { maxRedirects: 0 });
-      expect(internalRouteOkStatuses.has(response.status()), `${href} returned ${response.status()}`).toBeTruthy();
-    }
+      if (/^https?:\/\//.test(href)) return;
+      if (protectedRoutes.has(href.split("?")[0])) return;
+      const response = await page.request.get(href, { maxRedirects: 0, timeout: 20_000 });
+      if (!internalRouteOkStatuses.has(response.status())) destinationFailures.push(`${href} returned ${response.status()}`);
+    }));
+    expect(destinationFailures).toEqual([]);
 
-    await page.getByRole("button", { name: "MENU" }).click();
-    const siteNavigation = page.getByLabel("Site navigation");
-    await expect(siteNavigation.getByRole("link", { name: /About Us/i })).toHaveAttribute("href", "/about");
-    await expect(siteNavigation.getByRole("link", { name: /Our Services/i })).toHaveAttribute("href", "/services");
-    await expect(siteNavigation.getByRole("link", { name: /Case Studies/i })).toHaveAttribute("href", "/case-studies");
-    await expect(siteNavigation.getByRole("link", { name: /Journal/i })).toHaveAttribute("href", "/journal");
-    await siteNavigation.getByRole("link", { name: /About Us/i }).click();
-    await page.waitForURL(/\/about$/);
+    const siteNavigation = page.locator("header nav");
+    await expect(siteNavigation.getByRole("link", { name: "Workflow scenarios" })).toHaveAttribute("href", "/case-studies");
+    await expect(siteNavigation.getByRole("link", { name: "Product notes" })).toHaveAttribute("href", "/docs");
+    await expect(siteNavigation.getByRole("link", { name: "Source" })).toHaveAttribute("href", "https://github.com/lakhyach/terravyr");
+    await siteNavigation.getByRole("link", { name: "Workflow scenarios" }).click();
+    await page.waitForURL(/\/case-studies$/);
   });
 
   test("dashboard metric cards and mobile nav connect to product workflows", async ({ page }) => {

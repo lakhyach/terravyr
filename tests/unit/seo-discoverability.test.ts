@@ -73,9 +73,9 @@ describe("sitemap and robots consistency", () => {
     expect(new Set(urls).size).toBe(urls.length);
   });
 
-  it("lists the walkthrough, not redirecting home aliases", () => {
+  it("lists canonical public routes, not retired or redirecting aliases", () => {
     const paths = entries.map((entry) => entry.url.replace(siteUrl, ""));
-    expect(paths).toContain("/demo");
+    expect(paths).not.toContain("/demo");
     expect(paths).not.toContain("");
     expect(paths).not.toContain("/");
     expect(paths).not.toContain("/journal");

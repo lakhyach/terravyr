@@ -48,7 +48,7 @@ function formatDueDate(dueAt: Date | null): { label: string; urgent: boolean } {
   if (hours < 0) return { label: "Overdue", urgent: true };
   if (hours < 24) return { label: `Due in ${Math.ceil(hours)}h`, urgent: true };
   if (hours < 72) return { label: `Due in ${Math.ceil(hours / 24)} days`, urgent: false };
-  return { label: dueAt.toLocaleDateString("en-GB", { day: "2-digit", month: "short" }), urgent: false };
+  return { label: dueAt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", timeZone: "UTC" }), urgent: false };
 }
 
 export default async function WorkflowInboxPage() {

@@ -15,7 +15,7 @@ const PUBLIC_ROUTES = [
   "/privacy", "/terms", "/dpa",
 ];
 
-const AUTH_ROUTES = [
+const AUTH_ROUTES = process.env.E2E_CRAWL_ROUTES?.split(",").filter(Boolean) ?? [
   "/dashboard", "/suppliers", "/plots", "/plots/map", "/evidence", "/intelligence",
   "/reports", "/activity", "/developers", "/billing", "/admin", "/risk",
   "/workflows", "/workflows/inbox", "/workspace", "/members", "/notifications",

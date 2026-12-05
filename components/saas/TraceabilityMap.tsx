@@ -79,8 +79,20 @@ export function TraceabilityMap({ plots, suppliers, height = "600px" }: Traceabi
           attributionControl: false,
         }) as unknown as MapLibreMap;
 
+        let hasLoaded = false;
+        map.on("error", () => {
+          // A failed style/tile provider should leave users with the plot list,
+          // not an infinite loading state. Ignore recoverable tile errors after
+          // the base map has rendered.
+          if (isMounted && !hasLoaded) {
+            setMapError("Map data is temporarily unavailable. Showing the plot list is still possible.");
+          }
+        });
+
         map.on("load", () => {
           if (!isMounted) return;
+          hasLoaded = true;
+          setMapError(null);
           setMapLoaded(true);
 
           // Build GeoJSON from plots
@@ -188,10 +200,14 @@ export function TraceabilityMap({ plots, suppliers, height = "600px" }: Traceabi
       }
     }
 
-    initMap();
+    // Let React finish hydrating this client boundary before MapLibre mutates
+    // the map container's DOM. The short delay avoids a production-only race
+    // where the canvas/controls are inserted while React is still reconciling.
+    const initTimer = window.setTimeout(() => void initMap(), 100);
 
     return () => {
       isMounted = false;
+      window.clearTimeout(initTimer);
       mapRef.current?.remove();
       mapRef.current = null;
     };

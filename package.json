@@ -34,7 +34,7 @@
     "test:ci": "npm run test:unit && npm run test:e2e:ci",
     "test:unit": "vitest run",
     "test:e2e": "node scripts/run-e2e.mjs",
-    "test:e2e:ci": "playwright test tests/e2e/public-production-smoke.spec.ts tests/e2e/seo-discovery.spec.ts tests/e2e/navigation-connectivity.spec.ts tests/e2e/entitlements.spec.ts tests/e2e/app-entry.spec.ts",
+    "test:e2e:ci": "node scripts/run-e2e.mjs tests/e2e/public-production-smoke.spec.ts tests/e2e/seo-discovery.spec.ts tests/e2e/navigation-connectivity.spec.ts tests/e2e/entitlements.spec.ts tests/e2e/app-entry.spec.ts",
     "stripe:webhook": "stripe listen --forward-to localhost:3000/api/webhooks/stripe"
   },
   "overrides": {

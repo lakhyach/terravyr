@@ -34,23 +34,25 @@ test.describe("SEO and AI discovery surfaces", () => {
 
     const llms = await request.get("/llms.txt");
     expect(llms.status()).toBe(200);
-    expect(await llms.text()).toContain("AI-powered evidence infrastructure");
+    const llmsText = await llms.text();
+    expect(llmsText).toContain("Supplier evidence workspace for agri-food supply chains.");
+    expect(llmsText).toContain("not a certified compliance service");
 
     const ai = await request.get("/ai.txt");
     expect(ai.status()).toBe(200);
     expect(await ai.text()).toContain("Terravyr AI Search Brief");
   });
 
-  test("solution pages connect to signup, demo, and FAQ structured data", async ({ page }) => {
+  test("solution pages connect to signup, contact, and FAQ structured data", async ({ page }) => {
     await page.goto("/solutions/ai-evidence-extraction", { waitUntil: "domcontentloaded" });
     await expect(page.locator("body")).toContainText("AI evidence extraction");
     await expect(page.getByRole("link", { name: /Start workspace/i })).toHaveAttribute(
       "href",
       "/signup?intent=ai-evidence-extraction",
     );
-    await expect(page.getByRole("link", { name: /Book demo/i })).toHaveAttribute(
+    await expect(page.getByRole("link", { name: /Talk to our team/i })).toHaveAttribute(
       "href",
-      "/demo?intent=ai-evidence-extraction",
+      "/contact?intent=ai-evidence-extraction",
     );
 
     const jsonLd = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>

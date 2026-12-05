@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 function formatDate(value?: Date | null) {
-  return value ? value.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }) : "Not recorded";
+  return value ? value.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" }) : "Not recorded";
 }
 
 export default async function AccountPage() {

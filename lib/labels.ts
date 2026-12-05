@@ -173,7 +173,7 @@ export function confidenceLabel(pct: number | null | undefined): string {
 export function formatDate(date: Date | string | null | undefined): string {
   if (!date) return "—";
   const d = date instanceof Date ? date : new Date(date);
-  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
+  return d.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric", timeZone: "UTC" });
 }
 
 export function formatDateTime(date: Date | string | null | undefined): string {
@@ -182,5 +182,6 @@ export function formatDateTime(date: Date | string | null | undefined): string {
   return d.toLocaleString("en-GB", {
     day: "2-digit", month: "short", year: "numeric",
     hour: "2-digit", minute: "2-digit",
+    timeZone: "UTC",
   });
 }

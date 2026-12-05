@@ -3,7 +3,6 @@ import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import Image from "next/image";
 import { brand } from "@/lib/brand";
 import { PageViewTracker } from "@/components/saas/PageViewTracker";
-import { GreenCardChromeLayer } from "@/components/visuals/GreenCardChromeLayer";
 
 const publicNav = [
   { label: "Workflow scenarios", href: "/case-studies" },
@@ -983,12 +982,12 @@ export function PublicShell({
       data-surface={eyebrow.trim().toLowerCase()}
     >
       <PageViewTracker surface={eyebrow} />
-      <header className="fixed left-0 top-0 z-50 flex w-full items-center justify-between border-b border-white/10 bg-green-950/20 px-6 py-5 text-white backdrop-blur-md md:px-12">
+      <header className="fixed left-0 top-0 z-50 flex w-full flex-wrap items-center justify-between border-b border-white/10 bg-green-950/20 px-6 py-4 text-white backdrop-blur-md md:px-12 md:py-5">
         <Link href="/" className="inline-flex items-center gap-2 text-xl font-medium tracking-tighter">
           <Image src="/showcase/brand-symbol.svg" alt="" width={28} height={28} priority />
           <span>{brand.name}</span>
         </Link>
-        <nav className="hidden items-center gap-7 text-xs font-bold uppercase tracking-[0.18em] text-white/65 lg:flex">
+        <nav className="order-3 flex w-full items-center justify-center gap-5 border-t border-white/10 pt-3 text-[10px] font-bold uppercase tracking-[0.12em] text-white/70 lg:order-none lg:w-auto lg:gap-7 lg:border-0 lg:pt-0 lg:text-xs lg:tracking-[0.18em]">
           {publicNav.map((item) => (
             <Link key={item.href} href={item.href} className="transition hover:text-white">
               {item.label}
@@ -1055,7 +1054,6 @@ export function PublicShell({
           Open Workspace <ArrowUpRight className="size-4" />
         </Link>
       </footer>
-      <GreenCardChromeLayer scope="public" />
     </main>
   );
 }

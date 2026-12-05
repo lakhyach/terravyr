@@ -56,7 +56,7 @@ function apiErrorMessage(data: unknown, fallback: string) {
 function formatTimestamp(iso: string) {
   if (!iso || iso === "Never") return "Never";
   try {
-    return new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+    return new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" });
   } catch {
     return iso;
   }

@@ -90,7 +90,7 @@ export default async function AdminPage() {
                 <span className="text-zinc-300 md:col-span-2">{String(index + 1).padStart(2, "0")}</span>
                 <span className="md:col-span-7">{humanizeAction(event.action)}</span>
                 <span className="text-right text-zinc-400 md:col-span-3">
-                  {new Date(event.time).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })}
+                  {new Date(event.time).toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric", timeZone: "UTC" })}
                 </span>
               </div>
             ))}
