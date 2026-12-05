@@ -1,6 +1,6 @@
 # Terravyr
 
-![Terravyr portfolio prototype dashboard](docs/images/screenshots/dashboard.svg)
+![Terravyr portfolio preview cover](public/showcase/portfolio-cover.png)
 
 **A portfolio-stage prototype exploring supplier traceability and evidence review workflows for agri-food supply chains.**
 
