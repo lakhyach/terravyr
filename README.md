@@ -6,6 +6,12 @@
 
 > **Deployment readiness:** the live domain now opens the application sign-in. Production account creation still depends on a reachable rate-limit store and a verified email sender. Terravyr is not a certified compliance service; customers must validate records and outputs before regulatory use.
 
+## Portfolio preview
+
+![Terravyr evidence review demo preview](docs/images/portfolio-preview.png)
+
+*Preview from the portfolio demo using synthetic data; this is a prototype interface, not a certified compliance service.*
+
 ## What it explores
 
 Terravyr includes supplier records, production plots, evidence documents, review workflows, risk/readiness views, reporting, and AI-assisted extraction.
