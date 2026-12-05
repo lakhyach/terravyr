@@ -1,88 +1,30 @@
-# Recommended GitHub Repository Configuration
+# GitHub repository profile
 
-## Topics
+This file records the public repository details so the GitHub page and README describe the app that is actually deployed.
 
-Add these topics to the repository for maximum discoverability:
+## Repository metadata
 
-```
-eudr
-deforestation
-supply-chain
-sustainability
-climate-tech
-scope-3
-agriculture
-compliance
-saas
-nextjs
-typescript
-prisma
-postgresql
-ai
-openai
-stripe
-playwright
-```
+- **Repository:** [github.com/lakhyach/terravyr](https://github.com/lakhyach/terravyr)
+- **Default branch:** `main`
+- **Homepage:** [terravyr-showcase.vercel.app](https://terravyr-showcase.vercel.app)
+- **Description:** `Supplier evidence workspace prototype for agri-food supply chains, traceability, document review, and AI-assisted extraction.`
+- **Topics:** `agri-food`, `supply-chain`, `traceability`, `sustainability`, `climate-tech`, `eudr`, `scope-3`, `nextjs`, `typescript`, `postgresql`, `prisma`, `playwright`, `ai`
 
-## Description
+Keep the public About details aligned with the README. Do not claim active paid billing, customer traction, official regulatory submission, or certification.
 
-```
-AI-powered evidence infrastructure for deforestation-free sourcing, EUDR compliance, and Scope 3 reporting. Full-stack SaaS with AI extraction, PDF audit packs, multi-provider billing, and enterprise RBAC.
-```
+## Repository images
 
-## Website
+The screenshots in [`docs/images/screenshots`](images/screenshots/README.md) are captures of the current app using isolated synthetic E2E data. Use these when describing the real interface. The older SVG screen concepts are stored separately in [`docs/images/illustrations`](images/illustrations/README.md) and are not product screenshots.
 
-```
-https://terravyr.com
-```
+For the GitHub social preview, use the branded [`images/social-preview.svg`](images/social-preview.svg) artwork, converted to a 1280 × 640 PNG before uploading it through the repository’s Social preview setting. Keep the repository’s deployed link in the homepage field.
 
-## Social Preview Image
+## Safe repository settings
 
-Use `docs/images/terravyr-hero-banner.svg` converted to PNG (1280×640).
+- Keep `.env*`, test auth state, database dumps, and customer data out of Git.
+- Store deploy-time secrets in Vercel, not GitHub files or Actions logs.
+- Require CI checks before merging when branch protection is available for the account plan.
+- For issues and pull requests, describe sample records as synthetic and avoid inviting users to submit confidential supplier documents.
 
-## Branch Protection (main)
+## License and visibility
 
-Recommended settings for `main`:
-
-- Require pull request reviews before merging (1 reviewer)
-- Require status checks to pass before merging:
-  - `verify` (CI job)
-- Require branches to be up to date before merging
-- Restrict who can push to matching branches
-
-## Labels
-
-Recommended GitHub labels:
-
-| Label | Colour | Description |
-|---|---|---|
-| `bug` | #d73a4a | Something isn't working |
-| `enhancement` | #0075ca | New feature or request |
-| `documentation` | #0075ca | Documentation improvements |
-| `security` | #e11d48 | Security issue or fix |
-| `eudr` | #14532d | EUDR compliance related |
-| `compliance` | #166534 | Compliance feature |
-| `billing` | #7c3aed | Billing / subscription |
-| `ai` | #f59e0b | AI extraction / ML |
-| `triage` | #e4e669 | Needs assessment |
-| `good first issue` | #7057ff | Good for newcomers |
-| `help wanted` | #008672 | Extra attention needed |
-| `wontfix` | #ffffff | Won't be worked on |
-| `duplicate` | #cfd3d7 | Already exists |
-
-## Environments
-
-Recommended GitHub environments:
-
-- `production` — protected, requires approval, linked to main branch
-- `staging` — auto-deploy from main
-- `preview` — auto-deploy from PRs
-
-## Secrets
-
-Store these in GitHub Secrets for CI:
-
-- `DATABASE_URL` (test database)
-- `OPENAI_API_KEY` (test key)
-- `STRIPE_SECRET_KEY` (test mode)
-- `STRIPE_WEBHOOK_SECRET` (test mode)
+The repository is public for portfolio review. It has no open-source license; public availability does not grant reuse rights. Keep the proprietary notice in the README unless the owner explicitly changes the licensing decision.

@@ -13,8 +13,8 @@
  *
  * Environment:
  *   DEMO_BASE_URL    - Base URL of running app (default: http://localhost:3000)
- *   DEMO_USER_EMAIL  - Demo user email (default: demo@terravyr.com)
- *   DEMO_USER_PWD    - Demo user password (default: DemoPassword1!)
+ *   DEMO_USER_EMAIL  - Local synthetic user (default: sarah.mensah@greenleafcoffee.com)
+ *   DEMO_USER_PWD    - Local seed password (default: SecurePass2026!)
  */
 
 import { chromium, type Page, type Browser, type BrowserContext } from "playwright";
@@ -22,9 +22,14 @@ import path from "path";
 import fs from "fs";
 
 const BASE_URL = process.env.DEMO_BASE_URL ?? "http://localhost:3000";
-const EMAIL = process.env.DEMO_USER_EMAIL ?? "demo@terravyr.com";
-const PASSWORD = process.env.DEMO_USER_PWD ?? "DemoPassword1!";
+const EMAIL = process.env.DEMO_USER_EMAIL ?? "sarah.mensah@greenleafcoffee.com";
+const PASSWORD = process.env.DEMO_USER_PWD ?? "SecurePass2026!";
 const OUTPUT_DIR = path.join(process.cwd(), "docs", "assets", "demo");
+
+const captureOrigin = new URL(BASE_URL);
+if (captureOrigin.protocol !== "http:" || !["localhost", "127.0.0.1", "[::1]"].includes(captureOrigin.hostname)) {
+  throw new Error("Demo recordings are restricted to a local HTTP server; hosted applications are never used.");
+}
 
 fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 

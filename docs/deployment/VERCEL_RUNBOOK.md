@@ -1,34 +1,68 @@
-# Terravyr Vercel deployment runbook
+# Terravyr deployment runbook
 
-**Last checked:** 4 December 2026. This records the public showcase state and the remaining gates for an operational service.
+**Last verified:** 5 December 2026<br>
+**Production URL:** [https://terravyr-showcase.vercel.app](https://terravyr-showcase.vercel.app)<br>
+**GitHub source:** [lakhyach/terravyr](https://github.com/lakhyach/terravyr), production branch `main`<br>
+**Vercel project:** `terravyr-showcase`
 
-## Portfolio showcase
+## Live deployment
 
-- GitHub source: [lakhyach/terravyr](https://github.com/lakhyach/terravyr), connected to Vercel production branch `main`.
-- Vercel project: `terravyr-showcase` (`prj_Tf7i45opTkvqjgFzyVmCsoeb9kWJ`), public alias: [terravyr-showcase.vercel.app](https://terravyr-showcase.vercel.app).
-- The project builds with Prisma client generation enabled. Commit `4462cd6` completed with status `READY`; `/`, `/demo`, and `/cookies` returned HTTP 200, with the root resolving to the walkthrough. The shared page metadata uses the Vercel preview domain.
-- The portfolio scope is a read-only prototype walkthrough. Screens and records are illustrative; no signup, live customer data, regulatory filing, or operational workflow is offered.
-- `NEXT_PUBLIC_SITE_URL` sets canonical and social metadata. It defaults to `https://terravyr-showcase.vercel.app`; local development can set it to `http://localhost:3000`.
-- Optional analytics are disabled by default. Keep `NEXT_PUBLIC_ANALYTICS_ENABLED=false` on the portfolio deployment; enabling it requires a configured analytics/data destination and corresponding notice.
+- The production Vercel project is connected to the GitHub repository and deploys from `main`.
+- The root opens the original application sign-in page. `/demo` is retired and redirects into the app; it no longer serves the portfolio demo.
+- A production build from the current app commit completed with Vercel state `READY`.
+- A read-only browser crawl checked 30 public routes and 26 protected routes. Public routes loaded; protected routes redirected anonymous visitors to sign-in; no uncaught browser page errors were found.
+- The maintained local E2E suite passed 84 desktop/mobile checks against isolated PostgreSQL with synthetic accounts. It covers signup/sign-in, navigation, health, SEO, and plan entitlements; it does not write to production.
+- `/api/health` returned HTTP 200. The application, PostgreSQL, migrations, Groq, object storage, SendGrid email, and observability checks were healthy.
 
-## Real-user service readiness
+## Configured services and limits
 
-The public showcase does not have production backend services configured. Do not enable authenticated workflows until the following are completed:
+| Area | Current production state |
+| --- | --- |
+| Database | Managed PostgreSQL is connected and migration tables are present. |
+| Rate limits and AI jobs | Redis is optional and disabled. PostgreSQL-backed fallbacks are active. |
+| AI | Groq is configured and health-checked. |
+| Evidence storage | S3-compatible object storage is configured and health-checked. |
+| Email | SendGrid API is configured; the single sender `lakhya.support@gmail.com` is verified. |
+| Monitoring | Sentry and PostHog configuration is present and health-checked. |
+| Billing | Checkout is intentionally disabled until live plans, credentials, and provider webhooks are verified. |
+| Email event callbacks | SendGrid event-webhook signature verification is not enabled until `SENDGRID_EVENT_WEBHOOK_PUBLIC_KEY` is configured. |
 
-1. **Database and migration history:** Provision a dedicated Postgres database, backup it, resolve the migration baseline, apply migrations, and verify the final schema. Do not run migrations against the existing database with unresolved migration history.
-2. **Redis and worker:** Provision a dedicated Redis-compatible service, pass read/write checks, and run the persistent BullMQ worker outside Vercel functions.
-3. **Cron:** Configure a scheduled caller for protected `/api/cron/*` routes and verify job retries and authorization.
-4. **Payments:** Choose one provider and configure verified live credentials, plans, and signed webhook handling. Existing provider probes failed; checkout must stay disabled.
-5. **Email and domain:** Verify the sending domain, SPF, DKIM and DMARC. The `terravyr.com` domain is parked and must not be used as the production app or sender domain.
-6. **Security and user flows:** Run the isolated end-to-end suite against dedicated services and verify signup, email verification/reset, tenant isolation, uploads, exports, webhooks, queues, backups, and restore.
-7. **Release checks:** Add only verified secrets to the hosting secret store, then repeat environment validation, integration probes, smoke checks, and deployment review.
+Health checks do not prove successful delivery to every recipient, restore from backup, or scheduled job execution. Verify those operational paths before a commercial launch.
 
-The current Vercel showcase intentionally has no database, Redis, payment, or email secrets. The organization’s free Supabase project limit was reached; other apps’ existing resources must not be reused. Paid service provisioning remains paused until a monthly spend limit is set.
+The production browser crawl is anonymous and read-only. A cross-session local test confirms that SSE events reach the other session, but the dashboard KPI did not reliably update until a full page refresh. Do not describe live dashboard synchronization as verified until this is corrected and retested.
 
-## Build behavior
+## Tester guidance
 
-`npm run build` runs `prisma generate` before the production Next.js build. `package.json` pins install-script approvals to the reviewed Prisma engine and CLI versions; optional dependency install scripts remain blocked. Keep approvals version-pinned and review them when Prisma is upgraded.
+- Create an account through the live sign-up flow and test with synthetic or redacted information only.
+- Account and workspace routes require sign-in. Anonymous requests should redirect to `/signin`.
+- Do not use sample records, readiness scores, or generated reports as customer evidence or regulatory submissions.
+- The product is an early-stage workspace, not a certified compliance service. Privacy and terms pages are drafts and need review before processing real personal or supplier-confidential data.
 
-## Commercial readiness
+## Deployment workflow
 
-Vercel Hobby is being used for this personal portfolio preview. Review current provider plan terms and costs before commercial launch or any paid infrastructure provisioning.
+1. Keep `.env*` production files, credentials, and user data out of Git. Store production values in Vercel environment variables.
+2. Run lint, unit tests, build, isolated browser tests, and the secret scanner locally or in CI.
+3. Push a reviewed commit to `main`; Vercel builds the Git revision and aliases a successful production deployment to `terravyr-showcase.vercel.app`.
+4. Confirm the deployment state is `READY`, check the root and `/api/health`, and inspect the public and protected route entry behavior.
+5. Review Vercel logs and the service-specific health results after changes to configuration or providers.
+
+## Local checks
+
+```bash
+npm run lint
+npm run test:unit
+npm run build
+npm run test:e2e:ci
+npm run env:validate:production
+npm run security:secrets
+```
+
+The E2E runner only permits loopback service URLs and uses an isolated local database. Never point it at production.
+
+## Remaining launch gates
+
+- Configure and verify live plans, pricing, and signed webhooks before enabling checkout.
+- Configure the SendGrid event-webhook public key if delivery/bounce event processing is enabled.
+- Verify scheduled jobs and backup/restore drills with an operational runbook and alert ownership.
+- Complete privacy, terms, DPA, retention, and deletion review before using live personal or commercially sensitive records.
+- Validate the product with design partners; there is no verified customer adoption or regulatory acceptance represented here.

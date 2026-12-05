@@ -1,45 +1,20 @@
-# Demo Assets
+# Local-only product recordings
 
-This directory contains screen recordings and GIFs of key Terravyr product flows.
+No recordings are committed here. The capture script can make temporary WebM recordings of app routes using locally seeded synthetic records. Those are QA materials, not customer case studies, proof of live usage, or regulatory evidence. The current static screenshots used by the README are in [`../../images/screenshots`](../../images/screenshots/README.md).
 
-## Available Demos
+## Recreate recordings safely
 
-| File | Description |
-|------|-------------|
-| `01-dashboard.webm` | Dashboard overview with compliance metrics |
-| `02-supplier-workflow.webm` | Supplier onboarding and evidence review |
-| `03-evidence-ai-extraction.webm` | AI-powered evidence extraction |
-| `04-compliance-dashboard.webm` | Live compliance scoring |
-| `05-audit-pack.webm` | Audit-ready report generation |
-| `06-admin-billing.webm` | Admin and billing management |
+The scripts only support loopback development. `seed-demo.mjs` refuses database URLs that do not use `localhost` or `127.0.0.1`, and `capture-demos.ts` refuses non-local app URLs.
 
-## Capturing Demos
+1. Start local PostgreSQL/Redis with Docker Compose and configure `.env.local` with local-only values.
+2. Run `npm run dev` in one terminal.
+3. In another terminal, seed the synthetic workspace and capture the routes:
 
-1. Start the dev server with demo data:
    ```bash
-   npm run dev
    node scripts/seed-demo.mjs
-   ```
-
-2. Run the capture script:
-   ```bash
    npx tsx scripts/capture-demos.ts
    ```
 
-3. Convert to GIF for README use:
-   ```bash
-   # Install ffmpeg if not available
-   # macOS: brew install ffmpeg
-   # Ubuntu: apt install ffmpeg
+4. The seeded sample login is `sarah.mensah@greenleafcoffee.com` with password `SecurePass2026!`. It is a local synthetic account; never use it on a hosted app.
 
-   ffmpeg -i 01-dashboard.webm -vf "fps=8,scale=1200:-1:flags=lanczos" \
-     -gifflags +transdiff 01-dashboard.gif
-   ```
-
-## Environment Variables
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `DEMO_BASE_URL` | `http://localhost:3000` | Base URL of running app |
-| `DEMO_USER_EMAIL` | `demo@terravyr.com` | Demo user email |
-| `DEMO_USER_PWD` | `DemoPassword1!` | Demo user password |
+The capture script writes WebM files into this directory. Generated WebM and GIF files are ignored by Git so local QA output does not clutter the repository.

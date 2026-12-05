@@ -118,4 +118,5 @@ for (const key of Object.keys(childEnv)) {
 
 run("Apply local E2E database migrations", ["node_modules/prisma/build/index.js", "migrate", "deploy"], childEnv);
 run("Seed the local E2E workspace", ["node_modules/tsx/dist/cli.mjs", "scripts/seed-e2e.ts"], childEnv);
+run("Seed additional local synthetic workflows", ["scripts/seed-demo.mjs"], childEnv);
 run("Run Playwright E2E flows", ["node_modules/@playwright/test/cli.js", "test", ...process.argv.slice(2)], childEnv);

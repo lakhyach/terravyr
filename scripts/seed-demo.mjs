@@ -1,7 +1,7 @@
 /**
- * Terravyr Production Seed Script
+ * Terravyr local synthetic-data seed script
  *
- * Creates two realistic customer accounts:
+ * Creates two fictional sample workspaces:
  *  - Account A: GreenLeaf Coffee Co. (Free Trial — small coffee exporter)
  *  - Account B: ForestGuard Solutions (Paid Growth — enterprise customer)
  *
@@ -18,6 +18,16 @@ dotenv.config({ path: ".env.local" });
 
 const DATABASE_URL = process.env.DATABASE_URL;
 if (!DATABASE_URL) throw new Error("DATABASE_URL not set in .env.local");
+
+let databaseHost;
+try {
+  databaseHost = new URL(DATABASE_URL).hostname;
+} catch {
+  throw new Error("DATABASE_URL must be a valid local PostgreSQL URL.");
+}
+if (!["localhost", "127.0.0.1", "::1"].includes(databaseHost)) {
+  throw new Error("Refusing to seed a hosted database. This script is for isolated local development only.");
+}
 
 const adapter = new PrismaPg({ connectionString: DATABASE_URL, max: 2 });
 const prisma = new PrismaClient({ adapter });
@@ -824,7 +834,7 @@ function generateExtractionData(supplier) {
 
 // ─── Main ─────────────────────────────────────────────────────────────────────
 console.log("═".repeat(60));
-console.log("Terravyr Production Seed Script");
+console.log("Terravyr Local Synthetic Data Seed");
 console.log("═".repeat(60));
 
 try {

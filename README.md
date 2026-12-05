@@ -1,39 +1,64 @@
 # Terravyr
 
-**Terravyr is a supplier evidence workspace for agri-food supply chains.**
+Terravyr is an early-stage supplier evidence workspace for agri-food supply chains. It brings supplier records, plot data, evidence documents, review tasks, AI-assisted extraction, and report workflows into one workspace.
 
-[Open the app](https://terravyr-showcase.vercel.app) · [GitHub repository](https://github.com/lakhyach/terravyr) · [Deployment status](docs/deployment/VERCEL_RUNBOOK.md)
+[Open the live app](https://terravyr-showcase.vercel.app) · [GitHub repository](https://github.com/lakhyach/terravyr) · [Contact](mailto:lakhya.support@gmail.com)
 
-> **Deployment readiness:** the live domain now opens the application sign-in. Production account creation still depends on a reachable rate-limit store and a verified email sender. Terravyr is not a certified compliance service; customers must validate records and outputs before regulatory use.
+The live domain serves the original application. The root opens sign-in; `/demo` is retired and redirects into the app. The production health endpoint is [terravyr-showcase.vercel.app/api/health](https://terravyr-showcase.vercel.app/api/health).
 
-## What it explores
+## Screens from the app
 
-Terravyr includes supplier records, production plots, evidence documents, review workflows, risk/readiness views, reporting, and AI-assisted extraction.
+These are real captures of the current app, taken at desktop size in an isolated local E2E workspace populated with synthetic records. They are not customer data or claims of customer use.
 
-The deployment uses the full application routes. Service health and configuration are tracked in the [deployment runbook](docs/deployment/VERCEL_RUNBOOK.md); code for a provider integration does not by itself mean that the provider is configured.
+| Workspace dashboard | Supplier records |
+| --- | --- |
+| ![Terravyr workspace dashboard](docs/images/screenshots/dashboard.png) | ![Terravyr supplier records](docs/images/screenshots/suppliers.png) |
 
-## Stack
+| Evidence review | AI operations |
+| --- | --- |
+| ![Terravyr evidence workflow](docs/images/screenshots/evidence.png) | ![Terravyr AI operations](docs/images/screenshots/ai-operations.png) |
 
-- Next.js App Router, React, TypeScript, Tailwind CSS
-- PostgreSQL and Prisma
-- Redis and BullMQ for queued work
-- Playwright and Vitest
-- Integration code paths for AI providers, S3-compatible storage, email, payments, and monitoring
+| Reports |
+| --- |
+| ![Terravyr report workflow](docs/images/screenshots/reports.png) |
+
+## What is implemented
+
+- Workspace sign-in, account creation, and tenant-scoped supplier and plot records.
+- Evidence uploads, document review, and AI-assisted extraction with human review.
+- Risk and readiness views, audit history, report generation, and exports.
+- Workspace roles, account security, API tokens, and signed webhook flows.
+- PostgreSQL persistence with Prisma migrations and server-side rate limits.
+
+## Production service status
+
+The current Vercel deployment reports the application, PostgreSQL database and migrations, Groq, object storage, SendGrid email, and observability as healthy. Redis is optional; the deployment uses PostgreSQL-backed rate limiting and AI job records. Paid checkout is intentionally disabled until valid payment plans and provider webhooks are configured.
+
+Terravyr is not a certified compliance service. Privacy and terms pages remain drafts. Testers should use synthetic or redacted information; do not upload personal, supplier-confidential, or commercially sensitive data. Validate all records and generated outputs before any regulatory or business use.
+
+## Tech stack
+
+- Next.js App Router, React, TypeScript, and Tailwind CSS
+- PostgreSQL, Prisma, and managed object storage
+- Groq for AI-assisted extraction
+- SendGrid for transactional email
+- Playwright for browser flows and Vitest for unit tests
+- Sentry and PostHog integration for error and product observability
 
 ## Run locally
 
-The public pages can be explored without connecting external services. Authenticated workflows require local infrastructure and correctly configured environment values.
+Requirements: Node.js 20.9 or newer and Docker Desktop with Compose.
 
-1. Install Node.js 20+ and Docker Compose.
-2. Install packages and start disposable local services:
+1. Install dependencies and start local PostgreSQL and Redis:
 
    ```bash
    npm install
    docker compose up -d postgres redis
    ```
 
-3. Create `.env.local` from `.env.example`. Set `DATABASE_URL` to `postgresql://terravyr:terravyr@127.0.0.1:5432/terravyr?schema=public`, `REDIS_URL` to `redis://127.0.0.1:6379`, and replace the local secret placeholders with unique random values. Do not use production credentials here.
-4. Generate the Prisma client, apply migrations to the local database, then start the app:
+2. Copy `.env.example` to `.env.local`. Use the local database values from the example and replace development secrets with unique values. Never copy production credentials into a local environment.
+
+3. Generate the Prisma client, apply local migrations, and start Next.js:
 
    ```bash
    npm run prisma:generate
@@ -41,23 +66,32 @@ The public pages can be explored without connecting external services. Authentic
    npm run dev
    ```
 
-5. Open `http://localhost:3000`. Use synthetic or redacted data only.
+4. Open [http://localhost:3000](http://localhost:3000). Use synthetic or redacted data only.
 
-The E2E suite has its own loopback-only environment: copy `.env.e2e.example` to `.env.e2e.local`, start the local services, and run `npm run test:e2e`. Never point it at hosted services or a database with user data.
+## Verify changes
 
-## Checks
+The browser suite uses its own loopback-only environment and isolated PostgreSQL database. Copy `.env.e2e.example` to `.env.e2e.local`, start the local PostgreSQL service, then run:
 
 ```bash
 npm run lint
 npm run test:unit
 npm run build
+npm run test:e2e:ci
 npm run security:secrets
 ```
 
-## Deployment status
+The E2E runner validates that its database and app URLs point to localhost before running, and seeds synthetic workspaces used by authenticated workflow tests. It never targets the hosted site. Do not use `.env.production` for local testing. Production verification was read-only: it did not create test accounts or write sample records to your live database.
 
-The Vercel domain now opens the application. Authenticated workflows still require a reachable Redis service and a verified email sender; the configured database currently has no user or workspace records. See the [deployment runbook](docs/deployment/VERCEL_RUNBOOK.md) for verified status and release gates.
+## Current limits
 
-## License
+- Paid plans and checkout are unavailable.
+- Privacy, terms, and DPA content need review before a commercial launch.
+- Backup/restore drills, scheduled production jobs, and SendGrid event-webhook signature verification still need operational verification.
+- Product workflows and sample records are not evidence of customer adoption or regulatory acceptance.
 
-This repository is proprietary and all rights are reserved. Cloning the code does not grant permission to reuse or deploy it.
+## Repository and support
+
+The repository is public for project review. All rights are reserved; public visibility does not grant permission to reuse or deploy the source.
+
+Mailing address: Dibrugarh, Assam, India<br>
+Support: [lakhya.support@gmail.com](mailto:lakhya.support@gmail.com)

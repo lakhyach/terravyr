@@ -24,18 +24,28 @@ accounts.
 - [ ] Confirm `Strict-Transport-Security` is served (set globally in
       `next.config.ts`).
 
-## 2. Email domain authentication (SendGrid)
+## 2. Email (SendGrid)
 
-- [ ] Authenticate the sending domain in SendGrid (SPF + DKIM CNAME records).
-- [ ] Set `SMTP_FROM` to an address on the production domain. The validator
-      requires the `SMTP_FROM` domain to match `APP_URL` (or a subdomain) in
-      production.
-- [ ] Set `SENDGRID_API_KEY` (format `SG.<...>.<...>`).
+**Current deployment:** the SendGrid API is configured and the single sender
+`lakhya.support@gmail.com` has been verified. The live health endpoint reports
+email as healthy. This verifies configuration, not inbox placement or delivery
+to every recipient. Terravyr does not currently send from an authenticated
+custom domain.
+
+For a future custom-domain sender:
+
+- [ ] Authenticate the sending domain in SendGrid (SPF + DKIM records; publish
+      DMARC policy after validating the sending setup).
+- [ ] Set `SMTP_FROM` to the verified custom-domain address.
+- [ ] Set `SENDGRID_API_KEY` in Vercel (format `SG.<...>.<...>`; never commit it).
 - [ ] Optional: `SMTP_REPLY_TO`, `SENDGRID_DOMAIN_ID`.
 - [ ] Configure the SendGrid Event Webhook to
       `https://<APP_URL>/api/webhooks/sendgrid` and set
       `SENDGRID_EVENT_WEBHOOK_PUBLIC_KEY` for signature verification
       (`SENDGRID_EVENT_WEBHOOK_TOLERANCE_SECONDS` defaults to 300).
+- [ ] The current project has no SendGrid event-webhook public key configured;
+      signature validation is a remaining operational task if event callbacks
+      are enabled.
 - [ ] Send a test of each customer email (welcome, verification, password
       reset, invitation, billing status) and confirm links resolve to the
       production origin.

@@ -14,6 +14,7 @@
 import { test, expect, type Page, type Browser } from "@playwright/test";
 import * as fs from "fs";
 import * as path from "path";
+import { randomUUID } from "node:crypto";
 
 // ── Accounts ──────────────────────────────────────────────────────────────
 const ACC_A = {
@@ -84,7 +85,7 @@ async function login(page: Page, email: string, password: string) {
   await page.goto("/signin", { waitUntil: "load" });
   await page.locator('input[name="email"]').fill(email);
   await page.locator('input[name="password"]').fill(password);
-  await page.locator('form[action="/api/auth/signin"] button').click();
+  await page.getByRole("button", { name: "Sign In", exact: true }).click();
   await page.waitForURL(/\/(dashboard|onboarding)/, { timeout: 30_000 });
 }
 
@@ -230,7 +231,7 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
     expect(sseResult.ok).toBe(true);
   });
 
-  test("RT02 — Two-session: supplier.created updates Session B dashboard", async ({
+  test("RT02 — supplier.created reaches the other session and appears after refresh", async ({
     browser,
   }: {
     browser: Browser;
@@ -252,20 +253,30 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
 
     // Wait for SSE to connect before creating supplier
     // The useLiveStream hook connects via EventSource, needs a few seconds after page load
-    const liveIndicator = pageB.locator("text=Live");
-    const hasLive = await liveIndicator.isVisible({ timeout: 15_000 }).catch(() => false);
+    const hasLive = await pageB.waitForFunction(
+      () => document.documentElement.dataset.liveConnected === "true",
+      undefined,
+      { timeout: 15_000 },
+    ).then(() => true).catch(() => false);
     console.log(
       `  Session B — initial supplier count: ${initialCount}, SSE live: ${hasLive}`,
     );
 
     await snap(pageB, "RT02-session-b-before");
+    await pageB.evaluate(() => {
+      const target = window as Window & { __rtEvents?: Array<{ type: string; payload: Record<string, unknown> }> };
+      target.__rtEvents = [];
+      window.addEventListener("terravyr:realtime", (event) => {
+        target.__rtEvents?.push((event as CustomEvent<{ type: string; payload: Record<string, unknown> }>).detail);
+      });
+    });
 
     // Session A (actor) — creates supplier in the same workspace (Account B)
     const ctxA = await browser.newContext();
     const pageA = await ctxA.newPage();
     await login(pageA, ACC_B.email, ACC_B.password);
 
-    const uniqueName = `RT02 Realtime Supplier ${Date.now()}`;
+    const uniqueName = `RT02 ${randomUUID()}`;
     const createResp = await pageA.request.post("/api/suppliers", {
       data: {
         name: uniqueName,
@@ -276,6 +287,14 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
     });
     const createOk = createResp.status() === 201;
     console.log(`  Session A — supplier created: ${createOk} (${createResp.status()})`);
+    let eventReceived = false;
+    if (createOk) {
+      eventReceived = await pageB.waitForFunction(
+        (name) => (window as Window & { __rtEvents?: Array<{ payload: Record<string, unknown> }> }).__rtEvents?.some((event) => event.payload.name === name),
+        uniqueName,
+        { timeout: 5_000 },
+      ).then(() => true).catch(() => false);
+    }
 
     let updatedCount = initialCount;
     let rtUpdated = false;
@@ -321,16 +340,17 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
       "RT02",
       "Realtime",
       createOk && updatedCount > initialCount,
-      `Created: ${createOk}, Initial: ${initialCount}, After: ${updatedCount}, RT push: ${rtUpdated}`,
+      `Created: ${createOk}, SSE event received: ${eventReceived}, Initial: ${initialCount}, After refresh: ${updatedCount}, immediate UI update: ${rtUpdated}`,
     );
     expect(createOk).toBe(true);
+    expect(eventReceived).toBe(true);
     expect(updatedCount).toBeGreaterThan(initialCount);
   });
 
   test("RT03 — supplier.created event appears in activity feed", async ({ page }) => {
     await login(page, ACC_B.email, ACC_B.password);
 
-    const uniqueName = `RT03 Activity Supplier ${Date.now()}`;
+    const uniqueName = `RT03 ${randomUUID()}`;
     const createResp = await page.request.post("/api/suppliers", {
       data: {
         name: uniqueName,
@@ -342,7 +362,7 @@ test.describe("Phase 1 — Realtime Cross-Session", () => {
     const created = createResp.status() === 201;
 
     await goTo(page, "/activity");
-    const activityText = await page.locator("main").textContent({ timeout: 10_000 });
+    const activityText = await page.getByRole("main").last().textContent({ timeout: 10_000 });
     const activityContains = activityText?.includes(uniqueName) ?? false;
 
     record(

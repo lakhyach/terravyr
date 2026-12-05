@@ -33,7 +33,7 @@ Record the job, current workaround, frequency, people involved, costs, buying pr
 
 Propose a 6–8 week, paid, single-corridor evaluation only after discovery confirms the problem and the technical/security review is complete. The draft scope could include one data import, a defined supplier cohort, human-reviewed evidence fields, weekly feedback sessions, and one export format. Agree measurable acceptance criteria, support boundaries, a fixed fee, and a renewal decision before onboarding.
 
-The current prototype is not ready to process live personal or supplier data. Before a real-data pilot, first complete deployment, database migration reconciliation, queue and email configuration, payment decisions, access controls and isolation review, retention/deletion procedures, provider verification, and a legally reviewed data-processing agreement. Until then, use synthetic or redacted material only.
+The live preview supports controlled testing, and its configured PostgreSQL, storage, email, AI, and observability services pass health checks. It is not yet approved for live personal or supplier-confidential data. Before a real-data pilot, verify backup/restore and scheduled operations, review access isolation and retention/deletion, decide payments, and obtain legal review of the privacy notice, terms, and data-processing agreement. Until those gates are complete, use synthetic or redacted material only.
 
 ## Metrics to measure
 

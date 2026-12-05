@@ -25,8 +25,9 @@ tsconfig.tsbuildinfo
 # Test auth state — contains session tokens
 tests/e2e/auth-state.json
 
-# Large generated demo GIFs (regenerated from WebMs via scripts/capture-demos.ts)
+# Generated demo recordings (local QA output only)
 docs/assets/demo/*.gif
+docs/assets/demo/*.webm
 
 # Local QA captures and Blender/Python build output
 scripts/_qa_shots/

@@ -44,7 +44,7 @@ Illustrative revenue arithmetic only: 5 customers at $179/month is $895 MRR; 20 
 - **Regulation changes or date movement:** Keep the product useful for supplier due diligence and evidence management beyond a single deadline; re-check official guidance before each release.
 - **Strong incumbents:** Win on a narrow workflow, regional supplier usability, implementation speed, or price only if pilot evidence supports the advantage.
 - **Trust and legal exposure:** Make provenance, uncertainty, human approval, retention, and audit trails visible. Avoid “certified compliant” claims without an independent basis.
-- **Unvalidated operations:** Real customers require reliable database, queue worker, object storage, email, backups, incident response, and support. These are not yet connected and verified for Terravyr.
+- **Unvalidated operations:** The portfolio deployment now has healthy PostgreSQL, storage, email, AI, and observability checks. Commercial use still needs verified backup/restore and scheduled-job operations, incident ownership, privacy/retention review, and design-partner validation.
 - **Revenue and unit economics:** Do not scale sales spend until paid pilots renew and delivery costs are known.
 
 ## Decision gate
